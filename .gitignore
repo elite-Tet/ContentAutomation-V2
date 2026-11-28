@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+episodes/*/bgr/
+episodes/*/scenes/*.mp4
+episodes/*/silent.mp4
+episodes/*/mix.wav
+episodes/*/previews/draft*
+episodes/*/publish/*.mp4
+*.blend1

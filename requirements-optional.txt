@@ -1,0 +1,9 @@
+# Optional enhancements (safe to skip during base install)
+# Word-level alignment when using external TTS (ElevenLabs / Gemini / OpenAI):
+faster-whisper>=1.1.0
+# Local AI background removal for cutouts:
+rembg>=2.0.60
+# Optional commercial TTS & image generation SDKs:
+elevenlabs>=1.15.0
+google-genai>=1.0.0
+openai>=1.60.0

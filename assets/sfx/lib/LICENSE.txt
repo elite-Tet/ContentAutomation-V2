@@ -1,0 +1,5 @@
+Sound effects in this folder come from the drawn-by-code repo (MIT, (c) 2026 illodev).
+They were generated with ElevenLabs (sound-generation). Per that repo: commercial use requires a paid ElevenLabs plan.
+Check this before publishing monetised reels that use them.
+Use in reel.yaml by file name without .mp3, e.g. sounds: [{at: "3", name: paper_land}].
+Names that clash with synthesized sounds (pop, stamp) use the prefix lib:, e.g. lib:pop.

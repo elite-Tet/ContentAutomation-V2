@@ -1,0 +1,39 @@
+title: "Pilot Demo — Miniature Paper Cinema"
+format: short
+loop: true
+push: 0.0
+
+voice:
+  provider: edge
+  name: en-US-BrianNeural
+  rate: "+4%"
+  pitch: "+0Hz"
+  lead: 0.20
+  tail: 0.20
+  gap: 0.16
+
+music:
+  mood: mystery
+  db: -15.0
+  duck_db: -10.5
+
+lines:
+  - "Every story hides a [tiny mechanism] behind the curtain."
+  - {text: "Zoom into the paper world, and the [*real clue] glows.", gap: 0.30}
+  - "That is how miniature cinema works — because..."
+
+scenes:
+  - name: s01_study
+    lines: [1]
+    bg: {kind: blender, shot: s01_study, clock: shot, fps: 15}
+    sounds:
+      - {at: "1:tiny", name: glint, gain: -16, pan: -0.35}
+  - name: s02_stage
+    lines: [2]
+    bg: {kind: blender, shot: s02_stage, clock: shot, fps: 15}
+    sounds:
+      - {at: "2:real", name: chime, gain: -14, pan: 0.35}
+  - name: s03_loop
+    lines: [3]
+    loop: true
+    bg: {kind: blender, shot: s01_study, clock: shot, fps: 15}

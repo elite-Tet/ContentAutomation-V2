@@ -1,0 +1,168 @@
+{
+ "provider": "edge",
+ "voice": "en-US-BrianNeural",
+ "rate": "+4%",
+ "total": 8.618,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Every story hides a tiny mechanism behind the curtain.",
+   "file": "line01.mp3",
+   "start": 0.2,
+   "end": 3.057,
+   "dur": 2.857,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.2,
+     "end": 0.417
+    },
+    {
+     "w": "story",
+     "start": 0.43,
+     "end": 0.79
+    },
+    {
+     "w": "hides",
+     "start": 0.802,
+     "end": 1.091
+    },
+    {
+     "w": "a",
+     "start": 1.103,
+     "end": 1.163
+    },
+    {
+     "w": "tiny",
+     "start": 1.175,
+     "end": 1.511
+    },
+    {
+     "w": "mechanism",
+     "start": 1.523,
+     "end": 2.052
+    },
+    {
+     "w": "behind",
+     "start": 2.064,
+     "end": 2.485
+    },
+    {
+     "w": "the",
+     "start": 2.509,
+     "end": 2.581
+    },
+    {
+     "w": "curtain.",
+     "start": 2.593,
+     "end": 2.966
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Zoom into the paper world, and the real clue glows.",
+   "file": "line02.mp3",
+   "start": 3.217,
+   "end": 5.829,
+   "dur": 2.612,
+   "words": [
+    {
+     "w": "Zoom",
+     "start": 3.217,
+     "end": 3.481
+    },
+    {
+     "w": "into",
+     "start": 3.493,
+     "end": 3.686
+    },
+    {
+     "w": "the",
+     "start": 3.698,
+     "end": 3.782
+    },
+    {
+     "w": "paper",
+     "start": 3.794,
+     "end": 4.142
+    },
+    {
+     "w": "world,",
+     "start": 4.155,
+     "end": 4.539
+    },
+    {
+     "w": "and",
+     "start": 4.575,
+     "end": 4.695
+    },
+    {
+     "w": "the",
+     "start": 4.707,
+     "end": 4.792
+    },
+    {
+     "w": "real",
+     "start": 4.804,
+     "end": 5.044
+    },
+    {
+     "w": "clue",
+     "start": 5.056,
+     "end": 5.26
+    },
+    {
+     "w": "glows.",
+     "start": 5.272,
+     "end": 5.753
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "That is how miniature cinema works — because...",
+   "file": "line03.mp3",
+   "start": 6.289,
+   "end": 8.258,
+   "dur": 1.969,
+   "words": [
+    {
+     "w": "That",
+     "start": 6.289,
+     "end": 6.371
+    },
+    {
+     "w": "is",
+     "start": 6.383,
+     "end": 6.455
+    },
+    {
+     "w": "how",
+     "start": 6.467,
+     "end": 6.599
+    },
+    {
+     "w": "miniature",
+     "start": 6.612,
+     "end": 6.984
+    },
+    {
+     "w": "cinema",
+     "start": 6.996,
+     "end": 7.321
+    },
+    {
+     "w": "works",
+     "start": 7.333,
+     "end": 7.657
+    },
+    {
+     "w": "because...",
+     "start": 7.681,
+     "end": 8.174
+    }
+   ]
+  }
+ ]
+}

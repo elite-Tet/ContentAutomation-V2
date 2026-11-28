@@ -1,0 +1,93 @@
+# Channel 2 Brand & Production Defaults
+# Edit this file to tune Channel 2's identity without touching engine code.
+
+channel:
+  name: "Channel 2 — Miniature Archive"
+  tagline: "Hidden stories & unseen mechanics, cut from paper."
+  style_mode: "cinematic_mini_doc"   # cinematic_mini_doc | what_if | ensemble
+
+formats:
+  short:
+    width: 1080
+    height: 1920
+    fps: 30
+    blender_fps: 15
+    unit: 1.5                        # 720x1280 logical design canvas
+    loop: true
+  long:
+    width: 1920
+    height: 1080
+    fps: 30
+    blender_fps: 15
+    unit: 1.5                        # 1280x720 logical design canvas
+    loop: false
+
+voice:
+  provider: "edge"                   # edge | elevenlabs | openai | gemini
+  name: "en-US-BrianNeural"          # Warm, grounded storyteller (distinct from Channel 1 Ryan/Andrew)
+  secondary_voice: "en-US-AvaNeural" # Optional second voice for quotes/dialogues
+  rate: "+4%"
+  pitch: "+0Hz"
+  lead: 0.20
+  tail: 0.20
+  gap: 0.16
+
+palette:
+  parchment: "#F4ECD8"
+  midnight:  "#161B2E"
+  navy:      "#1F2A44"
+  amber:     "#E9A825"
+  crimson:   "#C83E3B"
+  sage:      "#3D7A6E"
+  ochre:     "#D97B29"
+  ink:       "#1B1A22"
+  paper:     "#FAF5E8"
+  cream:     "#F4ECD8"
+  white:     "#FFFFFF"
+  yellow:    "#F7C948"
+  teal:      "#3D7A6E"
+  slate:     "#5A657D"
+
+captions:
+  short:
+    max_words: 2
+    size: 62
+    color: "paper"
+    hi: "amber"
+    stroke: "ink"
+    stroke_w: 7
+    y_vertical: 0.69                 # Strictly inside YT/TikTok/IG/FB universal safe zone
+    upper: true
+    linger: 0.14
+    anim: true
+  long:
+    max_words: 5
+    size: 46
+    color: "paper"
+    hi: "amber"
+    stroke: "ink"
+    stroke_w: 6
+    y: 0.87
+    upper: false
+    linger: 0.25
+    anim: true
+
+audio:
+  lufs: -14.0
+  true_peak: -1.0
+  music_db: -15.0
+  duck_db: -10.5
+  stereo_width: 0.85
+
+safe_zones:
+  # Universal vertical safe box (fractions of width/height) clearing YT Shorts, TikTok, IG & FB Reels UI
+  vertical:
+    x_min: 0.06
+    x_max: 0.84
+    y_min: 0.13
+    y_max: 0.75
+  landscape:
+    x_min: 0.05
+    x_max: 0.95
+    y_min: 0.06
+    y_max: 0.93
