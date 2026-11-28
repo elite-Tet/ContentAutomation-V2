@@ -5,8 +5,15 @@ Check this file before generating new images or audio!
 ## Fonts (`assets/fonts/`)
 Bundled cross-platform fonts: `title.ttf`, `bold.ttf`, `label.ttf`, `caption.ttf`, `marker.ttf`.
 
-## Recorded SFX Library (`assets/sfx/lib/`)
-79 categorized recorded clips (paper folds, lands, page turns, clicks, glints, ticks, whooshes, pops, booms, chimes, hums) plus procedural synth fallbacks in `engine/sfx.py`.
+## Recorded SFX Library & 13 Shuffled Pools (`assets/sfx/lib/` + `engine/sfx.py`)
+79 recorded clips automatically deck-shuffled with subtle ±4% pitch variation across 13 pools:
+`paper`, `whoosh`, `impact`, `pop`, `click`, `tick`, `reveal`, `riser`, `tension`, `comedy`, `ambience`, `writing`, `transition`.
+Use any pool name directly in `episode.yaml` (e.g., `name: paper` or `name: whoosh`) for organic, non-repetitive sound design!
+
+## Music Library (`assets/music/` — 20 Bundled Stereo Tracks + Auto-Shuffle)
+6 mood folders auto-shuffled without repeats (`brand/memory/audio_history.json`) and supporting smooth mid-video crossfades via `music_mood:` per scene:
+- `mystery/` (4 tracks) · `tension/` (3 tracks) · `wonder/` (4 tracks) · `dramatic/` (3 tracks) · `playful/` (3 tracks) · `ambient/` (3 tracks).
+Drop any royalty-free `.mp3` / `.wav` tracks (YouTube Audio Library, Pixabay, Uppbeat) into any mood folder to expand the shuffle pool automatically.
 
 ## Built-In 3D Blender Paper Diorama Sets (`engine/sets.py`)
 - `study` — Midnight wood-panel study with window, bookshelf, lamp, and warm desk surface

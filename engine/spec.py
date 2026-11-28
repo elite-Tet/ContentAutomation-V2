@@ -439,9 +439,9 @@ def auto_cues(episode):
             pan = P.clamp((x_frac - 0.5) * 1.1, -0.65, 0.65)
             if ev.get('big') or 'banner' in ev or 'stamp' in ev:
                 cues.append((tg, 'riser', -16.0, pan * 0.5, {}))
-                cues.append((tg, 'stamp' if 'stamp' in ev else 'boom', -10.0, pan, {}))
+                cues.append((tg, 'impact' if 'stamp' in ev else 'reveal', -10.0, pan, {}))
             elif 'tag' in ev or 'badge' in ev:
-                cues.append((tg, 'paper_land', -16.0, pan, {}))
+                cues.append((tg, 'paper', -16.0, pan, {}))
         for snd in sc_cfg.get('sounds') or []:
             tg = resolve_global_ref(snd.get('at', 0.0), timings, sc.start, sc.end)
             pan = float(snd.get('pan', 0.0))

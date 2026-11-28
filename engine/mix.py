@@ -92,8 +92,9 @@ def _stereo_reverb(st, size=0.45, wet=0.14):
 
 def mix_stereo(voice_wav, cues, out_wav, length=None, mood='mystery', music_file=None,
                music_db=-15.0, duck_db=-10.5, sfx_db=0.0, dip_before_boom=0.35,
-               music_seed=1, fade_in=0.05, fade_out=0.05):
-    """Mix centered voice + X-panned stereo SFX + voice-ducked stereo music bed."""
+               music_seed=None, music_shuffle=True, music_switches=None,
+               fade_in=0.05, fade_out=0.05):
+    """Mix centered voice + X-panned stereo SFX + voice-ducked stereo music bed (with optional mood switches)."""
     from . import sfx as SFX
 
     voice = load_audio_mono(voice_wav)
@@ -113,7 +114,7 @@ def mix_stereo(voice_wav, cues, out_wav, length=None, mood='mystery', music_file
         clip = SFX.make(what, **kw) if isinstance(what, str) else np.asarray(what, np.float32)
         if what == 'riser':
             t = t - len(clip) / SR
-        if what == 'boom':
+        if what in ('boom', 'impact'):
             booms.append(t)
         _place_stereo(fx_bus, clip, t, gain=db(g_db + sfx_db), pan=pan)
 
@@ -124,7 +125,9 @@ def mix_stereo(voice_wav, cues, out_wav, length=None, mood='mystery', music_file
         reps = int(np.ceil(N / max(1, len(m_st))))
         m_bus = np.tile(m_st, (reps, 1))[:N]
     else:
-        m_bus = SFX.stereo_music_bed(total + 0.5, mood=mood, seed=music_seed)[:N]
+        m_bus = SFX.stereo_music_bed(
+            total + 0.5, mood=mood, seed=music_seed, shuffle=music_shuffle, switches=music_switches,
+        )[:N]
 
     g = _duck_curve(v_mono, duck_db=duck_db)
     for bt in booms:

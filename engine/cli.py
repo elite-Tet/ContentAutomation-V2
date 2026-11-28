@@ -54,6 +54,18 @@ def do_sound(ep):
     wav = os.path.join(ep.ep_dir, 'mix.wav')
     v_wav = os.path.join(ep.ep_dir, 'voice', 'voice.wav')
     m_file = spec.resolve_asset(m.get('file'), ep.ep_dir) if m.get('file') else None
+    switches = []
+    for sw in m.get('switches') or []:
+        t_sw = spec.resolve_global_ref(sw['at'], ep.timings)
+        switches.append((t_sw, sw['mood']))
+    # Also honor per-scene `music_mood:` switches automatically!
+    last_mood = m.get('mood', 'mystery')
+    for sc in ep.scenes:
+        sm = (sc.spec or {}).get('music_mood')
+        if sm and sm != last_mood:
+            switches.append((sc.start, sm))
+            last_mood = sm
+
     mix.mix_stereo(
         v_wav,
         cues,
@@ -63,7 +75,9 @@ def do_sound(ep):
         music_file=m_file,
         music_db=float(m.get('db', ch_aud.get('music_db', -15.0))),
         duck_db=float(m.get('duck_db', ch_aud.get('duck_db', -10.5))),
-        music_seed=int(m.get('seed', 1)),
+        music_seed=m.get('seed'),
+        music_shuffle=bool(m.get('shuffle', True)),
+        music_switches=switches or None,
         fade_in=0.05 if ep.loop else 0.8,
         fade_out=0.05 if ep.loop else 1.8,
     )
@@ -123,13 +137,13 @@ def do_render(yaml_path, ep, force=False):
 
 
 def run_command(yaml_path, cmd, draft=False, stills=False, force=False, apply=False,
-                format_override=None, frame_t=None):
+                purge=False, format_override=None, frame_t=None):
     yaml_path = os.path.abspath(yaml_path)
     ep_dir = os.path.dirname(yaml_path)
     t0 = time.time()
 
     if cmd == 'cleanup':
-        cleanup.cleanup_episode(ep_dir, apply=apply)
+        cleanup.cleanup_episode(ep_dir, apply=apply, purge=purge)
         return 0
 
     if not lint.report(yaml_path):
@@ -245,6 +259,7 @@ def main(argv=None):
         stills='--stills' in flags,
         force='--force' in flags,
         apply='--apply' in flags,
+        purge='--purge' in flags,
         format_override=fmt,
         frame_t=frame_t,
     )

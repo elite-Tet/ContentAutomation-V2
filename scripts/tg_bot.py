@@ -150,7 +150,8 @@ def send_home(chat_id):
     )
     rows = [
         [_btn('💡 Pick a Viral Topic Idea', 'm:ideas'), _btn('🎬 New Custom Topic', 'm:new')],
-        [_btn('📂 Open My Episodes', 'm:eps'), _btn('🩺 Health Check', 'm:doc')],
+        [_btn('📂 Open My Episodes', 'm:eps'), _btn('🧹 Free Disk Space', 'm:clnall')],
+        [_btn('🩺 Health Check', 'm:doc')],
     ]
     if bst.get('active_slug') and (ROOT / 'episodes' / bst['active_slug']).exists():
         idx = _slug_short_id(bst['active_slug'])
@@ -290,7 +291,7 @@ def _run_step_bg(chat_id, slug, action, feedback=''):
                   [PY, 'scripts/pipeline.py', 'gate3-prep', slug] + (['--feedback', feedback] if feedback else [])),
         'fin':   ('🚀 Rendering Full 1080p 3D World + Stereo Master + Thumbnails...', [PY, 'scripts/pipeline.py', 'render-final', slug]),
         'rep':   ('📱 Extracting 9:16 Shorts from 16:9 Episode...', [PY, '-m', 'engine.cli', f'episodes/{slug}/episode.yaml', 'repurpose']),
-        'cln':   ('🧹 Moving heavy Blender bgr/ frames to Trash...', [PY, '-m', 'engine.cli', f'episodes/{slug}/episode.yaml', 'cleanup', '--apply']),
+        'cln':   ('🧹 Running Cleanup Crew (freeing Blender bgr/ & temp files)...', [PY, '-m', 'engine.cleanup', f'episodes/{slug}', '--purge']),
     }
     start_msg, cmd = labels[action]
     send_msg(chat_id, f'[{slug}]\n{start_msg}')
@@ -373,6 +374,9 @@ def handle_callback(chat_id, data):
         elif sub == 'doc':
             r = subprocess.run([PY, 'scripts/pipeline.py', 'doctor'], cwd=str(ROOT), capture_output=True, text=True)
             send_msg(chat_id, (r.stdout + r.stderr).strip(), inline=[[_btn('🏠 Home', 'm:home')]])
+        elif sub == 'clnall':
+            r = subprocess.run([PY, '-m', 'engine.cleanup', '--all', '--purge'], cwd=str(ROOT), capture_output=True, text=True)
+            send_msg(chat_id, f'🧹 Cleanup Crew Done!\n\n{(r.stdout + r.stderr).strip()[-1800:]}', inline=[[_btn('🏠 Home', 'm:home')]])
         elif sub == 'new':
             send_msg(
                 chat_id,

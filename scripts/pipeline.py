@@ -342,17 +342,23 @@ def cmd_render_final(slug):
                         '-o', str(pub / 'thumbnail_16x9.jpg')], check=False)
 
     save_state(slug, {'stage': 'gate4'})
+    # Auto-Cleanup Crew (Stage 1): immediately purge redundant silent.mp4, mix.wav & temp scenes/
+    # now that publish/final_*.mp4 is safely mastered & verified! Keep bgr/ until user approves or cleans.
+    from engine import cleanup as CLN
+    freed_tmp = CLN.cleanup_episode(ep_dir, purge=True, include_bgr=False)
+    bgr_mb = CLN.bgr_size_mb(ep_dir)
+
     pub = ep_dir / 'publish'
     for cand in ('final_short_mobile.mp4', 'final_long_mobile.mp4', 'final_short.mp4', 'final_long.mp4'):
         p = pub / cand
         if p.exists():
-            tg_send_file('video', str(p), f'[{slug}] FINAL VIDEO READY')
+            tg_send_file('video', str(p), f'[{slug}] FINAL VIDEO READY (auto-freed {freed_tmp:.1f} MB temp files)')
             break
     for thumb in ('cover_9x16.jpg', 'thumbnail_16x9.jpg'):
         p = pub / thumb
         if p.exists():
             tg_send_file('photo', str(p), f'[{slug}] {thumb}')
-    print(f'Final render complete for {slug}.')
+    print(f'Final render complete for {slug}. Auto-freed {freed_tmp:.1f} MB temp files; bgr/ = {bgr_mb:.1f} MB.')
     return 0
 
 
