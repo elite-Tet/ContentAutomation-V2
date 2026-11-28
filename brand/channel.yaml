@@ -3,8 +3,11 @@
 
 channel:
   name: "Channel 2 — Miniature Archive"
-  tagline: "Hidden stories & unseen mechanics, cut from paper."
-  style_mode: "cinematic_mini_doc"   # cinematic_mini_doc | what_if | ensemble
+  tagline: "What-if thought experiments, real science & history, cut from paper."
+  niche: "What-If Thought Experiments, Science & Real History (with light dry modern humor)"
+  cast_style: "rotating_cast_plus_visual_metaphors"   # Historical/story figures + sleek paper silhouettes & miniature diagrams (no fixed mascot)
+  default_palette: "midnight_gold"
+  style_mode: "what_if_science_history"               # Primary Channel 2 formula
 
 formats:
   short:

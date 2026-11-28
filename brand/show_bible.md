@@ -1,47 +1,45 @@
 # Channel 2 — Show Bible & Script Architecture
 
-Channel 2 is **NOT** a clone of Channel 1 (*Curious_Fright*). Where Channel 1 uses an overconfident cartoon experimenter doing slapstick trials, Channel 2 is **tactile, miniature-theater storytelling**: atmospheric, crisp, smart, and visual-first.
+**Niche:** What-If Thought Experiments, Real Science & History — with light, dry modern humor where it lands naturally.  
+**Visual Identity:** **Midnight Gold** miniature paper-cut cinema (deep navy `#161B2E`, burnished gold `#E9A825`, warm parchment `#F4ECD8`, crimson `#C83E3B`).  
+**Voice:** Your own locally cloned voice in **VoiceStudio** (`provider: voicestudio`).  
+**Cast Style:** **Hybrid Rotating Cast + Visual Metaphors** — real historical figures or everyday silhouettes appear when a story calls for them, blended with bold paper-cut diagrams, scales, counters, and symbolic miniatures. **No fixed slapstick mascot.**
 
 ---
 
 ## 1. Signature Voice & Tone
-- **Storyteller, not lecturer:** Sounds like a sharp friend leaning across a wooden table saying, *"Wait until you hear how this actually worked."*
-- **Grounded & cinematic:** Let strange facts, ironies, and human ambition create the humor and tension — never forced cartoon gags.
-- **Concrete imagery:** Replace abstractions (*"the economy collapsed"*) with physical paper miniatures (*"a single ledger page tears in half, and a stack of gold coins topples off the desk"*).
-- **Strict accuracy:** Real dates, real mechanisms, sourced facts in `idea.md`. Dramatized visual metaphors are never presented as fabricated historical quotes.
+- **Curious, sharp, slightly witty:** Sounds like a smart friend exploring a wild *"What if...?"* over coffee — grounded in real physics/science, enriched by a surprising historical parallel, and punctuated by a light, relatable nod to modern life or recent events (never forced, never cringe, never mean-spirited).
+- **Show, don't lecture:** Every scientific law or historical scale gets a physical 3D miniature prop (a tipping brass scale, a cracking paper globe, a glowing timeline counter, a tiny silhouette beside a towering object).
+- **Strict accuracy:** Real science, real historical dates/people, sourced in `idea.md`. Clearly distinguish thought-experiment extrapolation from established fact.
 
 ---
 
-## 2. Short-Form Formula (9:16 — 45 to 75 seconds, Seamless Loop)
-
-| Beat | Window | Purpose | Visual Direction |
-|---|---|---|---|
-| **1. Pattern-Interrupt Hook** | 0–4 s | Drop straight into a paradox, bizarre real detail, or high-stakes moment. Never *"Have you ever wondered..."* | Dramatic close-up in the 3D diorama; quick push-in or reveal light turning on. |
-| **2. The Illusion** | 5–14 s | Show what everyone *assumes* happens (or the seemingly harmless starting point). | Wide establishing frame of the miniature set; calm lighting. |
-| **3. Escalating Proof (2–3 beats)** | 15–42 s | Unfold the hidden mechanism or chain of events. Something changes every **2.5–4 s**. | Camera moves through 2–3 stations or zooms into cut-away paper diagrams, counters, or props. |
-| **4. The Zoom-Out Twist** | 43–58 s | The reframe that flips the opening premise on its head. Pause `0.35–0.45 s` right before the reveal word. | Lighting color shift (e.g., midnight blue → warm amber), riser → crisp impact sound. |
-| **5. Resonant Payoff + Loop** | 59–72 s | One memorable takeaway + ONE natural comment question (never beg for likes) + half-sentence trail straight into line 1. | Camera returns to frame 1's exact pose & lighting (`seam < 3.0`). |
+## 2. Anti-Repetition & Smart Bait Rules (Mandatory)
+- Always check `brand/memory/episode_log.yaml` and `brand/hook_playbook.md` before scripting.
+- **Never repeat** the same `hook_type`, `structure`, `opening_set`, or `palette` two episodes in a row.
+- **Smart Bait Only:** Open with an honest, intriguing paradox, scale shock, or "What if..." tension — **never** cheap ragebait or fake clickbait.
 
 ---
 
-## 3. Long-Form Formula (16:9 — 6 to 12 minutes, Chaptered)
-- **Cold Open (0:00–0:25):** Cinematic teaser of the central mystery/turning point — no channel intro bumper.
-- **5–7 Escalating Chapters:** Each chapter (60–110 s) follows its own mini-arc (*setup → tension → visual mechanism/evidence → turning point*) and ends on an open question that pulls straight into the next chapter's 3D set.
-- **Mid-Video Teaser CTA (once, ~40–50% mark):** One natural sentence after delivering real value (*"And what happened next completely broke the system — if you're enjoying this miniature breakdown, subscribe so you don't miss part two."*).
-- **Built-in Shorts Extraction (`clips:`):** Tag 2–4 self-contained 45–65 s story peaks in `episode.yaml` so `engine.cli ... repurpose` automatically exports 9:16 vertical shorts from the exact same 3D world.
-- **End Card (final 10 s, NO loop):** Calm diorama hold with visual space on the right half for YouTube end-screen video cards + one thoughtful comment question.
+## 3. Short-Form Formula (9:16 — 50 to 75 seconds)
+Rotate across the 5 structures in `brand/hook_playbook.md` (`timeline_zoom`, `mystery_unfold`, `domino_chain`, `two_sides_clash`, `micro_to_macro`). Core rhythm:
+1. **0–4 s — Smart Bait Hook:** Drop straight into the *What-If* premise, impossible detail, or scale shock.
+2. **5–18 s — Grounded Setup / Historical Spark:** Anchor the premise in a real object, law of nature, or quick historical moment (*"Back in 1899, someone actually tried a smaller version of this..."*).
+3. **19–45 s — Escalating Science & Visual Proof:** Step through the real physics/consequences (something changes visually every **2.5–4 s** — camera push, cutaway diagram, live counter, silhouette comparison).
+4. **46–60 s — The Zoom-Out Twist + Light Modern Wink:** Flip the expectation with a dry, relatable modern-day comparison or ironic twist.
+5. **61–72 s — Memorable Payoff + Engagement Trigger:** One crisp takeaway + ONE natural comment question + seamless loop into line 1 (or clean mic-drop ending for variety).
 
 ---
 
-## 4. Three Supported Narrative Modes
-Specify `mode:` in `idea.md`:
-1. **`cinematic_mini_doc` (Default):** Hidden history, business/biography turning points, psychology, and unseen real-world systems.
-2. **`what_if`:** Extreme thought experiments & visual scale comparisons (*Minute 1 → Day 1 → Year 100*) with live 3D gauges/counters.
-3. **`ensemble`:** Character-driven stories with 2–3 rotating paper-cut personas and snappy micro-dialogues (max 4 short spoken lines per short, distinct voice per character).
+## 4. Long-Form Formula (16:9 — 6 to 12 minutes, Chaptered)
+- **Cold Open (0:00–0:25):** Drop straight into the wild peak of the *What-If* or historical turning point — zero channel intro bumper.
+- **5–7 Escalating Chapters:** Mix thought-experiment stages (*Minute 1 → Day 1 → Year 100*) with real historical case studies and science breakdowns. Each chapter ends on an open question that pulls into the next 3D diorama.
+- **Mid-Video Teaser CTA (once, ~45% mark):** One brief, natural line after delivering real value.
+- **Built-in Shorts (`clips:`):** Tag 2–4 self-contained 45–65 s highlights in `episode.yaml` for automatic 9:16 repurposing via `engine.cli ... repurpose`.
+- **End Card (final 10 s, NO loop):** Calm diorama hold with space on the right half for YouTube end-screen cards + one comment question.
 
 ---
 
-## 5. Multi-Platform Engagement Rules
-- **One comment trigger per video** (question, myth-check, or "what would you have done?" dilemma) — repeated as the pinned comment in `publish/publish.md`.
-- **Mute-readable:** Every key number, cause, and contrast must be legible without sound via animated paper tags, props, and safe-zone captions.
-- **Zero clutter:** Max 3 paper labels on screen at once; never place text over a character's face or outside the universal vertical safe zone (`x: 6%–84%`, `y: 13%–75%`).
+## 5. Multi-Platform Safe Zones & Polish
+- Universal vertical safe zone (`x: 6%–84%`, `y: 13%–75%`) enforced by `engine/qa.py` so YouTube Shorts, TikTok, Instagram Reels, and Facebook Reels UI never covers captions, tags, or key subjects.
+- Always pass `brand/proof_checklist.md` before every gate (including `test5s` 5-second motion + voice preview before full 1080p Blender render).
