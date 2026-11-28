@@ -5,7 +5,12 @@ description: Write Channel 2 scripts for 9:16 Shorts (50-75s) and 16:9 Long-Form
 
 # write-script (Channel 2 Script & Voice Director)
 
-Always read `brand/show_bible.md` and `brand/channel.yaml` before drafting.
+Always read `brand/show_bible.md`, `brand/hook_playbook.md`, `brand/memory/episode_log.yaml`, and `brand/channel.yaml` before drafting.
+
+## Anti-Repetition & Smart Bait Check (Mandatory)
+1. Read `brand/memory/episode_log.yaml` and pick a `hook_type`, `structure`, `palette`, and `opening_set` that **differ from the previous episode** so YouTube never flags the channel as repetitious/template content.
+2. Pick from the 6 classy non-ragebait hook archetypes in `brand/hook_playbook.md` (`impossible_detail`, `polite_myth_flip`, `in_media_res`, `scale_shock`, `unseen_consequence`, `open_riddle`). Never use cheap ragebait or fake claims.
+3. Verify Gate 1 items in `brand/proof_checklist.md` before presenting the script.
 
 ## Core Identity (Distinct from Channel 1)
 - **NO slapstick experimenter mascot.** Channel 2 feels like a sleek, tactile **miniature paper-cut cinema film** — atmospheric, sharp, curious, slightly mysterious, and deeply satisfying.

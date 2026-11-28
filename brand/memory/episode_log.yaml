@@ -1,0 +1,12 @@
+# Channel 2 Episode Variation Log
+# Checked before every new script so we NEVER repeat the same hook, structure, palette, or opening set back-to-back.
+
+episodes:
+  - slug: 2026-11-28-pilot-demo
+    format: short
+    hook_type: in_media_res
+    structure: micro_to_macro
+    palette: midnight_gold
+    opening_set: study
+    ending_style: callback_loop
+    voice: en-US-BrianNeural

@@ -23,8 +23,11 @@ formats:
     loop: false
 
 voice:
-  provider: "edge"                   # edge | elevenlabs | openai | gemini
-  name: "en-US-BrianNeural"          # Warm, grounded storyteller (distinct from Channel 1 Ryan/Andrew)
+  provider: "voicestudio"            # voicestudio (local voice clone) | edge | elevenlabs | openai
+  name: "fright"                     # Your VoiceStudio saved clone name/ID (replace once you record a dedicated ch2 clone)
+  instruct: ""                       # Leave empty for natural voice clones (OmniVoice uses ref audio tone)
+  fallback_provider: "edge"
+  fallback_name: "en-US-BrianNeural"
   secondary_voice: "en-US-AvaNeural" # Optional second voice for quotes/dialogues
   rate: "+4%"
   pitch: "+0Hz"

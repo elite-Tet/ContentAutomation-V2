@@ -11,6 +11,7 @@ Commands:
     check               Run final video QC (duration, loudness, loop seam, motion/flashes)
     repurpose           Extract 9:16 shorts from `clips:` in a 16:9 long-form episode
     cleanup             Show reclaimable disk size (`--apply` moves heavy bgr/ & intermediates to Trash)
+    test5s              Render a fast 5-second motion + voice + captions preview clip (`previews/test_5s.mp4`)
     frame <t>           Render one single frame at global timestamp `t` (seconds)
     all                 lint -> voice -> world -> preview -> full
 """
@@ -155,6 +156,48 @@ def run_command(yaml_path, cmd, draft=False, stills=False, force=False, apply=Fa
         return 0
 
     ep = spec.build_episode(yaml_path, format_override=format_override)
+
+    if cmd == 'test5s':
+        # Fast 5-second motion + voice + captions + stereo mix verification clip before full render
+        ep_cut = spec.build_episode(yaml_path, format_override=format_override)
+        dur = min(5.0, ep_cut.total)
+        f_end = max(1, int(round(dur * ep_cut.fps)))
+        out_dir = os.path.join(ep_cut.ep_dir, 'previews')
+        os.makedirs(out_dir, exist_ok=True)
+        raw_mp4 = os.path.join(out_dir, '_test5s_silent.mp4')
+        out_mp4 = os.path.join(out_dir, 'test_5s.mp4')
+        import subprocess
+        proc = subprocess.Popen(
+            [
+                'ffmpeg', '-y', '-v', 'error',
+                '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                '-s', f'{ep_cut.W}x{ep_cut.H}', '-r', str(ep_cut.fps), '-i', '-',
+                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
+                '-pix_fmt', 'yuv420p', raw_mp4,
+            ],
+            stdin=subprocess.PIPE,
+        )
+        try:
+            for fi in range(f_end):
+                im = render.frame_at(ep_cut, fi / ep_cut.fps)
+                proc.stdin.write(im.tobytes())
+        finally:
+            proc.stdin.close()
+            proc.wait()
+        wav = os.path.join(out_dir, '_test5s_mix.wav')
+        cues = [c for c in spec.auto_cues(ep_cut) if c[0] <= dur]
+        m = ep_cut.cfg.get('music') or {}
+        mix.mix_stereo(
+            os.path.join(ep_cut.ep_dir, 'voice', 'voice.wav'),
+            cues, wav, length=dur, mood=m.get('mood', 'mystery'),
+            fade_in=0.05, fade_out=0.25,
+        )
+        mix.mux(raw_mp4, wav, out_mp4)
+        for tmp in (raw_mp4, wav):
+            if os.path.exists(tmp):
+                os.remove(tmp)
+        print(f'test5s: {dur:.1f}s preview -> {os.path.relpath(out_mp4, ROOT)} (in {time.time() - t0:.1f}s)')
+        return 0
 
     if cmd == 'frame':
         t = float(frame_t or 0.0)

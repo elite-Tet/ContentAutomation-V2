@@ -89,7 +89,7 @@ def voice_args(cfg):
         if isinstance(ln, dict):
             if 'gap' in ln:
                 gaps[i] = float(ln['gap'])
-            o = {k: ln[k] for k in ('voice', 'rate', 'pitch', 'chunk_pause', 'chunks', 'provider') if k in ln}
+            o = {k: ln[k] for k in ('voice', 'rate', 'pitch', 'instruct', 'speed', 'seed', 'engine_id', 'chunk_pause', 'chunks', 'provider') if k in ln}
             if o:
                 opts[i] = o
     return dict(
@@ -97,6 +97,10 @@ def voice_args(cfg):
         voice=v.get('name', 'en-US-BrianNeural'),
         rate=v.get('rate', '+4%'),
         pitch=v.get('pitch', '+0Hz'),
+        instruct=v.get('instruct', ''),
+        speed=v.get('speed'),
+        seed=v.get('seed'),
+        engine_id=v.get('engine_id'),
         gap=float(v.get('gap', 0.16)),
         lead=float(v.get('lead', 0.20)),
         tail=float(v.get('tail', 0.20)),
