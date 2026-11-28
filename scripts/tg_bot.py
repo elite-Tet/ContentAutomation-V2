@@ -56,8 +56,11 @@ STAGE_BADGE = {
     'gate1': '📝 Script Ready (Approve)',
     'making_art': '⏳ Drawing Art...',
     'gate2': '🎨 Art Ready (Approve)',
+    'voicing': '⏳ Cloning Voice...',
+    'gate3a_voice': '🎙️ Voice Ready (Listen & Approve)',
     'building_storyboard': '⏳ Building 3D Storyboard...',
     'gate3': '🎬 Storyboard + 5s Ready',
+    'gate3b_storyboard': '🎬 Storyboard + 5s Ready',
     'rendering': '⏳ Rendering 1080p...',
     'gate4': '✅ Final Video Ready!',
     'done': '💾 Saved & Cleaned',
@@ -209,26 +212,30 @@ def send_episode_card(chat_id, slug):
         rows.append([_btn('📝 Step 1: Draft Script + 3 Hooks', f'go:draft:{idx}')])
     elif stage == 'gate1':
         rows.append([_btn('✅ Approve Script → Make Art', f'go:art:{idx}')])
-        rows.append([_btn('⏭ Skip Art → 3D Storyboard', f'go:g3:{idx}'), _btn('✏️ Tweak Script', f'tw:draft:{idx}')])
+        rows.append([_btn('⏭ Skip Art → Clone Voice', f'go:voc:{idx}'), _btn('✏️ Tweak Script', f'tw:draft:{idx}')])
     elif stage in ('gate2', 'making_art'):
-        rows.append([_btn('✅ Approve Art → Voice + 3D + 5s Test', f'go:g3:{idx}')])
+        rows.append([_btn('✅ Approve Art → Clone Voice First', f'go:voc:{idx}')])
         rows.append([_btn('🔄 Redo Art', f'go:art:{idx}')])
-    elif stage in ('gate3', 'building_storyboard'):
+    elif stage in ('gate3a_voice', 'voicing'):
+        rows.append([_btn('✅ Voice Approved → 3D Storyboard & 5s Test', f'go:sb:{idx}')])
+        rows.append([_btn('✏️ Tweak Voice / Lines', f'tw:voc:{idx}'), _btn('🔁 Re-Clone Voice', f'go:voc:{idx}')])
+    elif stage in ('gate3', 'gate3b_storyboard', 'building_storyboard'):
         rows.append([_btn('🚀 Approve → Render Full 1080p', f'go:fin:{idx}')])
-        rows.append([_btn('✏️ Tweak Scenes / Voice', f'tw:g3:{idx}'), _btn('🔁 Redo Storyboard', f'go:g3:{idx}')])
+        rows.append([_btn('✏️ Tweak Scenes / Camera', f'tw:sb:{idx}'), _btn('🔁 Redo Storyboard', f'go:sb:{idx}')])
     elif stage in ('gate4', 'rendering'):
         rows.append([_btn('💾 Keep & Clean Disk (bgr/)', f'go:cln:{idx}')])
         if fmt == 'long':
             rows.append([_btn('📱 Extract 9:16 Shorts', f'go:rep:{idx}')])
         rows.append([_btn('🔁 Re-Render Final', f'go:fin:{idx}')])
     else:
-        rows.append([_btn('🎬 Re-Run Storyboard + 5s Test', f'go:g3:{idx}')])
+        rows.append([_btn('🎙️ Re-Run Voice Check', f'go:voc:{idx}')])
 
-    # Manual jump buttons (always handy if you want to skip or re-run any stage)
+    # Manual jump buttons (always handy if you want to jump straight to any stage)
     rows.append([
         _btn('📝 Script', f'go:draft:{idx}'),
         _btn('🎨 Art', f'go:art:{idx}'),
-        _btn('🎬 Gate 3', f'go:g3:{idx}'),
+        _btn('🎙️ Voice', f'go:voc:{idx}'),
+        _btn('🎬 Board', f'go:sb:{idx}'),
         _btn('🚀 Final', f'go:fin:{idx}'),
     ])
     rows.append([_btn('🧹 Cleanup Disk', f'go:cln:{idx}'), _btn('📂 All Episodes', 'm:eps'), _btn('🏠 Home', 'm:home')])
@@ -287,14 +294,17 @@ def _run_step_bg(chat_id, slug, action, feedback=''):
     labels = {
         'draft': ('📝 Drafting Script + 3 Hooks (~1 min)...', [PY, 'scripts/pipeline.py', 'draft', slug] + (['--feedback', feedback] if feedback else [])),
         'art':   ('🎨 Generating Sample B Paper-Cut Art...', [PY, 'scripts/pipeline.py', 'make-art', slug]),
-        'g3':    ('🎬 Running VoiceStudio Clone + 3D Storyboard + Safe Zones + 5s Test (~1–2 min)...',
-                  [PY, 'scripts/pipeline.py', 'gate3-prep', slug] + (['--feedback', feedback] if feedback else [])),
-        'fin':   ('🚀 Rendering Full 1080p 3D World + Stereo Master + Thumbnails...', [PY, 'scripts/pipeline.py', 'render-final', slug]),
+        'voc':   ('🎙️ Cloning Voice in VoiceStudio + Aligning Words...', [PY, 'scripts/pipeline.py', 'voice-prep', slug] + (['--feedback', feedback] if feedback else [])),
+        'sb':    ('🎬 Building 3D Storyboard + Safe Zones + 5s Preview...', [PY, 'scripts/pipeline.py', 'storyboard-prep', slug] + (['--feedback', feedback] if feedback else [])),
+        'g3':    ('🎬 Running Voice + 3D Storyboard...', [PY, 'scripts/pipeline.py', 'gate3-prep', slug] + (['--feedback', feedback] if feedback else [])),
+        'fin':   ('🚀 Rendering Full 1080p 3D World + Stereo Master + A/B Kit...', [PY, 'scripts/pipeline.py', 'render-final', slug]),
         'rep':   ('📱 Extracting 9:16 Shorts from 16:9 Episode...', [PY, '-m', 'engine.cli', f'episodes/{slug}/episode.yaml', 'repurpose']),
         'cln':   ('🧹 Running Cleanup Crew (freeing Blender bgr/ & temp files)...', [PY, '-m', 'engine.cleanup', f'episodes/{slug}', '--purge']),
     }
     start_msg, cmd = labels[action]
-    send_msg(chat_id, f'[{slug}]\n{start_msg}')
+    # Note: draft/art/voc/sb/g3/fin send their own live-updating step-by-step progress card!
+    if action in ('rep', 'cln'):
+        send_msg(chat_id, f'[{slug}]\n{start_msg}')
 
     def worker():
         try:
@@ -316,7 +326,7 @@ def _run_step_bg(chat_id, slug, action, feedback=''):
                     'What do you think? Tap a button below:',
                     inline=[
                         [_btn('✅ Approve → Make Art', f'go:art:{idx}')],
-                        [_btn('⏭ Skip Art → 3D Storyboard', f'go:g3:{idx}'), _btn('✏️ Tweak Script', f'tw:draft:{idx}')],
+                        [_btn('⏭ Skip Art → Clone Voice', f'go:voc:{idx}'), _btn('✏️ Tweak Script', f'tw:draft:{idx}')],
                         [_btn('🔄 Redo Script', f'go:draft:{idx}'), _btn('🏠 Home', 'm:home')],
                     ],
                 )
@@ -325,27 +335,37 @@ def _run_step_bg(chat_id, slug, action, feedback=''):
                     chat_id,
                     f'🎨 GATE 2 — Art Cutouts Ready!\n{out[-500:]}',
                     inline=[
-                        [_btn('✅ Approve Art → Voice + 3D + 5s Test', f'go:g3:{idx}')],
+                        [_btn('✅ Approve Art → Clone Voice First', f'go:voc:{idx}')],
                         [_btn('🔄 Redo Art', f'go:art:{idx}'), _btn('🏠 Home', 'm:home')],
                     ],
                 )
-            elif action == 'g3':
+            elif action == 'voc':
                 send_msg(
                     chat_id,
-                    f'🎬 GATE 3 — Storyboard, Safe Zones & 5s Motion Test sent above!\nCheck the video + your cloned voice, then tap:',
+                    '🎙️ GATE 3A — Listen to your cloned voice clip above!\nApprove it before we spend time rendering the 3D storyboard:',
+                    inline=[
+                        [_btn('✅ Voice Approved → Build 3D Storyboard & 5s Test', f'go:sb:{idx}')],
+                        [_btn('✏️ Tweak Voice / Script', f'tw:voc:{idx}'), _btn('🔁 Re-Clone Voice', f'go:voc:{idx}')],
+                        [_btn('🏠 Home', 'm:home')],
+                    ],
+                )
+            elif action in ('sb', 'g3'):
+                send_msg(
+                    chat_id,
+                    '🎬 GATE 3B — Storyboard, Safe Zones & 5s Motion Test sent above!\nCheck framing & motion, then tap:',
                     inline=[
                         [_btn('🚀 Approve → Render Full 1080p', f'go:fin:{idx}')],
-                        [_btn('✏️ Tweak Scenes / Voice', f'tw:g3:{idx}'), _btn('🔁 Retry Gate 3', f'go:g3:{idx}')],
-                        [_btn('🏠 Home', 'm:home')],
+                        [_btn('✏️ Tweak Scenes / Camera', f'tw:sb:{idx}'), _btn('🔁 Redo Storyboard', f'go:sb:{idx}')],
+                        [_btn('🎙️ Redo Voice Instead', f'go:voc:{idx}'), _btn('🏠 Home', 'm:home')],
                     ],
                 )
             elif action == 'fin':
                 send_msg(
                     chat_id,
-                    f'🎉 GATE 4 — Final 1080p Video & Thumbnails sent above!',
+                    '🎉 GATE 4 — Final 1080p Video, A/B Thumbnails & Ready-to-Post Copy sent above!',
                     inline=[
                         [_btn('💾 Keep & Clean Disk (bgr/)', f'go:cln:{idx}')],
-                        [_btn('✏️ Request Edits', f'tw:g3:{idx}'), _btn('🏠 Home', 'm:home')],
+                        [_btn('✏️ Request Edits', f'tw:sb:{idx}'), _btn('🏠 Home', 'm:home')],
                     ],
                 )
             elif action == 'cln':

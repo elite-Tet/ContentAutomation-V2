@@ -119,10 +119,10 @@ def _tts_voicestudio(text, path, voice, rate='+0%', instruct='', speed=None, see
 
 
 def _voicestudio_transcribe_words(vs_bin, wav_path):
-    """Try local VoiceStudio ASR (Whisper MLX) for exact word timestamps; return [] if STT model not installed."""
+    """Run local VoiceStudio Whisper MLX (--json verbose_json) for accurate segment/word timestamps."""
     try:
         r = subprocess.run(
-            [vs_bin, 'transcribe', wav_path, '--format', 'verbose_json'],
+            [vs_bin, '--json', 'transcribe', wav_path, '--format', 'verbose_json'],
             capture_output=True, text=True, timeout=120,
         )
         if r.returncode != 0:
@@ -136,10 +136,16 @@ def _voicestudio_transcribe_words(vs_bin, wav_path):
                     words.append(dict(w=txt, start=float(w.get('start', 0.0)), end=float(w.get('end', 0.0))))
             if not words:
                 for seg in data.get('segments') or []:
-                    for w in seg.get('words') or []:
-                        txt = (w.get('word') or w.get('text') or '').strip()
-                        if txt:
-                            words.append(dict(w=txt, start=float(w.get('start', 0.0)), end=float(w.get('end', 0.0))))
+                    if seg.get('words'):
+                        for w in seg['words']:
+                            txt = (w.get('word') or w.get('text') or '').strip()
+                            if txt:
+                                words.append(dict(w=txt, start=float(w.get('start', 0.0)), end=float(w.get('end', 0.0))))
+                    elif seg.get('text'):
+                        s0, s1 = float(seg.get('start', 0.0)), float(seg.get('end', 0.0))
+                        seg_w = _proportional_words(seg['text'], max(0.05, s1 - s0))
+                        for w in seg_w:
+                            words.append(dict(w=w['w'], start=round(s0 + w['start'], 3), end=round(s0 + w['end'], 3)))
         return words
     except Exception:
         return []

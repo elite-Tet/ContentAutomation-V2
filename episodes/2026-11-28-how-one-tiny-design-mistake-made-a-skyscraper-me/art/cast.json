@@ -1,0 +1,12 @@
+[
+  {
+    "file": "art/tower_curve_prop.png",
+    "prompt": "Using the exact Theatrical Miniature Diorama Paper-Cut style of the reference: A single prop in the exact same Theatrical Miniature Diorama Paper-Cut style (stacked matte cardstock layers, crisp hand-cut edges, soft shadows between layers, no black outlines): a tall skyscraper slice with a concave inward-curving south face, built from pale parchment cream (#F4ECD8) and faint gold-tinted glass panels in burnished gold (#E5B24C), set on a deep crimson-charcoal base (#2A1E24) with a few thin gold horizontal fins across the curved face, and a faint crimson (#C83E3B) warm rim on one edge. Front view, whole object cleanly inside frame, plain flat medium-grey (#808080) background, no floor shadow, no text.",
+    "ref": ["assets/cast/style_ref.png"]
+  },
+  {
+    "file": "art/parked_sedan_prop.png",
+    "prompt": "Using the exact Theatrical Miniature Diorama Paper-Cut style of the reference: A single prop in the exact same Theatrical Miniature Diorama Paper-Cut style (stacked matte cardstock layers, crisp hand-cut edges, soft shadows between layers, no black outlines): a parked vintage-style luxury sedan in side three-quarter view, built from deep charcoal (#1B1A22) body layers, muted crimson (#C83E3B) accent panels, and burnished gold (#E5B24C) chrome-like trim strips along the sills and window frame, with wheels as stacked charcoal cardstock circles and a small scorched-brown (#7A4B3A) patch on the front trim. Front three-quarter view, whole object cleanly inside frame, plain flat medium-grey (#808080) background, no floor shadow, no text.",
+    "ref": ["assets/cast/style_ref.png"]
+  }
+]

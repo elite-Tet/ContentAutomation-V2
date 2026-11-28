@@ -1,0 +1,29 @@
+GATE 1 - Tiny Design Mistake / Skyscraper Melts Cars
+Short 9:16 | unseen_consequence | domino_chain | crimson_archive | street | riddle_to_hook loop
+
+HOOK OPTIONS
+A (selected): Across a London street, a parked car began to scorch. The building above it looked perfectly fine.
+B: One gently curved wall of glass turned a city sidewalk into a spotlight.
+C: A tower was finished, approved, and admired. So why was a car across the street getting scorched?
+
+CLEAN SCRIPT
+1. Across a London street, a parked car began to scorch.
+2. The building above it looked perfectly fine.
+3. It was 20 Fenchurch Street, nicknamed the Walkie-Talkie.
+4. Its south face curves inward, like the inside of a spoon.
+5. A curve like that can work as a mirror.
+6. Sunlight bounced off the glass and gathered into one hot patch on the pavement.
+7. In 2013, that patch found a parked Jaguar. Its trim scorched.
+8. A barber shop's doormat scorched too, and the press called it the Walkie Scorchie.
+9. The shape had looked elegant on paper. The sun simply hadn't been consulted.
+10. The architect, Rafael Viñoly, later admitted: "We made a lot of mistakes with this building."
+11. The fix was unglamorous: metal fins, about 38 centimeters long, fixed across the curved face to shade the glare.
+12. The lesson: a beautiful shape can aim the sun before a single brick is laid.
+13. Would you have caught it on the drawings?
+14. It all began with one elegant curve.
+
+NEW CUTOUTS (2 of max 4)
+- art/tower_curve_prop.png: concave glass tower, gold fins
+- art/parked_sedan_prop.png: charcoal sedan, scorched trim
+
+NOTES: Sources in idea.md. Title says "tiny," but the cause is the curved shape. Keep or retitle? Approve, or send feedback.

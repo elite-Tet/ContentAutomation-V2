@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Channel 2 Automated Pipeline Engine (called by scripts/tg_bot.py or CLI).
+"""Channel 2 Automated Pipeline Engine with Live Step-by-Step Telegram Progress Cards.
 
 Zero ChatGPT browser scraping. One strong local agent (Claude Code CLI) handles
 scripting, fact verification, anti-repetition checks, YAML authoring, and edits.
@@ -8,7 +8,6 @@ VoiceStudio handles local voice cloning; Blender EEVEE handles 3D paper worlds.
 import argparse
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -36,31 +35,43 @@ def _read_tg_creds():
     return token, chat_id
 
 
-def tg_send_text(text, buttons=None):
+def _tg_call(method, payload):
     token, chat_id = _read_tg_creds()
     if not token or not chat_id:
-        print(f'[TG local] {text[:300]}')
-        return False
-    url = f'https://api.telegram.org/bot{token}/sendMessage'
-    payload = {'chat_id': chat_id, 'text': text[:4000]}
+        return None
+    url = f'https://api.telegram.org/bot{token}/{method}'
+    data = urllib.parse.urlencode({'chat_id': chat_id, **payload}).encode('utf-8')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=20) as resp:
+            return json.loads(resp.read().decode('utf-8')).get('result')
+    except Exception as e:
+        print(f'[TG warn] {method} failed: {e}')
+        return None
+
+
+def tg_send_text(text, buttons=None):
+    payload = {'text': text[:4000]}
     if buttons:
         payload['reply_markup'] = json.dumps({'inline_keyboard': buttons})
-    data = urllib.parse.urlencode(payload).encode('utf-8')
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=25) as resp:
-            return resp.status == 200
-    except Exception as e:
-        print(f'[TG warn] sendMessage failed: {e}')
-        return False
+    res = _tg_call('sendMessage', payload)
+    if res is None:
+        print(f'[TG local] {text[:300]}')
+    return res
 
 
-def tg_send_file(kind, file_path, caption=''):
+def tg_edit_text(message_id, text):
+    if not message_id:
+        return None
+    return _tg_call('editMessageText', {'message_id': str(message_id), 'text': text[:4000]})
+
+
+def tg_send_file(kind, file_path, caption='', title=''):
     token, chat_id = _read_tg_creds()
     if not token or not chat_id:
         print(f'[TG local] {kind}: {file_path}')
         return False
-    method = 'sendPhoto' if kind == 'photo' else 'sendVideo'
-    field = 'photo' if kind == 'photo' else 'video'
+    method_map = {'photo': ('sendPhoto', 'photo'), 'video': ('sendVideo', 'video'), 'audio': ('sendAudio', 'audio')}
+    method, field = method_map.get(kind, ('sendDocument', 'document'))
     cmd = [
         'curl', '-sS', '-X', 'POST',
         f'https://api.telegram.org/bot{token}/{method}',
@@ -69,8 +80,82 @@ def tg_send_file(kind, file_path, caption=''):
     ]
     if caption:
         cmd += ['-F', f'caption={caption[:950]}']
+    if kind == 'audio' and title:
+        cmd += ['-F', f'title={title[:120]}', '-F', 'performer=Channel 2 Studio']
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     return r.returncode == 0 and '"ok":true' in r.stdout
+
+
+class LiveProgress:
+    """Edits ONE clean live progress checklist card on Telegram so you see every step without chat spam."""
+
+    def __init__(self, slug, header, steps):
+        self.slug = slug
+        self.header = header
+        self.steps = list(steps)
+        self.states = ['pending'] * len(self.steps)
+        self.detail = ''
+        self.t0 = time.time()
+        self.msg_id = None
+        res = tg_send_text(self._render())
+        if isinstance(res, dict) and res.get('message_id'):
+            self.msg_id = res['message_id']
+
+    def _elapsed(self):
+        s = int(time.time() - self.t0)
+        return f'{s // 60}m {s % 60:02d}s' if s >= 60 else f'{s}s'
+
+    def _render(self):
+        icons = {'done': '✅', 'running': '⏳', 'pending': '⬜', 'failed': '❌'}
+        done_n = sum(1 for st in self.states if st == 'done')
+        pct = int(round(100 * done_n / max(1, len(self.steps))))
+        bar_fill = int(round(pct / 10))
+        bar = '█' * bar_fill + '░' * (10 - bar_fill)
+        lines = [
+            f'{self.header}',
+            f'📁 {self.slug}',
+            f'[{bar}] {pct}%  ·  ⏱ {self._elapsed()}',
+            '',
+        ]
+        for idx, (label, st) in enumerate(zip(self.steps, self.states), 1):
+            lines.append(f'{icons.get(st, "⬜")} {idx}. {label}')
+        if self.detail:
+            lines += ['', f'↳ {self.detail}']
+        return '\n'.join(lines)
+
+    def start(self, idx, detail=''):
+        for i in range(idx):
+            if self.states[i] == 'running':
+                self.states[i] = 'done'
+        self.states[idx] = 'running'
+        self.detail = detail
+        self._push()
+
+    def note(self, detail):
+        self.detail = detail
+        self._push()
+
+    def done(self, idx, detail=''):
+        self.states[idx] = 'done'
+        self.detail = detail
+        self._push()
+
+    def finish(self, detail='All steps complete!'):
+        self.states = ['done'] * len(self.steps)
+        self.detail = detail
+        self._push()
+
+    def fail(self, idx, err):
+        self.states[idx] = 'failed'
+        self.detail = f'Failed: {str(err)[:220]}'
+        self._push()
+
+    def _push(self):
+        txt = self._render()
+        if self.msg_id:
+            tg_edit_text(self.msg_id, txt)
+        else:
+            print(txt)
 
 
 def _state_path(slug):
@@ -99,25 +184,29 @@ def save_state(slug, updates):
     return st
 
 
-def _run_claude(prompt, model=None, timeout=600):
-    """Run headless Claude Code inside Video_channel2 (strictly allowlisted, no uploads)."""
+def _run_claude(prompt, model='sonnet', timeout=600):
+    """Run headless Claude Code with token-smart model routing (Sonnet default; falls back to account default on error)."""
     if not Path(CLAUDE_BIN).exists():
         raise RuntimeError(f'Claude CLI not found at {CLAUDE_BIN}')
     allowed = [
         'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch',
         'Bash(.venv/bin/python:*)', 'Bash(ls:*)', 'Bash(mkdir:*)', 'Bash(cp:*)',
     ]
-    cmd = [
-        CLAUDE_BIN, '-p', prompt,
-        '--permission-mode', 'dontAsk',
-        '--allowedTools', ','.join(allowed),
-    ]
-    if model:
-        cmd += ['--model', model]
-    r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=timeout)
-    if r.returncode != 0:
-        raise RuntimeError(f'Claude CLI failed (exit {r.returncode}): {(r.stderr or r.stdout)[-400:]}')
-    return r.stdout.strip()
+    attempts = [model, None] if model else [None]
+    last_err = ''
+    for m in attempts:
+        cmd = [
+            CLAUDE_BIN, '-p', prompt,
+            '--permission-mode', 'dontAsk',
+            '--allowedTools', ','.join(allowed),
+        ]
+        if m:
+            cmd += ['--model', m]
+        r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=timeout)
+        if r.returncode == 0:
+            return r.stdout.strip()
+        last_err = (r.stderr or r.stdout)[-400:]
+    raise RuntimeError(f'Claude CLI failed: {last_err}')
 
 
 def cmd_doctor():
@@ -155,7 +244,7 @@ def cmd_doctor():
 
 
 def cmd_draft(slug, feedback=''):
-    """Gate 1: Write idea.md (3 non-ragebait hooks + verified sources), script.md, and art/cast.json."""
+    """Gate 1: Write idea.md, script.md, and art/cast.json with live progress updates."""
     ep_dir = ROOT / 'episodes' / slug
     if not ep_dir.exists():
         raise FileNotFoundError(f'Episode folder missing: {ep_dir}')
@@ -163,27 +252,41 @@ def cmd_draft(slug, feedback=''):
     fmt = st.get('format', 'short')
     topic = st.get('topic', slug)
 
-    fb_block = f'\nThe user requested these changes to the existing draft:\n<<<{feedback}>>>\nUpdate idea.md, script.md, and art/cast.json to apply every point.\n' if feedback else ''
-    prompt = f"""You are the Channel 2 Creative Director working inside {ROOT}.
-Read: AGENTS.md, brand/channel.yaml, brand/show_bible.md, brand/hook_playbook.md, brand/directing_playbook.md, brand/art_prompts.md, brand/memory/episode_log.yaml, and assets/LIBRARY.md.
-
-Episode folder: episodes/{slug}/
-Topic: "{topic}"
-Format: {fmt} ({'9:16 55-70s looping Short' if fmt == 'short' else '16:9 6-10 min chaptered Long-Form'})
-{fb_block}
-Do ONLY Gate 1 (do NOT render video or run voice yet):
-1. Pick a hook_type, structure, palette, and opening_set that DIFFER from the last entry in brand/memory/episode_log.yaml.
-2. Verify all science/history facts using WebSearch if needed.
-3. Write episodes/{slug}/idea.md with: Concept, chosen hook_type/structure/palette, 3 classy non-ragebait Hook Options (A/B/C), and Verified Facts + Sources.
-4. Write episodes/{slug}/script.md with: Part 1 Clean Narration (numbered lines), Part 2 Performance Narration, and Part 3 Visual Directing Shot Sheet (using cinematic angles from brand/directing_playbook.md: OTS, top-down, cutaway, spotlight close-up, wide scale reveal).
-5. Write episodes/{slug}/art/cast.json: a JSON array of ONLY the new cutouts needed (max 4 for short, max 8 for long), each object:
-   {{"file": "art/<name>.png", "prompt": "<Sample B Theatrical Miniature Diorama Paper-Cut prompt per brand/art_prompts.md>", "ref": ["assets/cast/style_ref.png"]}}
-   Use [] if no new cutouts are needed.
-6. Write a short, phone-friendly summary (under 1800 chars) to episodes/{slug}/gate1_summary.txt showing: the 3 hook options, the full clean script, and the short list of new cutouts.
-"""
+    prog = LiveProgress(slug, '📝 Gate 1 — Drafting Script & Hooks', [
+        'Load Channel 2 rules & anti-repetition log',
+        'Verify facts, write 3 hooks, script & shot sheet',
+        'Build cast list & send summary',
+    ])
+    prog.start(0, f'Topic: {topic}')
     save_state(slug, {'stage': 'drafting'})
-    _run_claude(prompt, timeout=480)
-    save_state(slug, {'stage': 'gate1'})
+
+    fb_block = f'\nUser changes to apply:\n<<<{feedback}>>>\nUpdate idea.md, script.md, and art/cast.json.\n' if feedback else ''
+    prompt = f"""Channel 2 Gate 1 inside {ROOT}.
+Read ONLY these 3 compact files first (save tokens): brand/quick_brief.md, brand/memory/episode_log.yaml, assets/LIBRARY.md.
+
+Episode: episodes/{slug}/ | Topic: "{topic}" | Format: {fmt}
+{fb_block}
+Do ONLY Gate 1 (no rendering/voice):
+1. Pick hook_type, structure, palette, opening_set that DIFFER from the last entry in episode_log.yaml.
+2. Verify key science/history facts concisely via WebSearch if unsure.
+3. Write episodes/{slug}/idea.md (concept, chosen variation tags, 3 non-ragebait Hook Options A/B/C, verified facts + sources).
+4. Write episodes/{slug}/script.md (Part 1 Clean Narration numbered lines, Part 2 Performance Notes, Part 3 Visual Shot Sheet with varied camera angles: OTS, top-down, cutaway, close-up, wide reveal).
+5. Write episodes/{slug}/art/cast.json (up to 8-10 items for short, 14 for long):
+   - MULTI-STATE RULE: Every transforming hero prop MUST have 2-3 distinct drawn states (e.g. normal -> mid -> after), chaining state 2/3 with `"ref": ["episodes/{slug}/art/<state1>.png", "assets/cast/style_ref.png"]`! NEVER rely on stretching/flattening 1 static prop.
+   - Give recurring characters 3-4 distinct pose/expression states chained from pose 1 + `assets/cast/style_ref.png`.
+   - Format: `{{"file": "art/<name>.png", "prompt": "<Sample B stacked matte cardstock prompt, flat #808080 grey bg, no floor shadow>", "ref": ["assets/cast/style_ref.png"]}}`.
+6. Write concise phone summary (<1800 chars) to episodes/{slug}/gate1_summary.txt (3 hooks, clean script, grouped multi-state art list).
+"""
+    try:
+        prog.start(1, 'AI (Sonnet) is verifying facts, writing 3 hooks & multi-state cast list...')
+        _run_claude(prompt, model='sonnet', timeout=480)
+        prog.start(2, 'Saving state & preparing Telegram review...')
+        save_state(slug, {'stage': 'gate1'})
+        prog.finish('Script + 3 Hooks ready for your approval!')
+    except Exception as e:
+        prog.fail(1, e)
+        raise
+
     summary_p = ep_dir / 'gate1_summary.txt'
     txt = summary_p.read_text(encoding='utf-8') if summary_p.exists() else (ep_dir / 'script.md').read_text(encoding='utf-8')[:2200]
     print(txt)
@@ -191,7 +294,7 @@ Do ONLY Gate 1 (do NOT render video or run voice yet):
 
 
 def cmd_make_art(slug):
-    """Gate 2: Generate cutouts in art/cast.json (Gemini API or Hermes Gemini fallback) and run cut_sheet.py."""
+    """Gate 2: Generate cutouts in art/cast.json and run cut_sheet.py with live per-image progress."""
     ep_dir = ROOT / 'episodes' / slug
     cast_p = ep_dir / 'art' / 'cast.json'
     if not cast_p.exists():
@@ -204,66 +307,78 @@ def cmd_make_art(slug):
         save_state(slug, {'stage': 'gate2'})
         return 0
 
+    steps = ['Prepare art generator & Sample B style lock'] + [f"Draw & cut out {Path(it['file']).name}" for it in items]
+    prog = LiveProgress(slug, '🎨 Gate 2 — Generating Paper-Cut Art', steps)
+    prog.start(0, f'{len(items)} cutout(s) queued')
     save_state(slug, {'stage': 'making_art'})
     has_api = bool(os.environ.get('GEMINI_API_KEY'))
     made = []
 
-    if not has_api and HERMES_CHROME.exists():
-        subprocess.run([str(HERMES_CHROME)], capture_output=True, timeout=30)
+    try:
+        if not has_api and HERMES_CHROME.exists():
+            subprocess.run([str(HERMES_CHROME)], capture_output=True, timeout=30)
+        prog.done(0)
 
-    for idx, it in enumerate(items, 1):
-        rel = it['file']
-        raw_out = ep_dir / rel
-        raw_out.parent.mkdir(parents=True, exist_ok=True)
-        nobg_out = raw_out.with_name(raw_out.stem + '_nobg.png')
-        if nobg_out.exists():
+        for idx, it in enumerate(items, 1):
+            rel = it['file']
+            raw_out = ep_dir / rel
+            raw_out.parent.mkdir(parents=True, exist_ok=True)
+            nobg_out = raw_out.with_name(raw_out.stem + '_nobg.png')
+            prog.start(idx, f'Generating image {idx}/{len(items)}: {raw_out.name}...')
+            if nobg_out.exists():
+                made.append(nobg_out)
+                prog.done(idx, f'Reused existing {nobg_out.name}')
+                continue
+
+            if has_api:
+                from google import genai
+                from google.genai import types
+                from PIL import Image
+                client = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
+                contents = [it['prompt']]
+                for r_rel in it.get('ref') or [str(STYLE_REF)]:
+                    rp = Path(r_rel) if Path(r_rel).is_absolute() else (ROOT / r_rel)
+                    if rp.exists():
+                        contents.append(Image.open(rp))
+                resp = client.models.generate_content(
+                    model=os.environ.get('GEMINI_IMAGE_MODEL', 'gemini-2.5-flash-image'),
+                    contents=contents,
+                    config=types.GenerateContentConfig(response_modalities=['IMAGE']),
+                )
+                saved = False
+                for part in resp.candidates[0].content.parts:
+                    if getattr(part, 'inline_data', None):
+                        raw_out.write_bytes(part.inline_data.data)
+                        saved = True
+                        break
+                if not saved:
+                    raise RuntimeError(f'Gemini API returned no image for {rel}')
+            elif HERMES_GEMINI.exists():
+                args = [str(HERMES_GEMINI), '--prompt', it['prompt'], '--out', str(raw_out), '--timeout', '200']
+                if idx == 1:
+                    args.append('--new-chat')
+                for r_rel in it.get('ref') or [str(STYLE_REF)]:
+                    rp = Path(r_rel) if Path(r_rel).is_absolute() else (ROOT / r_rel)
+                    if rp.exists():
+                        args += ['--ref', str(rp)]
+                r = subprocess.run(args, capture_output=True, text=True, timeout=260)
+                if r.returncode != 0 or not raw_out.exists():
+                    raise RuntimeError(f'Gemini browser art failed on {rel}: {(r.stdout + r.stderr)[-250:]}')
+            else:
+                raise RuntimeError('No art backend configured (set GEMINI_API_KEY in .env or enable Hermes Chrome).')
+
+            prog.note(f'Removing background for {raw_out.name}...')
+            subprocess.run([PY, str(ROOT / 'scripts' / 'cut_sheet.py'), str(raw_out), '-o', str(nobg_out)], check=True)
             made.append(nobg_out)
-            continue
+            tg_send_file('photo', str(raw_out), f'[{slug}] Art {idx}/{len(items)}: {raw_out.name}')
+            prog.done(idx, f'Sent {raw_out.name} to Telegram')
 
-        if has_api:
-            # Direct Gemini Image API (fast & zero browser breakage)
-            from google import genai
-            from google.genai import types
-            from PIL import Image
-            client = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
-            contents = [it['prompt']]
-            for r_rel in it.get('ref') or [str(STYLE_REF)]:
-                rp = Path(r_rel) if Path(r_rel).is_absolute() else (ROOT / r_rel)
-                if rp.exists():
-                    contents.append(Image.open(rp))
-            resp = client.models.generate_content(
-                model=os.environ.get('GEMINI_IMAGE_MODEL', 'gemini-2.5-flash-image'),
-                contents=contents,
-                config=types.GenerateContentConfig(response_modalities=['IMAGE']),
-            )
-            saved = False
-            for part in resp.candidates[0].content.parts:
-                if getattr(part, 'inline_data', None):
-                    raw_out.write_bytes(part.inline_data.data)
-                    saved = True
-                    break
-            if not saved:
-                raise RuntimeError(f'Gemini API returned no image for {rel}')
-        elif HERMES_GEMINI.exists():
-            args = [str(HERMES_GEMINI), '--prompt', it['prompt'], '--out', str(raw_out), '--timeout', '200']
-            if idx == 1:
-                args.append('--new-chat')
-            for r_rel in it.get('ref') or [str(STYLE_REF)]:
-                rp = Path(r_rel) if Path(r_rel).is_absolute() else (ROOT / r_rel)
-                if rp.exists():
-                    args += ['--ref', str(rp)]
-            r = subprocess.run(args, capture_output=True, text=True, timeout=260)
-            if r.returncode != 0 or not raw_out.exists():
-                raise RuntimeError(f'Gemini browser art failed on {rel}: {(r.stdout + r.stderr)[-250:]}')
-        else:
-            raise RuntimeError('No art backend configured (set GEMINI_API_KEY in .env or enable Hermes Chrome).')
+        save_state(slug, {'stage': 'gate2'})
+        prog.finish(f'All {len(made)} paper-cut asset(s) ready for approval!')
+    except Exception as e:
+        prog.fail(min(len(steps) - 1, len(made) + 1), e)
+        raise
 
-        # Auto-cut plain background to transparent cutout
-        subprocess.run([PY, str(ROOT / 'scripts' / 'cut_sheet.py'), str(raw_out), '-o', str(nobg_out)], check=True)
-        made.append(nobg_out)
-        tg_send_file('photo', str(raw_out), f'[{slug}] Art {idx}/{len(items)}: {raw_out.name}')
-
-    save_state(slug, {'stage': 'gate2'})
     print(f'Art ready: {len(made)} cutout(s) prepared.')
     return 0
 
@@ -275,96 +390,213 @@ def _run_cli(ep_yaml, *args):
         raise RuntimeError(f"CLI failed: {' '.join(args)} (exit {r.returncode})")
 
 
-def cmd_gate3_prep(slug, feedback=''):
-    """Gate 3: Build episode.yaml + world.yaml (via Claude CLI if script exists) -> VoiceStudio -> draft stills -> safezones -> test5s."""
+def _build_yamls_with_claude(slug, feedback=''):
+    ep_dir = ROOT / 'episodes' / slug
+    if not ((ep_dir / 'script.md').exists() and Path(CLAUDE_BIN).exists()):
+        return
+    fb = f'\nUser feedback to apply:\n<<<{feedback}>>>\n' if feedback else ''
+    prompt = f"""Build episode.yaml + world.yaml for `{slug}` inside {ROOT}.
+Read ONLY (save tokens): brand/quick_brief.md, brand/channel.yaml, episodes/{slug}/script.md, templates/short_episode.yaml, templates/world_diorama.yaml, and list episodes/{slug}/art/.
+{fb}
+1. Write valid episodes/{slug}/episode.yaml (voice provider from brand/channel.yaml, shuffled stereo SFX pools like paper/whoosh/impact/reveal, per-scene `music_mood:` shifts, minimal captions).
+2. Write valid episodes/{slug}/world.yaml using voice time-refs (`during: ["1", "2$"]`), varied camera angles (OTS, top-down, cutaway, close-up, wide reveal), and animate ALL multi-state props & character poses in episodes/{slug}/art/*_nobg.png by swapping states with `show: [t0, t1]` ranges (NEVER stretch/flatten 1 static prop!).
+3. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` until `lint: OK`.
+Do NOT run voice or Blender rendering yet.
+"""
+    _run_claude(prompt, model='sonnet', timeout=480)
+
+
+def cmd_voice_prep(slug, feedback=''):
+    """Gate 3A: Build/update YAML + Lint + Generate cloned voice (VoiceStudio + Whisper MLX) -> send audio to Telegram."""
     ep_dir = ROOT / 'episodes' / slug
     ep_yaml = ep_dir / 'episode.yaml'
-    save_state(slug, {'stage': 'building_storyboard'})
+    prog = LiveProgress(slug, '🎙️ Gate 3A — Voice Clone & Timing Check', [
+        'Build episode.yaml & 3D world.yaml + lint',
+        'Generate cloned narration (VoiceStudio + Whisper MLX)',
+        'Send playable voice audio to Telegram for approval',
+    ])
+    save_state(slug, {'stage': 'voicing'})
+    cur_step = 0
+    try:
+        prog.start(0, 'Updating YAML specs & validating syntax...')
+        has_real_yaml = ep_yaml.exists() and 'Line 1 — Drop straight into' not in ep_yaml.read_text(encoding='utf-8', errors='ignore')
+        if feedback or not has_real_yaml or not (ep_dir / 'world.yaml').exists():
+            _build_yamls_with_claude(slug, feedback=feedback)
+        _run_cli(ep_yaml, 'lint')
+        prog.done(0)
 
-    if (ep_dir / 'script.md').exists() and Path(CLAUDE_BIN).exists():
-        fb = f'\nApply user feedback:\n<<<{feedback}>>>\n' if feedback else ''
-        prompt = f"""You are building Gate 3 for Channel 2 episode `{slug}` inside {ROOT}.
-Read: episodes/{slug}/script.md, brand/channel.yaml, brand/directing_playbook.md, templates/short_episode.yaml, templates/world_diorama.yaml, and list episodes/{slug}/art/.
-{fb}
-1. Write valid episodes/{slug}/episode.yaml (using VoiceStudio provider from brand/channel.yaml, inline [tag]/[*stamp] sparingly, stereo SFX cues, and scenes mapped to Blender 3D shots).
-2. Write valid episodes/{slug}/world.yaml using voice time-refs (`during: ["1", "2$"]`), varied camera angles from brand/directing_playbook.md (OTS, top-down, cutaway, spotlight close-up, wide reveal), and any *_nobg.png cutouts in episodes/{slug}/art/.
-3. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` and fix any lint errors until it prints `lint: OK`.
-Do NOT run full 1080p render yet.
-"""
-        _run_claude(prompt, timeout=480)
+        cur_step = 1
+        prog.start(1, 'Cloning narration locally in VoiceStudio & aligning words...')
+        _run_cli(ep_yaml, 'voice', '--force')
+        prog.done(1)
 
-    _run_cli(ep_yaml, 'lint')
-    _run_cli(ep_yaml, 'voice')
-    _run_cli(ep_yaml, 'world', '--draft', '--stills')
-    _run_cli(ep_yaml, 'preview')
-    _run_cli(ep_yaml, 'test5s')
-    save_state(slug, {'stage': 'gate3'})
-
-    sb = ep_dir / 'previews' / 'storyboard.png'
-    sz = ep_dir / 'previews' / 'safezones.png'
-    t5 = ep_dir / 'previews' / 'test_5s.mp4'
-    qa_txt = (ep_dir / 'previews' / 'qa.txt').read_text(encoding='utf-8') if (ep_dir / 'previews' / 'qa.txt').exists() else ''
-    if sb.exists():
-        tg_send_file('photo', str(sb), f'[{slug}] 3D Storyboard (Draft)')
-    if sz.exists():
-        tg_send_file('photo', str(sz), f'[{slug}] Universal Safe-Zone QA\n{qa_txt[:400]}')
-    if t5.exists():
-        tg_send_file('video', str(t5), f'[{slug}] 5-Second Motion + Cloned Voice Test')
-    print(f'Gate 3 ready for {slug}.')
+        cur_step = 2
+        prog.start(2, 'Exporting voice_preview.mp3 & sending to Telegram...')
+        wav = ep_dir / 'voice' / 'voice.wav'
+        mp3 = ep_dir / 'voice' / 'voice_preview.mp3'
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(wav), '-c:a', 'libmp3lame', '-b:a', '160k', str(mp3)], check=True)
+        tm = json.loads((ep_dir / 'voice' / 'timings.json').read_text(encoding='utf-8'))
+        dur = float(tm.get('total', 0.0))
+        n_lines = len(tm.get('lines') or [])
+        vname = f"{tm.get('provider', '?')}:{tm.get('voice', '?')}"
+        tg_send_file(
+            'audio', str(mp3),
+            caption=f'🎙️ [{slug}] Voice Clone Preview\nDuration: {dur:.1f}s · {n_lines} lines · {vname}\nListen first before we render the 3D storyboard!',
+            title=f'{slug} — Voice Preview',
+        )
+        save_state(slug, {'stage': 'gate3a_voice'})
+        prog.finish(f'Voice ready ({dur:.1f}s, {n_lines} lines) — press Play above & approve!')
+    except Exception as e:
+        prog.fail(cur_step, e)
+        raise
+    print(f'Gate 3A voice ready for {slug}.')
     return 0
 
 
-def cmd_render_final(slug):
-    """Gate 4: Full 1080p Blender 3D render -> 30fps composite -> stereo -14 LUFS master -> thumbnails -> Telegram."""
+def cmd_storyboard_prep(slug, feedback=''):
+    """Gate 3B: Optional scene tweaks + Fast 3D Blender Draft Storyboard + Safe Zones + 5s Motion Test."""
     ep_dir = ROOT / 'episodes' / slug
     ep_yaml = ep_dir / 'episode.yaml'
+    prog = LiveProgress(slug, '🎬 Gate 3B — 3D Storyboard, Safe Zones & 5s Test', [
+        'Validate scene & 3D camera specs',
+        'Render fast 360p Blender 3D draft stills & storyboard',
+        'Run Universal Safe-Zone QA (YT/TikTok/IG/FB)',
+        'Render 5-second motion + voice preview clip',
+        'Upload previews to Telegram',
+    ])
+    save_state(slug, {'stage': 'building_storyboard'})
+    cur_step = 0
+    try:
+        prog.start(0, 'Applying camera/scene edits & linting...' if feedback else 'Checking YAML & voice timings...')
+        if feedback:
+            _build_yamls_with_claude(slug, feedback=feedback)
+        _run_cli(ep_yaml, 'lint')
+        if not (ep_dir / 'voice' / 'timings.json').exists():
+            prog.note('No voice timings found yet — generating voice first...')
+            _run_cli(ep_yaml, 'voice')
+        prog.done(0)
+
+        cur_step = 1
+        prog.start(1, 'Rendering fast 360p Blender 3D diorama stills...')
+        _run_cli(ep_yaml, 'world', '--draft', '--stills')
+        prog.done(1)
+
+        cur_step = 2
+        prog.start(2, 'Checking captions & labels against YT/TikTok/IG/FB safe zones...')
+        _run_cli(ep_yaml, 'preview')
+        prog.done(2)
+
+        cur_step = 3
+        prog.start(3, 'Rendering 5-second motion + cloned voice + stereo SFX test...')
+        _run_cli(ep_yaml, 'test5s')
+        prog.done(3)
+
+        cur_step = 4
+        prog.start(4, 'Uploading storyboard, safe zones & 5s video...')
+        save_state(slug, {'stage': 'gate3b_storyboard'})
+        sb = ep_dir / 'previews' / 'storyboard.png'
+        sz = ep_dir / 'previews' / 'safezones.png'
+        t5 = ep_dir / 'previews' / 'test_5s.mp4'
+        qa_txt = (ep_dir / 'previews' / 'qa.txt').read_text(encoding='utf-8') if (ep_dir / 'previews' / 'qa.txt').exists() else ''
+        if sb.exists():
+            tg_send_file('photo', str(sb), f'[{slug}] 3D Storyboard (Draft)')
+        if sz.exists():
+            tg_send_file('photo', str(sz), f'[{slug}] Universal Safe-Zone QA\n{qa_txt[:400]}')
+        if t5.exists():
+            tg_send_file('video', str(t5), f'[{slug}] 5-Second Motion + Cloned Voice Test')
+        prog.finish('Gate 3B previews sent — review & approve for full 1080p render!')
+    except Exception as e:
+        prog.fail(cur_step, e)
+        raise
+    print(f'Gate 3B storyboard ready for {slug}.')
+    return 0
+
+
+def cmd_gate3_prep(slug, feedback=''):
+    """Legacy combined alias: runs Gate 3A (voice) then Gate 3B (storyboard)."""
+    cmd_voice_prep(slug, feedback=feedback)
+    return cmd_storyboard_prep(slug)
+
+
+def cmd_render_final(slug):
+    """Gate 4: Full 1080p Blender 3D -> 30fps composite + stereo -> A/B Thumbnails + Copy -> Auto Cleanup."""
+    ep_dir = ROOT / 'episodes' / slug
+    ep_yaml = ep_dir / 'episode.yaml'
+    prog = LiveProgress(slug, '🚀 Gate 4 — Full 1080p Render & Packaging', [
+        'Render full 1080p 15fps Blender 3D world shots',
+        'Composite 30fps video + captions + stereo -14 LUFS mix',
+        'Generate A/B thumbnails + YouTube/TikTok/FB copy',
+        'Auto-cleanup temporary render files',
+        'Upload final video, thumbnails & copy to Telegram',
+    ])
     save_state(slug, {'stage': 'rendering'})
-    _run_cli(ep_yaml, 'world', '--force')
-    _run_cli(ep_yaml, 'full', '--force')
+    cur_step = 0
 
-    # Generate clean cover/thumbnail from first Blender shot frame
-    bgr = ep_dir / 'bgr'
-    first_png = None
-    if bgr.exists():
-        for d in sorted(bgr.iterdir()):
-            if d.is_dir() and not d.name.startswith('_'):
-                pngs = sorted(d.glob('f_*.png'))
-                if pngs:
-                    first_png = pngs[len(pngs) // 2]
-                    break
-    if first_png:
+    try:
+        prog.start(0, 'Rendering full-res Blender EEVEE 3D paper dioramas...')
+        _run_cli(ep_yaml, 'world', '--force')
+        prog.done(0)
+
+        cur_step = 1
+        prog.start(1, 'Compositing 30fps master, stereo SFX/music & running QC...')
+        _run_cli(ep_yaml, 'full', '--force')
+        prog.done(1)
+
+        cur_step = 2
+        prog.start(2, 'Building A/B thumbnails & multi-platform titles/descriptions...')
+        from scripts import make_publish_kit as PK
         st = load_state(slug)
-        title = (st.get('topic') or slug).upper()[:26]
+        fmt = st.get('format') or (
+            'long' if (ep_dir / 'publish' / 'final_long.mp4').exists() and not (ep_dir / 'publish' / 'final_short.mp4').exists() else 'short'
+        )
+        meta = PK.build_publish_kit(ep_dir, fmt_override=fmt)
+        prog.done(2)
+
+        cur_step = 3
+        prog.start(3, 'Cleanup Crew removing temporary silent.mp4, mix.wav & scenes/...')
+        save_state(slug, {'stage': 'gate4'})
+        from engine import cleanup as CLN
+        freed_tmp = CLN.cleanup_episode(ep_dir, purge=True, include_bgr=False)
+        bgr_mb = CLN.bgr_size_mb(ep_dir)
+        prog.done(3, f'Auto-freed {freed_tmp:.1f} MB temp files (bgr/ = {bgr_mb:.1f} MB)')
+
+        cur_step = 4
+        prog.start(4, 'Sending final video, A/B thumbnails & copy to Telegram...')
         pub = ep_dir / 'publish'
-        subprocess.run([PY, str(ROOT / 'scripts' / 'make_thumbnail.py'), str(first_png), title,
-                        '--vertical', '-o', str(pub / 'cover_9x16.jpg')], check=False)
-        subprocess.run([PY, str(ROOT / 'scripts' / 'make_thumbnail.py'), str(first_png), title,
-                        '-o', str(pub / 'thumbnail_16x9.jpg')], check=False)
+        for cand in ('final_short_mobile.mp4', 'final_long_mobile.mp4', 'final_short.mp4', 'final_long.mp4'):
+            p = pub / cand
+            if p.exists():
+                tg_send_file('video', str(p), f'[{slug}] FINAL VIDEO READY (auto-freed {freed_tmp:.1f} MB temp files)')
+                break
 
-    save_state(slug, {'stage': 'gate4'})
-    # Auto-Cleanup Crew (Stage 1): immediately purge redundant silent.mp4, mix.wav & temp scenes/
-    # now that publish/final_*.mp4 is safely mastered & verified! Keep bgr/ until user approves or cleans.
-    from engine import cleanup as CLN
-    freed_tmp = CLN.cleanup_episode(ep_dir, purge=True, include_bgr=False)
-    bgr_mb = CLN.bgr_size_mb(ep_dir)
+        for key, lbl in (('variant_A', 'Thumbnail A (A/B Test)'), ('variant_B', 'Thumbnail B (A/B Test)')):
+            rel = (meta.get('thumbnails') or {}).get(key)
+            if rel and (ROOT / rel).exists():
+                tg_send_file('photo', str(ROOT / rel), f'[{slug}] {lbl}')
 
-    pub = ep_dir / 'publish'
-    for cand in ('final_short_mobile.mp4', 'final_long_mobile.mp4', 'final_short.mp4', 'final_long.mp4'):
-        p = pub / cand
-        if p.exists():
-            tg_send_file('video', str(p), f'[{slug}] FINAL VIDEO READY (auto-freed {freed_tmp:.1f} MB temp files)')
-            break
-    for thumb in ('cover_9x16.jpg', 'thumbnail_16x9.jpg'):
-        p = pub / thumb
-        if p.exists():
-            tg_send_file('photo', str(p), f'[{slug}] {thumb}')
-    print(f'Final render complete for {slug}. Auto-freed {freed_tmp:.1f} MB temp files; bgr/ = {bgr_mb:.1f} MB.')
+        yt = meta['youtube']
+        copy_msg = (
+            f"📦 [{slug}] READY-TO-POST COPY\n\n"
+            f"▶️ YOUTUBE A/B TITLES:\n"
+            f"A: {yt['title_A']}\n"
+            f"B: {yt['title_B']}\n\n"
+            f"📝 YOUTUBE DESCRIPTION:\n{yt['description'][:1200]}\n\n"
+            f"🎵 TIKTOK SHORT TITLE:\n{meta['tiktok']['caption']}\n\n"
+            f"📘 FACEBOOK SHORT TITLE:\n{meta['facebook']['caption']}"
+        )
+        tg_send_text(copy_msg)
+        prog.finish(f'Final video + A/B kit delivered! (bgr/ = {bgr_mb:.1f} MB — tap Keep & Clean to free it)')
+    except Exception as e:
+        prog.fail(cur_step, e)
+        raise
+
+    print(f'Final render + A/B publish kit complete for {slug}. Auto-freed {freed_tmp:.1f} MB; bgr/ = {bgr_mb:.1f} MB.')
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser(description='Channel 2 Automated Pipeline')
-    ap.add_argument('cmd', choices=['doctor', 'draft', 'make-art', 'gate3-prep', 'render-final'])
+    ap.add_argument('cmd', choices=['doctor', 'draft', 'make-art', 'voice-prep', 'storyboard-prep', 'gate3-prep', 'render-final'])
     ap.add_argument('slug', nargs='?')
     ap.add_argument('--feedback', default='')
     args = ap.parse_args()
@@ -377,6 +609,10 @@ def main():
         return cmd_draft(args.slug, feedback=args.feedback)
     if args.cmd == 'make-art':
         return cmd_make_art(args.slug)
+    if args.cmd == 'voice-prep':
+        return cmd_voice_prep(args.slug, feedback=args.feedback)
+    if args.cmd == 'storyboard-prep':
+        return cmd_storyboard_prep(args.slug, feedback=args.feedback)
     if args.cmd == 'gate3-prep':
         return cmd_gate3_prep(args.slug, feedback=args.feedback)
     if args.cmd == 'render-final':

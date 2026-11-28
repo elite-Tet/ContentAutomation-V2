@@ -1,5 +1,31 @@
 {
-  "active_slug": "",
+  "active_slug": "2026-11-28-how-one-tiny-design-mistake-made-a-skyscraper-me",
   "awaiting": null,
-  "shown_topics": []
+  "shown_topics": [
+    {
+      "title": "How One Tiny Design Mistake Made a Skyscraper Melt Cars",
+      "hook_hint": "impossible_detail",
+      "angle": "London Walkie-Talkie building concave mirror physics + Archimedes' legendary Syracuse heat ray test"
+    },
+    {
+      "title": "Why Do Ships Still Use a 2,000-Year-Old Trick Against Rogue Waves?",
+      "hook_hint": "polite_myth_flip",
+      "angle": "Benjamin Franklin's 1773 oil-on-water pond experiment + molecular monolayer surface tension physics"
+    },
+    {
+      "title": "What If You Tried to Drink Water in Zero Gravity?",
+      "hook_hint": "in_media_res",
+      "angle": "Surface tension blobs, Apollo vs ISS coffee cup physics, and why burping in space is a hazard"
+    },
+    {
+      "title": "What If Every Tree on Earth Suddenly Turned to Gold?",
+      "hook_hint": "unseen_consequence",
+      "angle": "Gold collapses in value, branches snap under 25x weight, oxygen & Mansa Musa's 1324 gold inflation crash"
+    },
+    {
+      "title": "What If the Internet Went Dark for Exactly 24 Hours?",
+      "hook_hint": "timeline_zoom",
+      "angle": "1859 Carrington solar storm telegraph fires + modern submarine cables & payment grids"
+    }
+  ]
 }

@@ -35,5 +35,7 @@ Shift lighting temperature between acts so the viewer feels the emotional turn e
 
 ---
 
-## 5. Deadpan Character Acting
+## 5. Multi-State Props & Expressive Character Acting (NO Fake Stretching!)
+- **Transforming Props = Multi-State Cutouts:** Whenever a hero prop changes physical state (a car melting, glass cracking, ice freezing, a tower collapsing, a gauge filling), generate **2–3 distinct drawn states** (`prop_1_normal` → `prop_2_mid` → `prop_3_after`, chained from state 1 via `ref`) and swap them cleanly on the exact word beat using `show: [t0, t1]` in `world.yaml`. **NEVER squash, stretch, or flatten a single static PNG to fake a transformation.**
+- **Expressive Character Poses:** Give on-screen characters **3–4 distinct pose/expression cutouts** (`curious`, `explain`, `shocked`, `deadpan`) and swap them across beats for lively, tactile stop-motion storytelling.
 - Let **understated, deadpan human reactions** (slight eyebrow raise, calm half-smile, quiet stare while something absurd escalates behind them) carry the dry humor — never over-the-top cartoon mugging.
