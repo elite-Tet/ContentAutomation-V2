@@ -18,6 +18,7 @@ Bundled cross-platform fonts: `title.ttf`, `bold.ttf`, `label.ttf`, `caption.ttf
 - `stage` — Minimalist paper-theater spotlight stage for bold comparisons & thought experiments
 
 ## Characters (`assets/cast/`)
+- **Locked Style Reference (Sample B — Theatrical Miniature Diorama Paper-Cut):** `assets/cast/style_ref.png` (`assets/cast/style_ref_nobg.png`)
 *(Add Channel 2 cast libraries here as `<char_name>/<pose>_nobg.png` — zero Channel 1 characters reused.)*
 
 ## Props (`assets/props/`)
