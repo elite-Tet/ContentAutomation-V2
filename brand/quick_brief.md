@@ -1,20 +1,25 @@
 # Channel 2 Quick Brief (Token-Saver — Read THIS instead of all full brand/*.md files)
 
-- **Niche & Vibe:** What-If thought experiments + real science & history + light dry modern humor. Grounded storyteller, NEVER slapstick mascot, NEVER ragebait.
+- **Niche & Vibe:** What-If thought experiments + real science & history + light dry modern humor. Grounded storyteller, NEVER slapstick mascot.
+- **Engagement & Expressive Delivery (CRITICAL):**
+  - Open with a scroll-stopping curiosity hook in the first 2 seconds (`"Wait—WHAT?!"` energy).
+  - Write **expressive vocal punctuation** (`?`, `!`, `—`, `...`, rhetorical surprises like `"Wait—what?!"`) and per-line `speed:` / `gap:` pauses (`0.25–0.40s` before twists) so VoiceStudio's tone rises and drops naturally!
+  - Include **1–2 playful engagement baits** per Short: a cheeky **intentional miswording / funny slip** or **dry modern meme line** (e.g., *"bro really parked in a giant air fryer"*, a subtle funny miswording viewers rush to comment on, or a quick 3-frame visual easter egg) + **ONE natural comment question** woven cleanly into the seamless loop!
 - **Anti-Repetition:** Read `brand/memory/episode_log.yaml`. Never repeat the last episode's `hook_type`, `structure`, `palette`, or `opening_set`.
 - **Formats:** Short = 9:16 1080x1920, **55–68 s** snappy pace, seamless loop (`loop: true`). Long = 16:9 1920x1080, 6–10 min chaptered, no loop.
-- **Voice Pacing (CRITICAL):** `provider: voicestudio`, `speed: 1.15`, `gap: 0.08` (only `0.25` before a big twist). Never slow down below `1.05` — keep narration connected, smooth, and energetic like viral shorts!
-- **Art Style (Sample B — Theatrical Miniature Diorama Paper-Cut):** Organic human proportions (~6.5 heads, NO geometric blocks), stacked matte cardstock layers, NO black outlines, flat solid `#808080` grey bg, no floor shadow. Always pass `"ref": ["assets/cast/style_ref.png"]`.
-- **MULTI-STATE PROPS & CHARACTERS (CRITICAL — ZERO EMPTY ROOMS!):**
-  - NEVER have only 2 props for a whole video, and NEVER have empty rooms! Every single station/shot MUST have visible hero props, characters, or in-world visual diagrams.
-  - Any transforming hero prop MUST have **2–3 distinct drawn states** in `cast.json` (e.g., `car_normal.png` -> `car_smoking.png` -> `car_melted.png`), chaining states 2/3 via `"ref": ["episodes/<slug>/art/<state1>.png", "assets/cast/style_ref.png"]`.
-  - Include **Sample B human characters** (3–4 poses/expressions: `curious`, `explain`, `shocked`, `deadpan`) reacting to the action!
-  - Budget: 7–10 cutout states for Shorts, 12–16 for Long-Form.
-- **3D Directing & Camera Guardrails (`world.yaml`):**
-  - Match `time_of_day: day` for daytime/sunlight stories (`street`, `hills`, `study`); use `night` ONLY for night/mystery stories!
-  - Set `samples: 16` (2x faster EEVEE renders, identical look on matte paper).
-  - Keep cameras **near eye-level (`z = 0.2..2.2`)** when shooting standing vertical cards — NEVER use steep top-down cameras (`z=6` -> `z=-2.5`) onto vertical cutouts (it squashes them flat!). Only use top-down on flat `tilt: -90` tabletop props (maps/blueprints).
-  - Never pull camera past `y = -9.8` so backdrop wall edges stay cleanly out of frame.
-  - Animate real movement every 3–5 s: swap multi-state props (`show: [t0, t1]`), move cards (`move:`), draw glowing 3D `tubes:` (sunbeams, energy rays, trajectories), shift camera angles & lenses!
-- **Thumbnails & Publish Hooks (`publish/hooks.json`):** Always write `episodes/<slug>/publish/hooks.json` with `thumb_A` (2–3 punchy words, e.g. `"SUN MELTED CARS"`), `thumb_B` (`"GLASS DEATH RAY"`), `title_A`, `title_B`, `tiktok_title`, `fb_title`, and `pinned_comment`.
+- **Voice & Audible Audio (CRITICAL):** `provider: voicestudio`, `name: "Our narrator"`, `speed: 1.05`, `gap: 0.10` (natural crisp narrator pacing, never rushed!). Music bed `db: -9.0`, `duck_db: -6.5` + crisp normalized stereo SFX on EVERY visual beat (`sfx_db: 4.0`, gains `-12` to `-8`).
+- **Art Style (Sample B — Theatrical Miniature Diorama Paper-Cut):** Organic human proportions (~6.5 heads, NO geometric blocks), stacked matte cardstock layers, NO black outlines, flat solid `#808080` grey bg, no floor shadow. Cut out cleanly with local `rmbg` (`birefnet-general`). Always pass `"ref": ["assets/cast/style_ref.png"]`.
+- **STORY-MATCHED ACTING & MULTI-STATE PROPS (Channel 1 Spark -> Mosquito Craft!):**
+  - Borrow Channel 1's best craft (`sky-blue-sunset`, `moon-phases`, `circuit`, `mosquito-dark`): **ONE cohesive bright miniature 3D set** with smooth motivated camera travel (macro push-in -> pull-back reveal -> follow a glowing beam/path -> seamless loop back to frame 1), **floating 3D paper `tags:`** (`• CONCAVE GLASS`, `• FOCAL POINT`) above key objects, and **story-matched character acting ONLY**!
+  - **CRITICAL:** Only use a `2x2` running/walking cycle when the story ACTUALLY calls for running/walking — for narration/explaining scenes, use expressive story-matched poses (`curious`, `pointing_up`, `magnifying_glass`, `shocked`, `deadpan`) + subtle 1-2° sway & 0.35 camera turn, plus multi-state prop swaps (`normal` -> `mid` -> `after`, NEVER stretch 1 static PNG!).
+  - Use `2x2` motion sheets (`"grid": "2x2"`) where genuine cycling fits (e.g. sizzling/smoking/sparking prop, gesturing reaction, or actual walking/running beat).
+- **Reference-Video + Channel 1 (`moon-follow`) 3D Scale & Prop Placement (`world.yaml`):**
+  - Use **TRUE 1:1 scale & real `moon-follow` depth planes** on `street` sets (NEVER shove a car in front of the camera so it looks bigger than a skyscraper!):
+    - Near sidewalk (`y = 0.5`): humans `h = 1.80m`, small pavement props `h = 0.45–0.7m`.
+    - Curbside (`y = 2.6..3.0`): parked cars `h = 1.55–1.75m` (clean side profile, tucked along the kerb — NEVER mid-road!).
+    - Across the street (`y = 11.5..15.0`): shops/houses `h = 5–8m`, skyscrapers `h = 20–26m` towering overhead!
+  - **Prop Synergy:** Lock ONE shared camera angle & color palette across every prompt in `cast.json` (straight-on miniature elevation so cars, shops, towers, and characters belong to the exact same physical world; use real 3D Blender `tubes:` for light rays/beams instead of flat cartoon starburst PNGs!).
+  - Use **3D camera dolly/zoom** (`y = 1.2, lens = 48mm` for close-ups; `y = -6.5, lens = 26mm` for wide scale reveals) instead of enlarging/shoving props near the lens!
+  - Bright, vivid lighting (`time_of_day: day` for outdoor/daylight stories; `samples: 16`), `ease: snap` or `smooth`, `arc_deg: ±14..18`, `handheld: 0.03`, and 3-4 beat `path:` keyframes. Keep cameras near eye-level (`z = -1.6..2.2`) for standing cards.
+- **Thumbnails (`publish/hooks.json`):** Channel 1-style layered cutout posters (`make_thumbnail.py` composites large glowing `rmbg` character + prop cutouts over soft-blurred backdrop + giant chunky cream/gold outlined 2-line hook). Always write `episodes/<slug>/publish/hooks.json`.
 - **Audio & Captions:** Shuffled stereo SFX pools (`paper`, `whoosh`, `impact`, `pop`, `click`, `tick`, `reveal`, `riser`, `tension`, `comedy`, `transition`). Switch music moods mid-video via `music_mood:` per scene (`mystery`, `tension`, `wonder`, `dramatic`, `playful`, `ambient`).

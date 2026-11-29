@@ -128,8 +128,9 @@ def build_publish_kit(ep_dir, fmt_override=None, title_a='', title_b='', thumb_t
 
     bg_a, bg_b = _pick_bg_frames(ep_dir)
     thumb_a_path, thumb_b_path = None, None
-    if bg_a:
-        thumb_a_path, thumb_b_path = MT.make_ab_pair(bg_a, bg_b, ta_txt, tb_txt, str(pub_dir), fmt=fmt)
+    art_dir = str(ep_dir / 'art') if (ep_dir / 'art').is_dir() else None
+    if bg_a or art_dir:
+        thumb_a_path, thumb_b_path = MT.make_ab_pair(bg_a, bg_b, ta_txt, tb_txt, str(pub_dir), fmt=fmt, art_dir=art_dir)
 
     # Clean up temporary extracted fallback frames if any
     for tmp_f in (ep_dir / 'previews').glob('_thumb_src_*.png'):

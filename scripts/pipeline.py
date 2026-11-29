@@ -270,11 +270,13 @@ Do ONLY Gate 1 (no rendering/voice):
 1. Pick hook_type, structure, palette, opening_set that DIFFER from the last entry in episode_log.yaml.
 2. Verify key science/history facts concisely via WebSearch if unsure.
 3. Write episodes/{slug}/idea.md (concept, chosen variation tags, 3 non-ragebait Hook Options A/B/C, verified facts + sources).
-4. Write episodes/{slug}/script.md (Part 1 Clean Narration numbered lines, Part 2 Performance Notes, Part 3 Visual Shot Sheet with varied camera angles: OTS, top-down, cutaway, close-up, wide reveal).
-5. Write episodes/{slug}/art/cast.json (7-10 items for short, 12-16 for long):
-   - MULTI-STATE RULE: Every transforming hero prop MUST have 2-3 distinct drawn states (e.g. normal -> mid -> after), chaining state 2/3 with `"ref": ["episodes/{slug}/art/<state1>.png", "assets/cast/style_ref.png"]`! NEVER rely on stretching/flattening 1 static prop.
-   - Include Sample B human characters with 3-4 distinct pose/expression states chained from pose 1 + `assets/cast/style_ref.png` so EVERY scene has living visual storytelling (zero empty rooms!).
-   - Format: `{{"file": "art/<name>.png", "prompt": "<Sample B stacked matte cardstock prompt, flat #808080 grey bg, no floor shadow>", "ref": ["assets/cast/style_ref.png"]}}`.
+4. Write episodes/{slug}/script.md (Part 1 Clean Narration numbered lines with expressive punctuation `?`, `!`, `—`, `...`, dramatic twist pauses, and ONE natural comment/engagement trigger near the payoff that sparks viewer replies; Part 2 Performance Notes with per-line speed/gap beats; Part 3 Visual Shot Sheet modeled after Channel 1 sky-blue-sunset/moon-phases).
+5. Write episodes/{slug}/art/cast.json (8-11 items for short, 12-16 for long):
+   - STORY-MATCHED CHARACTER ACTING & MULTI-STATE PROPS (Channel 1 sky-blue-sunset / moon-phases craft!):
+     - Every transforming hero prop MUST have 2-3 distinct drawn states (e.g. car_normal -> car_smoking -> car_melted), chained via `"ref": ["episodes/{slug}/art/<state1>.png", "assets/cast/style_ref.png"]` (NEVER stretch/flatten 1 static prop!).
+     - Include Sample B human character(s) with 3-4 distinct STORY-MATCHED poses (`curious`, `pointing_up`, `magnifying_glass`, `shocked`, `deadpan`) chained from pose 1 + `assets/cast/style_ref.png`!
+     - Use a `2x2` motion sprite sheet (`"grid": "2x2"`) ONLY where genuine cycling fits the story (e.g. shimmering heat/fire/sparks, gesturing reaction, or an actual running/walking beat — NEVER put running where the story isn't about running!).
+   - Format: `{{"file": "art/<name>.png", "grid": "2x2" (optional), "prompt": "<Sample B stacked matte cardstock prompt, flat #808080 grey bg, no floor shadow>", "ref": ["assets/cast/style_ref.png"]}}`.
 6. Write episodes/{slug}/publish/hooks.json with crisp human-sharp A/B hooks:
    `{{"thumb_A":"<2-3 punchy words>","thumb_B":"<2-3 different punchy words>","title_A":"<YT title A <65 chars>","title_B":"<YT title B <65 chars>","tiktok_title":"<short punchy TikTok hook>","fb_title":"<short punchy Facebook hook>","pinned_comment":"<1 engaging question>"}}`.
 7. Write concise phone summary (<1800 chars) to episodes/{slug}/gate1_summary.txt (3 hooks, clean script, grouped multi-state art list).
@@ -378,11 +380,17 @@ def cmd_make_art(slug):
             else:
                 raise RuntimeError('No art backend configured (set GEMINI_API_KEY in .env or enable Hermes Chrome).')
 
-            prog.note(f'Removing background for {raw_out.name}...')
-            subprocess.run([PY, str(ROOT / 'scripts' / 'cut_sheet.py'), str(raw_out), '-o', str(nobg_out)], check=True)
-            made.append(nobg_out)
-            tg_send_file('photo', str(raw_out), f'[{slug}] Art {idx}/{len(items)}: {raw_out.name}')
-            prog.done(idx, f'Sent {raw_out.name} to Telegram')
+            grid = str(it.get('grid', '') or '').strip()
+            prog.note(f"Removing background via local rmbg for {raw_out.name}" + (f' ({grid} sprite sheet)...' if grid else '...'))
+            if grid:
+                subprocess.run([PY, str(ROOT / 'scripts' / 'cut_sheet.py'), str(raw_out), '--grid', grid, '-o', str(raw_out.parent)], check=True)
+                stem = raw_out.stem[:-6] if raw_out.stem.endswith('_sheet') else raw_out.stem
+                made.extend(sorted(raw_out.parent.glob(f'{stem}_f*_nobg.png')))
+            else:
+                subprocess.run([PY, str(ROOT / 'scripts' / 'cut_sheet.py'), str(raw_out), '-o', str(nobg_out)], check=True)
+                made.append(nobg_out)
+            tg_send_file('photo', str(raw_out), f'[{slug}] Art {idx}/{len(items)}: {raw_out.name}' + (f' ({grid} cycle)' if grid else ''))
+            prog.done(idx, f'Cut out via rmbg & sent {raw_out.name}')
 
         save_state(slug, {'stage': 'gate2'})
         prog.finish(f'All {len(made)} paper-cut asset(s) ready for approval!')
@@ -409,8 +417,8 @@ def _build_yamls_with_claude(slug, feedback=''):
     prompt = f"""Build episode.yaml + world.yaml for `{slug}` inside {ROOT}.
 Read ONLY (save tokens): brand/quick_brief.md, brand/channel.yaml, episodes/{slug}/script.md, templates/short_episode.yaml, templates/world_diorama.yaml, and list episodes/{slug}/art/.
 {fb}
-1. Write valid episodes/{slug}/episode.yaml (voice provider from brand/channel.yaml, shuffled stereo SFX pools like paper/whoosh/impact/reveal, per-scene `music_mood:` shifts, minimal captions).
-2. Write valid episodes/{slug}/world.yaml using voice time-refs (`during: ["1", "2$"]`), varied camera angles (OTS, top-down, cutaway, close-up, wide reveal), and animate ALL multi-state props & character poses in episodes/{slug}/art/*_nobg.png by swapping states with `show: [t0, t1]` ranges (NEVER stretch/flatten 1 static prop!).
+1. Write valid episodes/{slug}/episode.yaml (voice provider/name from brand/channel.yaml = voicestudio `"Our narrator"`, audible music `db: -9.0, duck_db: -6.5`, shuffled stereo SFX pools on EVERY visual beat at `-12` to `-8` gain, per-scene `music_mood:` shifts, minimal 2-word captions).
+2. Write valid episodes/{slug}/world.yaml modeled after Channel 1's `sky-blue-sunset` & `moon-phases`: bright cohesive 3D miniature world, floating in-world 3D paper `tags:` (`• CONCAVE GLASS`, `• FOCAL POINT`, etc.) above key objects, glowing 3D `tubes:` for physical rays/paths, motivated camera travel (`ease: snap/smooth`, `arc_deg: ±16`, `handheld: 0.03`, close-in hero framing), and STORY-MATCHED character poses & multi-state prop swaps (`show: [t0, t1]` or `frames:` ONLY when motion matches the line — NEVER random running or stretching 1 static prop!).
 3. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` until `lint: OK`.
 Do NOT run voice or Blender rendering yet.
 """

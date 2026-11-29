@@ -91,7 +91,7 @@ def _stereo_reverb(st, size=0.45, wet=0.14):
 
 
 def mix_stereo(voice_wav, cues, out_wav, length=None, mood='mystery', music_file=None,
-               music_db=-15.0, duck_db=-10.5, sfx_db=0.0, dip_before_boom=0.35,
+               music_db=-9.0, duck_db=-6.5, sfx_db=4.0, dip_before_boom=0.35,
                music_seed=None, music_shuffle=True, music_switches=None,
                fade_in=0.05, fade_out=0.05):
     """Mix centered voice + X-panned stereo SFX + voice-ducked stereo music bed (with optional mood switches)."""

@@ -133,6 +133,24 @@ def _synth_chime(dur=0.8):
     return (sig * np.exp(-t * 5.2) * 0.35).astype(np.float32)
 
 
+def _normalize_sfx(x, target_rms=0.25, max_peak=0.88):
+    """Normalize quiet recorded Foley clips (like paper/tick) to crisp broadcast stem level (~ -12 dBFS RMS)."""
+    if len(x) < 16:
+        return x
+    # Compute active RMS (above 5% of peak) so long trailing silence doesn't distort loudness
+    pk = float(np.max(np.abs(x)))
+    if pk < 1e-5:
+        return x
+    active = x[np.abs(x) > pk * 0.05]
+    rms = float(np.sqrt(np.mean(active * active))) if len(active) else pk * 0.3
+    gain = min(14.0, target_rms / max(1e-5, rms))
+    out = x * gain
+    npk = float(np.max(np.abs(out)))
+    if npk > max_peak:
+        out = out * (max_peak / npk)
+    return out.astype(np.float32)
+
+
 def make(name, vary=True, **kw):
     """Resolve an exact SFX name OR a shuffled pool name (`paper`, `whoosh`, `impact`, `transition`, etc.)."""
     chosen = name
@@ -151,7 +169,7 @@ def make(name, vary=True, **kw):
             arr = arr[:int(float(kw['dur']) * SR)]
         if vary:
             arr = _pitch_vary(arr, random.uniform(0.96, 1.04))
-        return arr
+        return _normalize_sfx(arr)
 
     synths = {
         'pop': _synth_pop,

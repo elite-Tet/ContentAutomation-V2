@@ -1,11 +1,8 @@
 # Channel 2 — Declarative Blender 3D Paper World (voice time-ref synced)
 # Episode: What If the Internet Went Dark for Exactly 24 Hours?
-#
-# STATE-SWAP NOTE (engine behaviour): `show:` refs are resolved per shot. A card whose range is entirely
-# in a shot's FUTURE gets no hide-keys (stays visible) and one entirely in the PAST flashes on frame 1.
-# So: every multi-state swap lives on its own station (one shot per station), except station `street_night`
-# (S1/S2/S10/S13) where the router uses "static glowing base + router_dark in front with a show range",
-# and S13 never frames the router (no stale frame-1 flash at the loop seam).
+# Upgraded with:
+# - Local `rmbg` (birefnet-general) 2x2 stop-motion sprite cycles (`frames:`, `cycle_fps:`, `bob:`, `move:`)
+# - Reference-video kinetic camera craft (`ease: snap/whip`, `arc_deg:`, `roll:`, `handheld:`, close-in hero framing)
 fps: 15
 engine: EEVEE
 samples: 16
@@ -14,122 +11,427 @@ dust: true
 
 stations:
   - {id: street_night,  set: street,  x: 0.0,   palette: twilight_teal,   time_of_day: night}  # S1 S2 S10 S13
-  - {id: shop_counter,  set: desk,    x: 30.0,  palette: midnight_gold,   time_of_day: night}  # S3 + S4 (top-down)
+  - {id: shop_counter,  set: desk,    x: 30.0,  palette: midnight_gold,   time_of_day: night}  # S3 + S4
   - {id: orbit,         set: cosmos,  x: 60.0,  palette: twilight_teal,   time_of_day: night}  # S4 cutaway
   - {id: office_street, set: street,  x: 90.0,  palette: parchment_sage,  time_of_day: day}    # S5
   - {id: airport_hall,  set: gallery, x: 120.0, palette: midnight_gold,   time_of_day: day}    # S6
   - {id: hospital,      set: stage,   x: 150.0, palette: parchment_sage,  time_of_day: day}    # S7
   - {id: highway,       set: hills,   x: 180.0, palette: crimson_archive, time_of_day: day}    # S8
-  - {id: dusk_street,   set: street,  x: 210.0, palette: twilight_teal,   time_of_day: night, light_scale: 1.3}  # S9
+  - {id: dusk_street,   set: street,  x: 210.0, palette: twilight_teal,   time_of_day: night, light_scale: 1.35} # S9
   - {id: thread_street, set: street,  x: 240.0, palette: midnight_gold,   time_of_day: night}  # S12
   - {id: restart_stage, set: stage,   x: 270.0, palette: crimson_archive, time_of_day: night}  # S11
 
 cards:
-  # ---------- street_night (x=0): router glowing -> dark on "quiet" -> glowing again on "reconnects"
-  - {id: maya_A,        png: art/maya_curious_nobg.png,   x: -1.6, y: 0.2,  z: -2.6, h: 3.3, face: 0.35, sway: 0.8}
-  - {id: router_A_glow, png: art/router_glowing_nobg.png, x: 3.8,  y: 1.0,  z: -2.6, h: 1.9, face: 0, sway: 0, emit: 0.6}
-  - {id: router_A_dark, png: art/router_dark_nobg.png,    x: 3.8,  y: 0.95, z: -2.6, h: 1.9, face: 0, sway: 0,
-     show: ["1:quiet", "10:reconnects"]}
+  # ---------- street_night (x=0): Maya gesturing/tapping cycle + router pulsing/glitching -> dark -> pulsing!
+  - id: maya_A_talk
+    frames: [art/maya_talk_f1_nobg.png, art/maya_talk_f2_nobg.png, art/maya_talk_f3_nobg.png, art/maya_talk_f4_nobg.png]
+    cycle_fps: 1.8
+    x: -1.4
+    y: 0.2
+    z: -2.6
+    h: 3.4
+    face: 0.4
+    sway: 1.0
+  - id: router_A_pulse_start
+    frames: [art/router_pulse_f1_nobg.png, art/router_pulse_f2_nobg.png, art/router_pulse_f3_nobg.png, art/router_pulse_f4_nobg.png]
+    cycle_fps: 5.0
+    x: 2.6
+    y: 0.8
+    z: -2.6
+    h: 2.1
+    face: 0.15
+    sway: 0
+    emit: 0.55
+    show: ["1", "1:quiet"]
+  - id: router_A_dark
+    png: art/router_dark_nobg.png
+    x: 2.6
+    y: 0.8
+    z: -2.6
+    h: 2.1
+    face: 0.15
+    sway: 0
+    show: ["1:quiet", "10:reconnects"]
+  - id: router_A_pulse_back
+    frames: [art/router_pulse_f1_nobg.png, art/router_pulse_f2_nobg.png, art/router_pulse_f3_nobg.png]
+    cycle_fps: 6.0
+    x: 2.6
+    y: 0.8
+    z: -2.6
+    h: 2.1
+    face: 0.15
+    sway: 0
+    emit: 0.65
+    show: ["10:reconnects", "13$"]
 
-  # ---------- shop_counter (x=30): Maya curious -> fans cash; phone live map -> grey squares (flat, top-down)
-  - {id: maya_B_curious, png: art/maya_curious_nobg.png, x: 29.4, y: 0.4, z: -2.6, h: 3.3, face: 0.3, sway: 0.6,
-     show: ["3", "3:cash"]}
-  - {id: maya_B_cash,    png: art/maya_cash_nobg.png,    x: 29.4, y: 0.4, z: -2.6, h: 3.4, face: 0.3, sway: 0.6,
-     show: ["3:cash", "3$"]}
-  - {id: router_B_dark,  png: art/router_dark_nobg.png,  x: 31.0, y: -1.6, z: -2.6, h: 1.5, face: 0.2, sway: 0}
-  - {id: phone_B_live,   png: art/phone_map_live_nobg.png, x: 35.0, y: -0.3, z: -2.58, h: 1.6, tilt: -90, face: 0, sway: 0, emit: 0.25,
-     show: ["4", "4:blank"]}
-  - {id: phone_B_grey,   png: art/phone_map_grey_nobg.png, x: 35.0, y: -0.3, z: -2.57, h: 1.6, tilt: -90, face: 0, sway: 0,
-     show: ["4:blank", "4$"]}
+  # ---------- shop_counter (x=30): Maya tapping phone -> fans cash; foreground dead router; flat top-down map
+  - id: maya_B_tap
+    frames: [art/maya_talk_f1_nobg.png, art/maya_talk_f2_nobg.png]
+    cycle_fps: 2.5
+    x: 29.4
+    y: 0.4
+    z: -2.6
+    h: 3.4
+    face: 0.35
+    sway: 0.8
+    show: ["3", "3:cash"]
+  - id: maya_B_cash
+    png: art/maya_cash_nobg.png
+    x: 29.4
+    y: 0.4
+    z: -2.6
+    h: 3.45
+    face: 0.35
+    sway: 0.8
+    show: ["3:cash", "3$"]
+  - id: router_B_dark
+    png: art/router_dark_nobg.png
+    x: 30.8
+    y: -1.5
+    z: -2.6
+    h: 1.55
+    face: 0.2
+    sway: 0
+  - id: phone_B_live
+    png: art/phone_map_live_nobg.png
+    x: 35.0
+    y: -0.3
+    z: -2.58
+    h: 1.7
+    tilt: -90
+    face: 0
+    sway: 0
+    emit: 0.25
+    show: ["4", "4:blank"]
+  - id: phone_B_grey
+    png: art/phone_map_grey_nobg.png
+    x: 35.0
+    y: -0.3
+    z: -2.57
+    h: 1.7
+    tilt: -90
+    face: 0
+    sway: 0
+    show: ["4:blank", "4$"]
 
-  # ---------- orbit (x=60): GPS still works — phone lit by a satellite beam
-  - {id: phone_C_live,   png: art/phone_map_live_nobg.png, x: 59.2, y: 0.0, z: -1.6, h: 1.5, face: 0.3, sway: 1.2, emit: 0.35}
+  # ---------- orbit (x=60): GPS still works — phone lit by satellite beam
+  - id: phone_C_live
+    png: art/phone_map_live_nobg.png
+    x: 59.4
+    y: 0.0
+    z: -1.5
+    h: 1.7
+    face: 0.3
+    sway: 1.6
+    emit: 0.35
 
-  # ---------- office_street (x=90): badge fails — curious -> shocked on "badges"
-  - {id: maya_D_curious, png: art/maya_curious_nobg.png, x: 88.9, y: -0.6, z: -2.6, h: 3.3, face: 0.3, sway: 0.6,
-     show: ["5", "5:badges"]}
-  - {id: maya_D_shocked, png: art/maya_shocked_nobg.png, x: 88.9, y: -0.6, z: -2.6, h: 3.3, face: 0.3, sway: 0.6,
-     show: ["5:badges", "5$"]}
-  - {id: router_D_dark,  png: art/router_dark_nobg.png,  x: 91.2, y: 1.6, z: -2.6, h: 1.6, face: 0.2, sway: 0}
+  # ---------- office_street (x=90): Maya RUNS into frame -> skids into shocked badge pose on "badges"!
+  - id: maya_D_run
+    frames: [art/maya_run_f1_nobg.png, art/maya_run_f2_nobg.png, art/maya_run_f4_nobg.png]
+    cycle_fps: 7.5
+    bob: 0.09
+    x: 86.2
+    y: -0.4
+    z: -2.6
+    h: 3.35
+    face: 0.15
+    sway: 0.5
+    linear: true
+    show: ["5", "5:badges"]
+    move:
+      - ["5",        [86.2, -0.4, -2.6]]
+      - ["5:badges", [89.2, -0.4, -2.6]]
+  - id: maya_D_shocked
+    png: art/maya_shocked_nobg.png
+    x: 89.2
+    y: -0.4
+    z: -2.6
+    h: 3.35
+    face: 0.35
+    sway: 0.8
+    show: ["5:badges", "5$"]
+  - id: router_D_glitch
+    frames: [art/router_pulse_f4_nobg.png, art/router_dark_nobg.png]
+    cycle_fps: 3.0
+    x: 91.2
+    y: 1.2
+    z: -2.6
+    h: 1.65
+    face: 0.2
+    sway: 0
 
-  # ---------- airport_hall (x=120): digital board -> handwritten whiteboard; Maya curious -> shocked on "grounded"
-  - {id: board_E_digital, png: art/board_digital_nobg.png,    x: 120.6, y: 1.4, z: -2.6, h: 3.4, face: 0.2, sway: 0,
-     show: ["6", "6:whiteboards"]}
-  - {id: board_E_white,   png: art/board_whiteboard_nobg.png, x: 120.6, y: 1.4, z: -2.6, h: 3.4, face: 0.2, sway: 0,
-     show: ["6:whiteboards", "6$"]}
-  - {id: maya_E_curious,  png: art/maya_curious_nobg.png, x: 118.7, y: -0.4, z: -2.6, h: 3.3, face: 0.35, sway: 0.6,
-     show: ["6", "6:grounded"]}
-  - {id: maya_E_shocked,  png: art/maya_shocked_nobg.png, x: 118.7, y: -0.4, z: -2.6, h: 3.3, face: 0.35, sway: 0.6,
-     show: ["6:grounded", "6$"]}
-  - {id: router_E_dark,   png: art/router_dark_nobg.png,  x: 121.9, y: -3.0, z: -2.6, h: 1.0, face: 0, sway: 0}   # dead kiosk, foreground
+  # ---------- airport_hall (x=120): Maya rushes across terminal (flipped left!) as board swaps to whiteboard
+  - id: board_E_digital
+    png: art/board_digital_nobg.png
+    x: 120.8
+    y: 1.3
+    z: -2.6
+    h: 3.5
+    face: 0.2
+    sway: 0
+    show: ["6", "6:whiteboards"]
+  - id: board_E_white
+    png: art/board_whiteboard_nobg.png
+    x: 120.8
+    y: 1.3
+    z: -2.6
+    h: 3.5
+    face: 0.2
+    sway: 0
+    show: ["6:whiteboards", "6$"]
+  - id: maya_E_run
+    frames: [art/maya_run_f1_nobg.png, art/maya_run_f2_nobg.png, art/maya_run_f4_nobg.png]
+    cycle_fps: 7.5
+    bob: 0.08
+    flip_x: true
+    x: 121.6
+    y: -0.3
+    z: -2.6
+    h: 3.35
+    face: 0.15
+    sway: 0.5
+    linear: true
+    show: ["6", "6:grounded"]
+    move:
+      - ["6",          [121.6, -0.3, -2.6]]
+      - ["6:grounded", [118.8, -0.3, -2.6]]
+  - id: maya_E_shocked
+    png: art/maya_shocked_nobg.png
+    x: 118.8
+    y: -0.3
+    z: -2.6
+    h: 3.35
+    face: 0.35
+    sway: 0.8
+    show: ["6:grounded", "6$"]
+  - id: router_E_dark
+    png: art/router_dark_nobg.png
+    x: 121.6
+    y: -2.6
+    z: -2.6
+    h: 1.15
+    face: 0
+    sway: 0
 
-  # ---------- hospital (x=150): digital board -> paper charts & Maya curious -> clipboard on "paper"
-  - {id: maya_F_curious,  png: art/maya_curious_nobg.png,     x: 149.6, y: 0.2, z: -2.6, h: 3.3, face: 0.35, sway: 0.5,
-     show: ["7", "7:paper"]}
-  - {id: maya_F_clip,     png: art/maya_clipboard_nobg.png,   x: 149.6, y: 0.2, z: -2.6, h: 3.4, face: 0.35, sway: 0.5,
-     show: ["7:paper", "7$"]}
-  - {id: board_F_digital, png: art/board_digital_nobg.png,    x: 151.7, y: 1.6, z: -2.6, h: 3.0, face: 0.2, sway: 0,
-     show: ["7", "7:paper"]}
-  - {id: board_F_white,   png: art/board_whiteboard_nobg.png, x: 151.7, y: 1.6, z: -2.6, h: 3.0, face: 0.2, sway: 0,
-     show: ["7:paper", "7$"]}
+  # ---------- hospital (x=150): Maya gesturing -> clipboard & handwritten charts on "paper"
+  - id: maya_F_talk
+    frames: [art/maya_talk_f1_nobg.png, art/maya_talk_f3_nobg.png, art/maya_talk_f2_nobg.png]
+    cycle_fps: 2.2
+    x: 149.4
+    y: 0.2
+    z: -2.6
+    h: 3.4
+    face: 0.35
+    sway: 0.7
+    show: ["7", "7:paper"]
+  - id: maya_F_clip
+    png: art/maya_clipboard_nobg.png
+    x: 149.4
+    y: 0.2
+    z: -2.6
+    h: 3.45
+    face: 0.35
+    sway: 0.7
+    show: ["7:paper", "7$"]
+  - id: board_F_digital
+    png: art/board_digital_nobg.png
+    x: 151.6
+    y: 1.5
+    z: -2.6
+    h: 3.1
+    face: 0.2
+    sway: 0
+    show: ["7", "7:paper"]
+  - id: board_F_white
+    png: art/board_whiteboard_nobg.png
+    x: 151.6
+    y: 1.5
+    z: -2.6
+    h: 3.1
+    face: 0.2
+    sway: 0
+    show: ["7:paper", "7$"]
 
-  # ---------- highway (x=180): trucks wait — curious -> deadpan cash pose on "so"
-  - {id: maya_G_curious, png: art/maya_curious_nobg.png, x: 178.4, y: -1.4, z: -2.6, h: 3.3, face: 0.35, sway: 0.6,
-     show: ["8", "8:so"]}
-  - {id: maya_G_cash,    png: art/maya_cash_nobg.png,    x: 178.4, y: -1.4, z: -2.6, h: 3.4, face: 0.35, sway: 0.6,
-     show: ["8:so", "8$"]}
-  - {id: router_G_dark,  png: art/router_dark_nobg.png,  x: 182.0, y: 1.8, z: -2.6, h: 1.4, face: 0.2, sway: 0}
+  # ---------- highway (x=180): Maya sprints along stalled highway -> deadpan cash stop on "so"
+  - id: maya_G_run
+    frames: [art/maya_run_f1_nobg.png, art/maya_run_f2_nobg.png, art/maya_run_f4_nobg.png]
+    cycle_fps: 8.0
+    bob: 0.10
+    x: 176.2
+    y: -1.1
+    z: -2.6
+    h: 3.35
+    face: 0.1
+    sway: 0.5
+    linear: true
+    show: ["8", "8:so"]
+    move:
+      - ["8",    [176.2, -1.1, -2.6]]
+      - ["8:so", [179.4, -1.1, -2.6]]
+  - id: maya_G_cash
+    png: art/maya_cash_nobg.png
+    x: 179.4
+    y: -1.1
+    z: -2.6
+    h: 3.4
+    face: 0.35
+    sway: 0.7
+    show: ["8:so", "8$"]
+  - id: router_G_dark
+    png: art/router_dark_nobg.png
+    x: 181.8
+    y: 1.5
+    z: -2.6
+    h: 1.5
+    face: 0.2
+    sway: 0
 
-  # ---------- dusk_street (x=210): idle phone on the doorstep, frozen email stream, Maya chatting
-  - {id: phone_H_grey,  png: art/phone_map_grey_nobg.png, x: 211.0, y: -1.6, z: -2.58, h: 1.2, tilt: -90, face: 0, sway: 0}
-  - {id: maya_H,        png: art/maya_curious_nobg.png,   x: 209.0, y: 0.6, z: -2.6, h: 3.3, face: 0.35, sway: 0.8}
-  - {id: router_H_dark, png: art/router_dark_nobg.png,    x: 212.4, y: 1.8, z: -2.6, h: 1.3, face: 0.2, sway: 0}
+  # ---------- dusk_street (x=210): idle phone + Maya chatting expressively with neighbours
+  - id: phone_H_grey
+    png: art/phone_map_grey_nobg.png
+    x: 211.0
+    y: -1.5
+    z: -2.58
+    h: 1.25
+    tilt: -90
+    face: 0
+    sway: 0
+  - id: maya_H_talk
+    frames: [art/maya_talk_f3_nobg.png, art/maya_talk_f4_nobg.png, art/maya_talk_f1_nobg.png]
+    cycle_fps: 1.8
+    x: 209.2
+    y: 0.5
+    z: -2.6
+    h: 3.4
+    face: 0.35
+    sway: 0.9
+  - id: router_H_dark
+    png: art/router_dark_nobg.png
+    x: 212.2
+    y: 1.6
+    z: -2.6
+    h: 1.35
+    face: 0.2
+    sway: 0
 
-  # ---------- thread_street (x=240): every window glows, linked by one thread
-  - {id: router_I1, png: art/router_glowing_nobg.png, x: 236.8, y: 3.4, z: 0.6, h: 1.0, face: 0, sway: 0.4, emit: 0.8}
-  - {id: router_I2, png: art/router_glowing_nobg.png, x: 240.0, y: 3.4, z: 1.8, h: 1.0, face: 0, sway: 0.4, emit: 0.8}
-  - {id: router_I3, png: art/router_glowing_nobg.png, x: 243.2, y: 3.4, z: 0.2, h: 1.0, face: 0, sway: 0.4, emit: 0.8}
-  - {id: maya_I,    png: art/maya_curious_nobg.png,   x: 240.4, y: -0.4, z: -2.6, h: 3.3, face: 0.35, sway: 0.6}
+  # ---------- thread_street (x=240): glowing pulsing routers linked by one thread above Maya
+  - id: router_I1
+    frames: [art/router_pulse_f1_nobg.png, art/router_pulse_f2_nobg.png, art/router_pulse_f3_nobg.png]
+    cycle_fps: 4.5
+    x: 237.2
+    y: 3.0
+    z: 0.5
+    h: 1.15
+    face: 0
+    sway: 0.4
+    emit: 0.75
+  - id: router_I2
+    frames: [art/router_pulse_f2_nobg.png, art/router_pulse_f3_nobg.png, art/router_pulse_f1_nobg.png]
+    cycle_fps: 4.5
+    x: 240.0
+    y: 3.0
+    z: 1.7
+    h: 1.15
+    face: 0
+    sway: 0.4
+    emit: 0.75
+  - id: router_I3
+    frames: [art/router_pulse_f3_nobg.png, art/router_pulse_f1_nobg.png, art/router_pulse_f2_nobg.png]
+    cycle_fps: 4.5
+    x: 242.8
+    y: 3.0
+    z: 0.2
+    h: 1.15
+    face: 0
+    sway: 0.4
+    emit: 0.75
+  - id: maya_I_talk
+    frames: [art/maya_talk_f1_nobg.png, art/maya_talk_f3_nobg.png, art/maya_talk_f4_nobg.png]
+    cycle_fps: 1.6
+    x: 240.2
+    y: -0.3
+    z: -2.6
+    h: 3.4
+    face: 0.35
+    sway: 0.8
 
-  # ---------- restart_stage (x=270): servers switched on one by one (dark base, glowing state in front)
-  - {id: maya_J_clip, png: art/maya_clipboard_nobg.png, x: 269.0, y: 0.2, z: -2.6, h: 3.4, face: 0.35, sway: 0.5}
-  - {id: srv_J1_dark, png: art/router_dark_nobg.png, x: 270.8, y: 1.2, z: -2.6, h: 0.95, face: 0, sway: 0}
-  - {id: srv_J2_dark, png: art/router_dark_nobg.png, x: 272.1, y: 1.2, z: -2.6, h: 0.95, face: 0, sway: 0}
-  - {id: srv_J3_dark, png: art/router_dark_nobg.png, x: 270.8, y: 1.2, z: -1.6, h: 0.95, face: 0, sway: 0}
-  - {id: srv_J4_dark, png: art/router_dark_nobg.png, x: 272.1, y: 1.2, z: -1.6, h: 0.95, face: 0, sway: 0}
-  - {id: srv_J1_glow, png: art/router_glowing_nobg.png, x: 270.8, y: 1.15, z: -2.6, h: 0.95, face: 0, sway: 0, emit: 0.7,
-     show: ["11:engineers", "11$"]}
-  - {id: srv_J2_glow, png: art/router_glowing_nobg.png, x: 272.1, y: 1.15, z: -2.6, h: 0.95, face: 0, sway: 0, emit: 0.7,
-     show: ["11:switched", "11$"]}
-  - {id: srv_J3_glow, png: art/router_glowing_nobg.png, x: 270.8, y: 1.15, z: -1.6, h: 0.95, face: 0, sway: 0, emit: 0.7,
-     show: ["11:them", "11$"]}
-  - {id: srv_J4_glow, png: art/router_glowing_nobg.png, x: 272.1, y: 1.15, z: -1.6, h: 0.95, face: 0, sway: 0, emit: 0.7,
-     show: ["11:slowly", "11$"]}
+  # ---------- restart_stage (x=270): servers wake up one by one into pulsing cycles
+  - id: maya_J_clip
+    png: art/maya_clipboard_nobg.png
+    x: 269.0
+    y: 0.2
+    z: -2.6
+    h: 3.45
+    face: 0.35
+    sway: 0.7
+  - {id: srv_J1_dark, png: art/router_dark_nobg.png, x: 270.8, y: 1.2, z: -2.6, h: 1.0, face: 0, sway: 0, show: ["11", "11:engineers"]}
+  - {id: srv_J2_dark, png: art/router_dark_nobg.png, x: 272.1, y: 1.2, z: -2.6, h: 1.0, face: 0, sway: 0, show: ["11", "11:switched"]}
+  - {id: srv_J3_dark, png: art/router_dark_nobg.png, x: 270.8, y: 1.2, z: -1.5, h: 1.0, face: 0, sway: 0, show: ["11", "11:them"]}
+  - {id: srv_J4_dark, png: art/router_dark_nobg.png, x: 272.1, y: 1.2, z: -1.5, h: 1.0, face: 0, sway: 0, show: ["11", "11:slowly"]}
+  - id: srv_J1_glow
+    frames: [art/router_pulse_f1_nobg.png, art/router_pulse_f2_nobg.png, art/router_pulse_f3_nobg.png]
+    cycle_fps: 5.5
+    x: 270.8
+    y: 1.15
+    z: -2.6
+    h: 1.0
+    face: 0
+    sway: 0
+    emit: 0.7
+    show: ["11:engineers", "11$"]
+  - id: srv_J2_glow
+    frames: [art/router_pulse_f2_nobg.png, art/router_pulse_f3_nobg.png, art/router_pulse_f1_nobg.png]
+    cycle_fps: 5.5
+    x: 272.1
+    y: 1.15
+    z: -2.6
+    h: 1.0
+    face: 0
+    sway: 0
+    emit: 0.7
+    show: ["11:switched", "11$"]
+  - id: srv_J3_glow
+    frames: [art/router_pulse_f3_nobg.png, art/router_pulse_f1_nobg.png, art/router_pulse_f2_nobg.png]
+    cycle_fps: 5.5
+    x: 270.8
+    y: 1.15
+    z: -1.5
+    h: 1.0
+    face: 0
+    sway: 0
+    emit: 0.7
+    show: ["11:them", "11$"]
+  - id: srv_J4_glow
+    frames: [art/router_pulse_f1_nobg.png, art/router_pulse_f2_nobg.png, art/router_pulse_f3_nobg.png]
+    cycle_fps: 5.5
+    x: 272.1
+    y: 1.15
+    z: -1.5
+    h: 1.0
+    face: 0
+    sway: 0
+    emit: 0.7
+    show: ["11:slowly", "11$"]
 
 tubes:
-  # orbit: satellite arc + GPS beam down to the phone
   - {a: [63.1, 3.9, 2.9],  b: [61.65, 3.9, 4.66], r: 0.04, color: "#E9A825", emit: 1.2}
   - {a: [61.65, 3.9, 4.66], b: [59.43, 3.9, 5.05], r: 0.04, color: "#E9A825", emit: 1.2}
   - {a: [59.43, 3.9, 5.05], b: [57.47, 3.9, 3.92], r: 0.04, color: "#E9A825", emit: 1.2}
-  - {a: [63.1, 3.8, 2.9],  b: [59.3, 0.1, -0.5],  r: 0.03, r2: 0.09, color: "#3D7A6E", emit: 3.0}
-  # highway: road band + stopped amber lane dashes
+  - {a: [63.1, 3.8, 2.9],  b: [59.4, 0.1, -0.5],  r: 0.03, r2: 0.09, color: "#3D7A6E", emit: 3.0}
   - {a: [172.0, 1.0, -2.45], b: [188.0, 1.0, -2.45], r: 0.18, color: "#5A657D"}
   - {a: [175.0, 0.6, -2.42], b: [176.0, 0.6, -2.42], r: 0.04, color: "#E9A825", emit: 0.6}
   - {a: [177.5, 0.6, -2.42], b: [178.5, 0.6, -2.42], r: 0.04, color: "#E9A825", emit: 0.6}
   - {a: [180.0, 0.6, -2.42], b: [181.0, 0.6, -2.42], r: 0.04, color: "#E9A825", emit: 0.6}
   - {a: [182.5, 0.6, -2.42], b: [183.5, 0.6, -2.42], r: 0.04, color: "#E9A825", emit: 0.6}
   - {a: [185.0, 0.6, -2.42], b: [186.0, 0.6, -2.42], r: 0.04, color: "#E9A825", emit: 0.6}
-  # dusk street: frozen (broken) email stream rising from the idle phone
   - {a: [211.0, -1.0, -2.4], b: [211.5, -0.4, -1.4], r: 0.035, color: "#FAF5E8", emit: 0.5}
   - {a: [211.7, -0.2, -1.1], b: [212.2, 0.4, -0.1],  r: 0.035, color: "#FAF5E8", emit: 0.5}
   - {a: [212.4, 0.6, 0.2],   b: [212.9, 1.2, 1.1],   r: 0.035, color: "#FAF5E8", emit: 0.5}
-  # thread street: one invisible thread linking every window (and Maya)
-  - {a: [232.0, 3.3, 0.4],  b: [236.8, 3.3, 1.1], r: 0.03, color: "#3D7A6E", emit: 2.5}
-  - {a: [236.8, 3.3, 1.1],  b: [240.0, 3.3, 2.3], r: 0.03, color: "#3D7A6E", emit: 2.5}
-  - {a: [240.0, 3.3, 2.3],  b: [243.2, 3.3, 0.7], r: 0.03, color: "#3D7A6E", emit: 2.5}
-  - {a: [243.2, 3.3, 0.7],  b: [248.0, 3.3, 1.0], r: 0.03, color: "#3D7A6E", emit: 2.5}
-  - {a: [240.0, 3.3, 2.3],  b: [240.6, -0.3, -0.6], r: 0.02, color: "#E9A825", emit: 2.0}
-  # restart stage: power-meter spike + slow dimmer steps
+  - {a: [232.0, 2.9, 0.4],  b: [237.2, 2.9, 1.0], r: 0.03, color: "#3D7A6E", emit: 2.5}
+  - {a: [237.2, 2.9, 1.0],  b: [240.0, 2.9, 2.2], r: 0.03, color: "#3D7A6E", emit: 2.5}
+  - {a: [240.0, 2.9, 2.2],  b: [242.8, 2.9, 0.7], r: 0.03, color: "#3D7A6E", emit: 2.5}
+  - {a: [242.8, 2.9, 0.7],  b: [248.0, 2.9, 1.0], r: 0.03, color: "#3D7A6E", emit: 2.5}
+  - {a: [240.0, 2.9, 2.2],  b: [240.4, -0.2, -0.6], r: 0.02, color: "#E9A825", emit: 2.0}
   - {a: [273.0, 1.0, -2.6], b: [273.0, 1.0, -2.2], r: 0.08, color: "#E9A825", emit: 0.8}
   - {a: [273.3, 1.0, -2.6], b: [273.3, 1.0, -1.8], r: 0.08, color: "#E9A825", emit: 0.8}
   - {a: [273.6, 1.0, -2.6], b: [273.6, 1.0, -1.4], r: 0.08, color: "#E9A825", emit: 0.8}
@@ -139,144 +441,181 @@ tubes:
 shots:
   - id: s01_hook
     during: ["1", "1$"]
-    note: "WIDE REVEAL dolly-in on Maya under the street, pans to shop router as it goes dark on 'quiet'"
+    note: "REF-STYLE SNAP PUSH + WHIP PAN: Close-in Maya tapping phone -> whip-pan to pulsing router dying on 'quiet'"
     cam:
-      from: [-1.2, -7.6, 0.9]
-      look: [-1.4, 0.4, -0.6]
+      ease: snap
+      handheld: 0.04
+      roll: [-1.5, 2.0]
+      from: [-1.6, -5.6, 0.5]
+      look: [-1.4, 0.3, -0.7]
       path:
-        - ["1",         [-1.2, -7.6, 0.9], [-1.4, 0.4, -0.6], 30]
-        - ["1:quiet",   [0.6, -6.2, 0.7],  [3.2, 0.8, -1.5],  36]
-        - ["1$",        [1.2, -5.6, 0.6],  [3.4, 0.8, -1.6],  40]
-      dof: {focus: [0.8, 0.6, -1.0], fstop: 4.0}
+        - ["1",         [-1.6, -5.6, 0.5], [-1.4, 0.3, -0.7], 34]
+        - ["1:quiet",   [1.2, -4.6, 0.2],  [2.5, 0.8, -1.4],  42]
+        - ["1$",        [1.8, -3.9, 0.0],  [2.6, 0.8, -1.5],  48]
+      dof: {focus: [0.6, 0.5, -0.9], fstop: 3.2}
 
   - id: s02_twist
     during: ["2", "2$"]
-    note: "CLOSE-UP on the dark router, lit windows behind; rack across to Maya — GRID: STILL ON"
+    note: "WHIP-PAN CLOSE-UP: Tight on dead router -> fast whip to Maya gesturing/shrugging — GRID: STILL ON"
     cam:
-      from: [1.6, -4.0, -0.2]
-      look: [3.4, 1.0, -1.6]
+      ease: whip
+      handheld: 0.04
+      roll: [2.0, -1.8]
+      from: [1.8, -3.9, 0.0]
+      look: [2.6, 0.8, -1.5]
       path:
-        - ["2",       [1.6, -4.0, -0.2], [3.4, 1.0, -1.6],  44]
-        - ["2:power", [0.4, -4.6, 0.2],  [-1.6, 0.4, -0.6], 40]
-        - ["2$",      [0.0, -5.0, 0.3],  [-1.6, 0.4, -0.6], 44]
-      dof: {focus: [-1.6, 0.2, -0.8], fstop: 2.8}
+        - ["2",       [1.8, -3.9, 0.0],  [2.6, 0.8, -1.5],  46]
+        - ["2:power", [-0.6, -4.4, 0.4], [-1.4, 0.2, -0.7], 40]
+        - ["2$",      [-1.0, -3.9, 0.4], [-1.4, 0.2, -0.6], 46]
+      dof: {focus: [-1.4, 0.2, -0.7], fstop: 2.6}
 
   - id: s03_cash
     during: ["3", "3$"]
-    note: "High three-quarter on the frozen counter, crane down to OTS past the dead reader as Maya fans cash"
+    note: "PARALLAX ARC OTS: Swing past foreground dark router as Maya swaps from phone-tap cycle to fanning cash"
     cam:
-      from: [31.2, -3.6, 1.4]
-      look: [30.2, 0.2, -1.6]
-      path:
-        - ["3",          [31.2, -3.6, 1.4], [30.2, 0.2, -1.6], 30]
-        - ["3:cash-0.3", [31.8, -4.4, 0.3], [29.5, 0.4, -0.9], 34]
-        - ["3$",         [31.6, -4.0, 0.2], [29.4, 0.4, -0.8], 38]
+      ease: snap
+      handheld: 0.035
+      arc_deg: -18
+      from: [31.2, -4.4, 0.5]
+      to:   [30.6, -3.6, 0.3]
+      look: [29.5, 0.4, -0.8]
+      lens: [34, 44]
       dof: {focus: [29.4, 0.4, -0.8], fstop: 2.8}
 
   - id: s04_gps
     during: ["4", "4$"]
-    note: "CUTAWAY satellite beam to the phone, hard cut on 'But' to TOP-DOWN map going blank grey"
+    note: "CUTAWAY + SNAP TOP-DOWN: Satellite beam with subtle roll -> hard cut to top-down phone map turning blank"
     cam:
-      from: [35.0, -1.2, 1.3]
+      ease: snap
+      handheld: 0.03
+      roll: [-2.0, 1.5]
+      from: [35.0, -1.1, 1.2]
       look: [35.0, 0.5, -2.5]
       path:
-        - ["4",         [60.6, -6.4, 0.6], [60.0, 1.5, 0.4],  30]
-        - ["4:but",     [59.6, -5.4, 0.2], [59.4, 0.6, -0.6], 36]
-        - ["4:but+0.1", [35.0, -1.2, 1.3], [35.0, 0.5, -2.5], 32]
-        - ["4$",        [35.0, -0.8, 1.1], [35.0, 0.5, -2.5], 40]
+        - ["4",         [60.6, -5.6, 0.5], [59.8, 1.2, 0.2],  32]
+        - ["4:but",     [59.6, -4.6, 0.2], [59.4, 0.4, -0.7], 40]
+        - ["4:but+0.1", [35.0, -1.1, 1.2], [35.0, 0.5, -2.5], 34]
+        - ["4$",        [35.0, -0.7, 1.0], [35.0, 0.5, -2.5], 44]
 
   - id: s05_badge
     during: ["5", "5$"]
-    note: "OTS past Maya's shoulder toward the locked office; she turns shocked on 'badges'"
+    note: "KINETIC RUN TRACKING: Camera tracks Maya RUNNING into frame -> snap push-in on shocked badge pose!"
     cam:
-      from: [88.0, -4.4, 0.6]
-      to:   [88.4, -3.8, 0.5]
-      look: [90.6, 1.2, -1.2]
-      look_to: [90.2, 1.0, -1.0]
-      lens: [32, 38]
-      dof: {focus: [91.2, 1.6, -1.8], fstop: 3.2}
+      ease: snap
+      handheld: 0.05
+      roll: [0.0, 2.5]
+      from: [86.4, -5.0, 0.4]
+      look: [86.8, -0.2, -0.8]
+      path:
+        - ["5",        [86.4, -5.0, 0.4], [86.8, -0.2, -0.8], 34]
+        - ["5:badges", [89.0, -4.4, 0.3], [89.3, -0.2, -0.8], 40]
+        - ["5$",       [89.4, -3.7, 0.4], [89.3, -0.2, -0.7], 48]
+      dof: {focus: [89.2, -0.4, -0.8], fstop: 3.0}
 
   - id: s06_airport
     during: ["6", "6$"]
-    note: "WIDE low push past a dead kiosk: digital board swaps to handwritten whiteboard; Maya shocked on 'grounded'"
+    note: "PARALLAX ARC + RUNNING HURRY: Maya sprints across terminal past foreground kiosk as board flips to whiteboard"
     cam:
-      from: [121.4, -8.4, 0.2]
-      to:   [120.8, -6.0, 0.3]
-      look: [120.0, 1.0, -0.9]
-      lens: [28, 32]
-      dof: {focus: [120.2, 0.8, -0.9], fstop: 4.0}
+      ease: snap
+      handheld: 0.045
+      arc_deg: 20
+      from: [121.2, -6.4, 0.3]
+      to:   [119.8, -5.0, 0.4]
+      look: [120.0, 0.6, -0.8]
+      lens: [30, 38]
+      dof: {focus: [119.6, 0.4, -0.8], fstop: 3.5}
 
   - id: s07_hospital
     during: ["7", "7$"]
-    note: "CLOSE-UP 50 mm slow arc: digital chart & Maya swap to paper clipboard on 'paper' — HARDEST HIT"
+    note: "CLOSE-UP 48mm ARC: Tight parallax arc around Maya gesturing -> swaps to paper clipboard & charts"
     cam:
-      from: [148.4, -4.6, 0.6]
-      to:   [151.0, -4.4, 0.5]
-      look: [149.6, 0.4, -0.6]
-      lens: [50, 50]
-      dof: {focus: [149.6, 0.2, -0.6], fstop: 2.4}
+      ease: snap
+      handheld: 0.03
+      arc_deg: -16
+      from: [149.2, -4.4, 0.5]
+      to:   [149.8, -3.8, 0.4]
+      look: [149.8, 0.4, -0.7]
+      lens: [42, 50]
+      dof: {focus: [149.4, 0.2, -0.7], fstop: 2.5}
 
   - id: s08_trucks
     during: ["8", "8$"]
-    note: "WIDE parallax track along the stalled highway; dead depot router; Maya goes deadpan on 'so'"
+    note: "SIDE-TRACKING SPRINT: Fast truck following Maya running along stalled highway -> deadpan stop on 'so'"
     cam:
-      from: [176.6, -7.6, 0.4]
-      to:   [182.4, -7.4, 0.5]
-      look: [178.8, 1.0, -1.0]
-      look_to: [181.0, 1.0, -1.0]
-      lens: [30, 30]
-      dof: {focus: [178.6, -1.2, -1.0], fstop: 4.5}
+      ease: snap
+      handheld: 0.05
+      roll: [-1.5, 0.0]
+      from: [176.4, -5.6, 0.4]
+      look: [176.8, -0.6, -0.9]
+      path:
+        - ["8",    [176.4, -5.6, 0.4], [176.8, -0.6, -0.9], 32]
+        - ["8:so", [179.4, -4.8, 0.4], [179.6, -0.6, -0.9], 38]
+        - ["8$",   [179.8, -4.2, 0.3], [179.6, -0.6, -0.8], 44]
+      dof: {focus: [179.4, -1.1, -0.9], fstop: 3.6}
 
   - id: s09_neighbours
     during: ["9", "9$"]
-    note: "TOP-DOWN on the idle phone + frozen email stream, crane to eye level as neighbours talk"
+    note: "CRANE REVEAL + ARC: Starts on idle phone -> cranes smoothly up into Maya gesturing warmly"
     cam:
-      from: [211.0, -3.2, 1.3]
+      ease: smooth
+      handheld: 0.03
+      arc_deg: 14
+      from: [211.0, -3.2, 1.2]
       look: [211.0, -1.0, -2.5]
       path:
-        - ["9",                [211.0, -3.2, 1.3], [211.0, -1.0, -2.5], 34]
-        - ["9:neighbours-0.4", [210.6, -5.6, 0.4], [209.8, 0.6, -0.8],  32]
-        - ["9$",               [210.2, -5.0, 0.3], [209.4, 0.6, -0.8],  36]
+        - ["9",                [211.0, -3.2, 1.2], [211.0, -1.0, -2.5], 34]
+        - ["9:neighbours-0.4", [210.0, -4.8, 0.4], [209.4, 0.5, -0.8],  36]
+        - ["9$",               [209.6, -4.2, 0.3], [209.2, 0.5, -0.8],  42]
 
   - id: s10_reconnect
     during: ["10", "10$"]
-    note: "CLOSE-UP push on the shop router — dark card drops on 'reconnects', glowing router underneath"
+    note: "SNAP PUNCH-IN: Fast zoom onto router bursting back into pulsing teal WiFi cycle on 'reconnects'"
     cam:
-      from: [2.4, -3.8, -0.4]
-      to:   [3.0, -2.8, -0.8]
-      look: [3.8, 1.0, -1.7]
-      lens: [40, 52]
-      dof: {focus: [3.8, 0.95, -1.7], fstop: 2.8}
+      ease: snap
+      handheld: 0.04
+      roll: [2.2, 0.0]
+      from: [1.6, -4.2, 0.1]
+      to:   [2.2, -2.9, -0.4]
+      look: [2.6, 0.8, -1.5]
+      lens: [36, 52]
+      dof: {focus: [2.6, 0.8, -1.5], fstop: 2.6}
 
   - id: s11_restart
     during: ["11", "11$"]
-    note: "CUTAWAY diagram: power spike + dimmer steps; servers light one by one as Maya explains SLOW RESTART"
+    note: "PARALLAX ARC CUTAWAY: Servers wake up one by one into pulsing cycles while Maya explains SLOW RESTART"
     cam:
-      from: [271.4, -5.6, 0.3]
-      to:   [270.8, -4.8, 0.2]
-      look: [271.2, 0.8, -1.2]
-      look_to: [271.0, 0.8, -1.3]
-      lens: [28, 32]
-      dof: {focus: [271.0, 1.0, -1.4], fstop: 4.0}
+      ease: whip
+      handheld: 0.035
+      arc_deg: -18
+      from: [271.2, -5.2, 0.4]
+      to:   [270.6, -4.3, 0.3]
+      look: [270.8, 0.8, -1.1]
+      lens: [32, 38]
+      dof: {focus: [270.6, 0.9, -1.2], fstop: 3.5}
 
   - id: s12_thread
     during: ["12", "12$"]
-    note: "WIDE REVEAL pull-back: one glowing thread links every window; Maya small, looking up"
+    note: "SWEEPING CRANE PULL-BACK: Pulsing routers linked by glowing thread above Maya"
     cam:
-      from: [240.0, -4.4, 0.0]
-      to:   [240.0, -9.4, 0.9]
-      look: [240.2, 1.0, -0.4]
-      look_to: [240.0, 1.8, 0.4]
-      lens: [34, 26]
-      dof: {focus: [240.4, 0.0, -0.8], fstop: 5.6}
+      ease: smooth
+      handheld: 0.035
+      arc_deg: 20
+      from: [240.0, -4.4, 0.2]
+      to:   [240.0, -8.8, 1.0]
+      look: [240.2, 0.8, -0.4]
+      look_to: [240.0, 1.6, 0.4]
+      lens: [36, 26]
+      dof: {focus: [240.2, 0.0, -0.8], fstop: 5.0}
 
   - id: s13_loop
     during: ["13", "13$"]
-    note: "Dolly-in on Maya under the street; ends exactly on S1 frame 0 (router kept out of frame) — 23:59"
+    note: "SEAMLESS LOOP RETURN: Smoothly settles onto S1 frame 0 exact framing on Maya — 23:59"
     cam:
-      from: [-1.0, -8.6, 1.0]
-      to:   [-1.2, -7.6, 0.9]
-      look: [-1.4, 0.4, -0.5]
-      look_to: [-1.4, 0.4, -0.6]
-      lens: [28, 30]
-      dof: {focus: [0.8, 0.6, -1.0], fstop: 4.0}
+      ease: smooth
+      handheld: 0.0
+      from: [-1.8, -6.6, 0.7]
+      to:   [-1.6, -5.6, 0.5]
+      look: [-1.4, 0.3, -0.6]
+      look_to: [-1.4, 0.3, -0.7]
+      lens: [30, 34]
+      dof: {focus: [0.6, 0.5, -0.9], fstop: 3.2}

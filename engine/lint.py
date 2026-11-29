@@ -79,9 +79,16 @@ def lint_episode(yaml_path):
             if not shots:
                 warnings.append('world.yaml has no `shots` defined.')
             for card in cards:
-                p = spec.resolve_asset(card.get('png'), ep_dir)
-                if card.get('png') and (not p or not os.path.exists(p)):
-                    errors.append(f"world.yaml card {card.get('id', '?')}: missing PNG {card.get('png')!r}")
+                cid = card.get('id', '?')
+                if card.get('frames'):
+                    for fp in card['frames']:
+                        p = spec.resolve_asset(fp, ep_dir)
+                        if not p or not os.path.exists(p):
+                            errors.append(f'world.yaml card {cid}: missing frame PNG {fp!r}')
+                else:
+                    p = spec.resolve_asset(card.get('png'), ep_dir)
+                    if card.get('png') and (not p or not os.path.exists(p)):
+                        errors.append(f"world.yaml card {cid}: missing PNG {card.get('png')!r}")
             # Guardrail 1: detect empty stations/shots with zero hero cards nearby
             for sh in shots:
                 sid = sh.get('id', '?')

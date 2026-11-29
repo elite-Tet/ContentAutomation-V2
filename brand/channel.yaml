@@ -26,18 +26,18 @@ formats:
     loop: false
 
 voice:
-  provider: "voicestudio"            # voicestudio (local voice clone) | edge | elevenlabs | openai
-  name: "fright2"                    # Your VoiceStudio saved clone name/ID
-  instruct: ""                       # Leave empty for natural voice clones (OmniVoice uses ref audio tone)
+  provider: "voicestudio"            # voicestudio (local voice clone/design) | edge | elevenlabs | openai
+  name: "Storyteller US"             # Original VoiceStudio young adult US storyteller voice
+  instruct: ""                       # Leave empty so VoiceStudio uses the saved voice profile directly
   fallback_provider: "edge"
   fallback_name: "en-US-BrianNeural"
   secondary_voice: "en-US-AvaNeural" # Optional second voice for quotes/dialogues
-  speed: 1.15                        # Snappy, connected storyteller pace (like viral ref videos)
-  rate: "+15%"
+  speed: 1.05                        # Crisp, natural documentary storytelling pace
+  rate: "+5%"
   pitch: "+0Hz"
   lead: 0.15
   tail: 0.15
-  gap: 0.08                          # Tight connected flow; use per-line gap: 0.25 only before big twists
+  gap: 0.10                          # Clean connected breathing gap between lines
 
 palette:
   parchment: "#F4ECD8"

@@ -13,3 +13,7 @@
 - Voice (2026-11-28 skyscraper ep): user wants a professional voice-actor read, clear and measured; use slower rate (-3%), wider gap (0.22), and slower per-line speed on deadpan beats.
 - User feedback (2026-11-28): I'll. take hook b everything else seem good
 - User feedback (2026-11-29): The voice sounds too asian can change it up a bit the R and stuff and it go to fast there pause it just goes on and on
+- User feedback (2026-11-29): Use VoiceStudio `Our narrator`; make music & SFX clearly audible (normalized SFX + music_db -9 / duck -6.5); use Channel 1 layered glowing cutout poster thumbnails; model directing & dense 24-36 tile storyboards after Channel 1 `sky-blue-sunset` / `moon-phases` (`spark` -> `mosquito` era) with story-matched character movement only (never random running).
+- User feedback (2026-11-29): Add playful engagement bait in scripts — expressive tone shifts (`WHAAT?!`), dry modern meme lines, subtle intentional miswording/slips that spark comments, and a comment question near the payoff.
+- User feedback (2026-11-29): Prop synergy & curb placement — match camera perspective across all props in an episode (clean side-profile cars parked neatly curbside at y=2.6..3.0, NEVER floating mid-road; avoid flat cartoon starburst cards for light beams — use real 3D Blender `tubes:` + matching palettes).
+- User feedback (2026-11-29): The voice is a bit too fast there no pause or room to breath
