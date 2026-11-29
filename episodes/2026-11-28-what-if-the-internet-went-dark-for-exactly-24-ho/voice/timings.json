@@ -1,0 +1,1183 @@
+{
+ "provider": "voicestudio",
+ "voice": "fright2",
+ "rate": "+15%",
+ "total": 94.77,
+ "lines": [
+  {
+   "i": 1,
+   "text": "At midnight, every router on Earth goes quiet for exactly twenty-four hours.",
+   "file": "line01.wav",
+   "start": 0.15,
+   "end": 5.101,
+   "dur": 4.951,
+   "words": [
+    {
+     "w": "At",
+     "start": 0.15,
+     "end": 0.27
+    },
+    {
+     "w": "midnight,",
+     "start": 0.27,
+     "end": 0.67
+    },
+    {
+     "w": "every",
+     "start": 0.99,
+     "end": 1.21
+    },
+    {
+     "w": "router",
+     "start": 1.21,
+     "end": 1.53
+    },
+    {
+     "w": "on",
+     "start": 1.53,
+     "end": 1.83
+    },
+    {
+     "w": "Earth",
+     "start": 1.83,
+     "end": 1.97
+    },
+    {
+     "w": "goes",
+     "start": 1.97,
+     "end": 2.25
+    },
+    {
+     "w": "quiet",
+     "start": 2.25,
+     "end": 2.65
+    },
+    {
+     "w": "for",
+     "start": 3.155,
+     "end": 3.275
+    },
+    {
+     "w": "exactly",
+     "start": 3.275,
+     "end": 3.535
+    },
+    {
+     "w": "twenty-four",
+     "start": 3.535,
+     "end": 4.115
+    },
+    {
+     "w": "hours.",
+     "start": 4.115,
+     "end": 4.715
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "And here's the twist: the lights stay on. Power grids mostly run on their own private control networks.",
+   "file": "line02.wav",
+   "start": 5.401,
+   "end": 13.044,
+   "dur": 7.643,
+   "words": [
+    {
+     "w": "And",
+     "start": 5.401,
+     "end": 5.661
+    },
+    {
+     "w": "here's",
+     "start": 5.661,
+     "end": 6.261
+    },
+    {
+     "w": "the",
+     "start": 6.261,
+     "end": 6.401
+    },
+    {
+     "w": "twist:",
+     "start": 6.401,
+     "end": 6.601
+    },
+    {
+     "w": "the",
+     "start": 7.232,
+     "end": 7.352
+    },
+    {
+     "w": "lights",
+     "start": 7.352,
+     "end": 7.572
+    },
+    {
+     "w": "stay",
+     "start": 7.572,
+     "end": 8.152
+    },
+    {
+     "w": "on.",
+     "start": 8.152,
+     "end": 8.432
+    },
+    {
+     "w": "Power",
+     "start": 8.977,
+     "end": 9.197
+    },
+    {
+     "w": "grids",
+     "start": 9.197,
+     "end": 9.477
+    },
+    {
+     "w": "mostly",
+     "start": 9.477,
+     "end": 9.977
+    },
+    {
+     "w": "run",
+     "start": 9.977,
+     "end": 10.417
+    },
+    {
+     "w": "on",
+     "start": 10.417,
+     "end": 10.877
+    },
+    {
+     "w": "their",
+     "start": 10.877,
+     "end": 11.037
+    },
+    {
+     "w": "own",
+     "start": 11.037,
+     "end": 11.277
+    },
+    {
+     "w": "private",
+     "start": 11.277,
+     "end": 11.697
+    },
+    {
+     "w": "control",
+     "start": 11.697,
+     "end": 12.057
+    },
+    {
+     "w": "networks.",
+     "start": 12.057,
+     "end": 12.597
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Hour one. Card readers freeze. Visa alone handles about six hundred forty million payments a day. Cash is king again.",
+   "file": "line03.wav",
+   "start": 13.244,
+   "end": 21.887,
+   "dur": 8.642,
+   "words": [
+    {
+     "w": "Hour",
+     "start": 13.244,
+     "end": 13.504
+    },
+    {
+     "w": "one.",
+     "start": 13.504,
+     "end": 13.824
+    },
+    {
+     "w": "Card",
+     "start": 14.292,
+     "end": 14.532
+    },
+    {
+     "w": "readers",
+     "start": 14.532,
+     "end": 14.832
+    },
+    {
+     "w": "freeze.",
+     "start": 14.832,
+     "end": 15.432
+    },
+    {
+     "w": "Visa",
+     "start": 16.15,
+     "end": 16.43
+    },
+    {
+     "w": "alone",
+     "start": 16.43,
+     "end": 16.85
+    },
+    {
+     "w": "handles",
+     "start": 16.85,
+     "end": 17.41
+    },
+    {
+     "w": "about",
+     "start": 17.41,
+     "end": 17.69
+    },
+    {
+     "w": "six",
+     "start": 17.69,
+     "end": 17.782
+    },
+    {
+     "w": "hundred",
+     "start": 17.782,
+     "end": 17.997
+    },
+    {
+     "w": "forty",
+     "start": 17.997,
+     "end": 18.15
+    },
+    {
+     "w": "million",
+     "start": 18.15,
+     "end": 19.01
+    },
+    {
+     "w": "payments",
+     "start": 19.01,
+     "end": 19.43
+    },
+    {
+     "w": "a",
+     "start": 19.43,
+     "end": 19.79
+    },
+    {
+     "w": "day.",
+     "start": 19.79,
+     "end": 19.99
+    },
+    {
+     "w": "Cash",
+     "start": 20.431,
+     "end": 20.691
+    },
+    {
+     "w": "is",
+     "start": 20.691,
+     "end": 20.911
+    },
+    {
+     "w": "king",
+     "start": 20.911,
+     "end": 21.171
+    },
+    {
+     "w": "again.",
+     "start": 21.171,
+     "end": 21.591
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Hour three. Your phone still knows where you are — GPS comes from satellites. But the map? Blank grey squares.",
+   "file": "line04.wav",
+   "start": 22.087,
+   "end": 30.396,
+   "dur": 8.309,
+   "words": [
+    {
+     "w": "Hour",
+     "start": 22.087,
+     "end": 22.407
+    },
+    {
+     "w": "three.",
+     "start": 22.407,
+     "end": 22.767
+    },
+    {
+     "w": "Your",
+     "start": 23.263,
+     "end": 23.383
+    },
+    {
+     "w": "phone",
+     "start": 23.383,
+     "end": 23.643
+    },
+    {
+     "w": "still",
+     "start": 23.643,
+     "end": 23.983
+    },
+    {
+     "w": "knows",
+     "start": 23.983,
+     "end": 24.283
+    },
+    {
+     "w": "where",
+     "start": 24.283,
+     "end": 24.523
+    },
+    {
+     "w": "you",
+     "start": 24.523,
+     "end": 24.703
+    },
+    {
+     "w": "are",
+     "start": 24.703,
+     "end": 24.983
+    },
+    {
+     "w": "—",
+     "start": 24.983,
+     "end": 25.203
+    },
+    {
+     "w": "GPS",
+     "start": 25.203,
+     "end": 25.443
+    },
+    {
+     "w": "comes",
+     "start": 25.443,
+     "end": 25.983
+    },
+    {
+     "w": "from",
+     "start": 25.983,
+     "end": 26.223
+    },
+    {
+     "w": "satellites.",
+     "start": 26.223,
+     "end": 26.663
+    },
+    {
+     "w": "But",
+     "start": 27.369,
+     "end": 27.949
+    },
+    {
+     "w": "the",
+     "start": 27.949,
+     "end": 28.089
+    },
+    {
+     "w": "map?",
+     "start": 28.089,
+     "end": 28.269
+    },
+    {
+     "w": "Blank",
+     "start": 28.85,
+     "end": 29.05
+    },
+    {
+     "w": "grey",
+     "start": 29.05,
+     "end": 29.39
+    },
+    {
+     "w": "squares.",
+     "start": 29.39,
+     "end": 29.81
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Hour six. Offices lock out their own staff. In 2021, Facebook vanished for six hours, and employee badges stopped opening doors.",
+   "file": "line05.wav",
+   "start": 30.636,
+   "end": 40.614,
+   "dur": 9.978,
+   "words": [
+    {
+     "w": "Hour",
+     "start": 30.636,
+     "end": 30.996
+    },
+    {
+     "w": "six.",
+     "start": 30.996,
+     "end": 31.316
+    },
+    {
+     "w": "Offices",
+     "start": 32.04,
+     "end": 32.42
+    },
+    {
+     "w": "lock",
+     "start": 32.42,
+     "end": 32.96
+    },
+    {
+     "w": "out",
+     "start": 32.96,
+     "end": 33.22
+    },
+    {
+     "w": "their",
+     "start": 33.22,
+     "end": 33.42
+    },
+    {
+     "w": "own",
+     "start": 33.42,
+     "end": 33.62
+    },
+    {
+     "w": "staff.",
+     "start": 33.62,
+     "end": 33.98
+    },
+    {
+     "w": "In",
+     "start": 34.481,
+     "end": 34.601
+    },
+    {
+     "w": "2021,",
+     "start": 34.601,
+     "end": 35.221
+    },
+    {
+     "w": "Facebook",
+     "start": 35.641,
+     "end": 35.901
+    },
+    {
+     "w": "vanished",
+     "start": 35.901,
+     "end": 36.341
+    },
+    {
+     "w": "for",
+     "start": 36.341,
+     "end": 36.781
+    },
+    {
+     "w": "six",
+     "start": 36.781,
+     "end": 37.021
+    },
+    {
+     "w": "hours,",
+     "start": 37.021,
+     "end": 37.361
+    },
+    {
+     "w": "and",
+     "start": 37.93,
+     "end": 38.11
+    },
+    {
+     "w": "employee",
+     "start": 38.11,
+     "end": 38.47
+    },
+    {
+     "w": "badges",
+     "start": 38.47,
+     "end": 38.91
+    },
+    {
+     "w": "stopped",
+     "start": 38.91,
+     "end": 39.45
+    },
+    {
+     "w": "opening",
+     "start": 39.45,
+     "end": 39.87
+    },
+    {
+     "w": "doors.",
+     "start": 39.87,
+     "end": 40.21
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Hour nine. Airports go back to whiteboards. In 2024, one bad update froze eight and a half million computers and grounded flights.",
+   "file": "line06.wav",
+   "start": 40.814,
+   "end": 50.768,
+   "dur": 9.954,
+   "words": [
+    {
+     "w": "Hour",
+     "start": 40.814,
+     "end": 41.094
+    },
+    {
+     "w": "nine.",
+     "start": 41.094,
+     "end": 41.354
+    },
+    {
+     "w": "Airports",
+     "start": 41.807,
+     "end": 42.167
+    },
+    {
+     "w": "go",
+     "start": 42.167,
+     "end": 42.447
+    },
+    {
+     "w": "back",
+     "start": 42.447,
+     "end": 42.727
+    },
+    {
+     "w": "to",
+     "start": 42.727,
+     "end": 42.947
+    },
+    {
+     "w": "whiteboards.",
+     "start": 42.947,
+     "end": 43.467
+    },
+    {
+     "w": "In",
+     "start": 44.193,
+     "end": 44.293
+    },
+    {
+     "w": "2024,",
+     "start": 44.293,
+     "end": 44.973
+    },
+    {
+     "w": "one",
+     "start": 45.433,
+     "end": 45.673
+    },
+    {
+     "w": "bad",
+     "start": 45.673,
+     "end": 45.993
+    },
+    {
+     "w": "update",
+     "start": 45.993,
+     "end": 46.413
+    },
+    {
+     "w": "froze",
+     "start": 46.413,
+     "end": 46.733
+    },
+    {
+     "w": "eight",
+     "start": 47.033,
+     "end": 47.226
+    },
+    {
+     "w": "and",
+     "start": 47.226,
+     "end": 47.342
+    },
+    {
+     "w": "a",
+     "start": 47.342,
+     "end": 47.419
+    },
+    {
+     "w": "half",
+     "start": 47.419,
+     "end": 47.573
+    },
+    {
+     "w": "million",
+     "start": 47.573,
+     "end": 47.973
+    },
+    {
+     "w": "computers",
+     "start": 47.973,
+     "end": 48.473
+    },
+    {
+     "w": "and",
+     "start": 49.163,
+     "end": 49.343
+    },
+    {
+     "w": "grounded",
+     "start": 49.343,
+     "end": 49.783
+    },
+    {
+     "w": "flights.",
+     "start": 49.783,
+     "end": 50.263
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "Hour twelve. Hospitals pull out paper charts healthcare took the biggest hit in that same crash.",
+   "file": "line07.wav",
+   "start": 51.008,
+   "end": 57.821,
+   "dur": 6.813,
+   "words": [
+    {
+     "w": "Hour",
+     "start": 51.008,
+     "end": 51.568
+    },
+    {
+     "w": "twelve.",
+     "start": 51.568,
+     "end": 51.908
+    },
+    {
+     "w": "Hospitals",
+     "start": 52.392,
+     "end": 52.852
+    },
+    {
+     "w": "pull",
+     "start": 52.852,
+     "end": 53.132
+    },
+    {
+     "w": "out",
+     "start": 53.132,
+     "end": 53.352
+    },
+    {
+     "w": "paper",
+     "start": 53.352,
+     "end": 53.632
+    },
+    {
+     "w": "charts",
+     "start": 53.632,
+     "end": 53.992
+    },
+    {
+     "w": "healthcare",
+     "start": 54.692,
+     "end": 55.092
+    },
+    {
+     "w": "took",
+     "start": 55.092,
+     "end": 55.412
+    },
+    {
+     "w": "the",
+     "start": 55.412,
+     "end": 55.632
+    },
+    {
+     "w": "biggest",
+     "start": 55.632,
+     "end": 55.992
+    },
+    {
+     "w": "hit",
+     "start": 55.992,
+     "end": 56.332
+    },
+    {
+     "w": "in",
+     "start": 56.332,
+     "end": 56.592
+    },
+    {
+     "w": "that",
+     "start": 56.592,
+     "end": 56.792
+    },
+    {
+     "w": "same",
+     "start": 56.792,
+     "end": 57.092
+    },
+    {
+     "w": "crash.",
+     "start": 57.092,
+     "end": 57.432
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Hour eighteen. Supermarket restock orders live online… so the trucks just wait.",
+   "file": "line08.wav",
+   "start": 58.101,
+   "end": 64.039,
+   "dur": 5.938,
+   "words": [
+    {
+     "w": "Hour",
+     "start": 58.101,
+     "end": 58.381
+    },
+    {
+     "w": "eighteen.",
+     "start": 58.381,
+     "end": 58.781
+    },
+    {
+     "w": "Supermarket",
+     "start": 59.509,
+     "end": 60.049
+    },
+    {
+     "w": "restock",
+     "start": 60.049,
+     "end": 60.649
+    },
+    {
+     "w": "orders",
+     "start": 60.649,
+     "end": 60.989
+    },
+    {
+     "w": "live",
+     "start": 60.989,
+     "end": 61.409
+    },
+    {
+     "w": "online…",
+     "start": 61.409,
+     "end": 61.689
+    },
+    {
+     "w": "so",
+     "start": 62.505,
+     "end": 62.665
+    },
+    {
+     "w": "the",
+     "start": 62.665,
+     "end": 62.805
+    },
+    {
+     "w": "trucks",
+     "start": 62.805,
+     "end": 63.225
+    },
+    {
+     "w": "just",
+     "start": 63.225,
+     "end": 63.465
+    },
+    {
+     "w": "wait.",
+     "start": 63.465,
+     "end": 63.805
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Meanwhile, three hundred sixty billion emails quietly don't get sent. Neighbours actually talk.",
+   "file": "line09.wav",
+   "start": 64.279,
+   "end": 70.664,
+   "dur": 6.385,
+   "words": [
+    {
+     "w": "Meanwhile,",
+     "start": 64.279,
+     "end": 64.679
+    },
+    {
+     "w": "three",
+     "start": 64.999,
+     "end": 65.205
+    },
+    {
+     "w": "hundred",
+     "start": 65.205,
+     "end": 65.493
+    },
+    {
+     "w": "sixty",
+     "start": 65.493,
+     "end": 65.699
+    },
+    {
+     "w": "billion",
+     "start": 65.699,
+     "end": 66.159
+    },
+    {
+     "w": "emails",
+     "start": 66.159,
+     "end": 66.699
+    },
+    {
+     "w": "quietly",
+     "start": 66.699,
+     "end": 67.339
+    },
+    {
+     "w": "don't",
+     "start": 67.339,
+     "end": 67.999
+    },
+    {
+     "w": "get",
+     "start": 67.999,
+     "end": 68.139
+    },
+    {
+     "w": "sent.",
+     "start": 68.139,
+     "end": 68.479
+    },
+    {
+     "w": "Neighbours",
+     "start": 68.967,
+     "end": 69.387
+    },
+    {
+     "w": "actually",
+     "start": 69.387,
+     "end": 69.967
+    },
+    {
+     "w": "talk.",
+     "start": 69.967,
+     "end": 70.367
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "Hour twenty-four. Everything reconnects at once and that's the risky part.",
+   "file": "line10.wav",
+   "start": 71.044,
+   "end": 76.561,
+   "dur": 5.516,
+   "words": [
+    {
+     "w": "Hour",
+     "start": 71.044,
+     "end": 71.344
+    },
+    {
+     "w": "twenty-four.",
+     "start": 71.344,
+     "end": 71.784
+    },
+    {
+     "w": "Everything",
+     "start": 72.582,
+     "end": 73.002
+    },
+    {
+     "w": "reconnects",
+     "start": 73.002,
+     "end": 73.702
+    },
+    {
+     "w": "at",
+     "start": 73.702,
+     "end": 73.842
+    },
+    {
+     "w": "once",
+     "start": 73.842,
+     "end": 74.122
+    },
+    {
+     "w": "and",
+     "start": 74.858,
+     "end": 75.078
+    },
+    {
+     "w": "that's",
+     "start": 75.078,
+     "end": 75.538
+    },
+    {
+     "w": "the",
+     "start": 75.538,
+     "end": 75.698
+    },
+    {
+     "w": "risky",
+     "start": 75.698,
+     "end": 75.918
+    },
+    {
+     "w": "part.",
+     "start": 75.918,
+     "end": 76.338
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "When Facebook came back, restarting every server together could jolt the power grid, so engineers switched them on slowly.",
+   "file": "line11.wav",
+   "start": 76.801,
+   "end": 84.399,
+   "dur": 7.599,
+   "words": [
+    {
+     "w": "When",
+     "start": 76.801,
+     "end": 76.941
+    },
+    {
+     "w": "Facebook",
+     "start": 76.941,
+     "end": 77.241
+    },
+    {
+     "w": "came",
+     "start": 77.241,
+     "end": 77.621
+    },
+    {
+     "w": "back,",
+     "start": 77.621,
+     "end": 77.981
+    },
+    {
+     "w": "restarting",
+     "start": 78.181,
+     "end": 78.741
+    },
+    {
+     "w": "every",
+     "start": 78.741,
+     "end": 78.961
+    },
+    {
+     "w": "server",
+     "start": 78.961,
+     "end": 79.301
+    },
+    {
+     "w": "together",
+     "start": 79.301,
+     "end": 79.801
+    },
+    {
+     "w": "could",
+     "start": 79.801,
+     "end": 80.321
+    },
+    {
+     "w": "jolt",
+     "start": 80.321,
+     "end": 80.741
+    },
+    {
+     "w": "the",
+     "start": 80.741,
+     "end": 80.921
+    },
+    {
+     "w": "power",
+     "start": 80.921,
+     "end": 81.201
+    },
+    {
+     "w": "grid,",
+     "start": 81.201,
+     "end": 81.521
+    },
+    {
+     "w": "so",
+     "start": 81.972,
+     "end": 82.272
+    },
+    {
+     "w": "engineers",
+     "start": 82.272,
+     "end": 82.653
+    },
+    {
+     "w": "switched",
+     "start": 82.653,
+     "end": 83.252
+    },
+    {
+     "w": "them",
+     "start": 83.252,
+     "end": 83.552
+    },
+    {
+     "w": "on",
+     "start": 83.552,
+     "end": 83.752
+    },
+    {
+     "w": "slowly.",
+     "start": 83.752,
+     "end": 84.132
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "One dark day won't end civilization. It just shows how much of it hangs on one invisible thread.",
+   "file": "line12.wav",
+   "start": 84.719,
+   "end": 91.111,
+   "dur": 6.392,
+   "words": [
+    {
+     "w": "One",
+     "start": 84.719,
+     "end": 84.879
+    },
+    {
+     "w": "dark",
+     "start": 84.879,
+     "end": 85.139
+    },
+    {
+     "w": "day",
+     "start": 85.139,
+     "end": 85.419
+    },
+    {
+     "w": "won't",
+     "start": 85.419,
+     "end": 85.859
+    },
+    {
+     "w": "end",
+     "start": 85.859,
+     "end": 86.019
+    },
+    {
+     "w": "civilization.",
+     "start": 86.019,
+     "end": 86.499
+    },
+    {
+     "w": "It",
+     "start": 87.321,
+     "end": 87.421
+    },
+    {
+     "w": "just",
+     "start": 87.421,
+     "end": 87.581
+    },
+    {
+     "w": "shows",
+     "start": 87.581,
+     "end": 87.921
+    },
+    {
+     "w": "how",
+     "start": 87.921,
+     "end": 88.301
+    },
+    {
+     "w": "much",
+     "start": 88.301,
+     "end": 88.521
+    },
+    {
+     "w": "of",
+     "start": 88.521,
+     "end": 88.721
+    },
+    {
+     "w": "it",
+     "start": 88.721,
+     "end": 88.841
+    },
+    {
+     "w": "hangs",
+     "start": 88.841,
+     "end": 89.181
+    },
+    {
+     "w": "on",
+     "start": 89.181,
+     "end": 89.461
+    },
+    {
+     "w": "one",
+     "start": 89.461,
+     "end": 89.741
+    },
+    {
+     "w": "invisible",
+     "start": 89.741,
+     "end": 90.281
+    },
+    {
+     "w": "thread.",
+     "start": 90.281,
+     "end": 90.841
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "So check the clock. It's almost midnight…",
+   "file": "line13.wav",
+   "start": 91.391,
+   "end": 94.55,
+   "dur": 3.159,
+   "words": [
+    {
+     "w": "So",
+     "start": 91.391,
+     "end": 91.711
+    },
+    {
+     "w": "check",
+     "start": 91.711,
+     "end": 92.011
+    },
+    {
+     "w": "the",
+     "start": 92.011,
+     "end": 92.251
+    },
+    {
+     "w": "clock.",
+     "start": 92.251,
+     "end": 92.431
+    },
+    {
+     "w": "It's",
+     "start": 92.961,
+     "end": 93.141
+    },
+    {
+     "w": "almost",
+     "start": 93.141,
+     "end": 93.401
+    },
+    {
+     "w": "midnight…",
+     "start": 93.401,
+     "end": 94.021
+    }
+   ]
+  }
+ ]
+}

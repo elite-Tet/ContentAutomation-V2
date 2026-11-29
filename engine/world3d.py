@@ -13,7 +13,7 @@ from . import spec as SP
 
 def _frame_for_ref(ref, timings, shot_t0, fps):
     tg = SP.resolve_global_ref(ref, timings, scene_start=shot_t0)
-    return max(1, int(round((tg - shot_t0) * fps)) + 1)
+    return int(round((tg - shot_t0) * fps)) + 1
 
 
 def _adapt_cam_for_aspect(cam_cfg, target_fmt, base_fmt):
@@ -106,40 +106,68 @@ def render_world(yaml_path, draft=False, stills=False, force=False, format_overr
         dur = max(0.2, t1 - t0)
         n_frames = max(1, int(math.ceil(dur * fps)))
 
-        # Resolve hero/prop cards for this shot's local frame range
+        # Resolve hero/prop cards (supports single `png:` OR multi-frame stop-motion `frames: [...]`)
         shot_cards = list(all_cards)
         for c in wcfg.get('cards') or []:
-            png = SP.resolve_asset(c.get('png'), ep_dir)
-            if not png or not os.path.exists(png):
+            raw_frames = c.get('frames')
+            if raw_frames and isinstance(raw_frames, list):
+                png_list = [SP.resolve_asset(p, ep_dir) for p in raw_frames]
+                png_list = [p for p in png_list if p and os.path.exists(p)]
+            else:
+                single = SP.resolve_asset(c.get('png'), ep_dir)
+                png_list = [single] if (single and os.path.exists(single)) else []
+            if not png_list:
                 continue
+
             card_rim = int(c.get('rim', rim_px))
-            png_use = BR.prepare_rim_png(png, rim_cache, rim_px=card_rim) if card_rim > 0 else png
-            im = Image.open(png_use)
-            h_m = float(c.get('h', 3.6))
-            w_m = float(c.get('w', h_m * im.width / max(1, im.height)))
-            cd = dict(
-                name=c.get('id', 'card'),
-                png=png_use,
-                w=w_m,
-                h=h_m,
-                x=float(c.get('x', 0.0)),
-                y=float(c.get('y', 0.8)),
-                z=float(c.get('z', SETS.FLOOR_Z)),
-                face=float(c.get('face', 0.35)),
-                sway=float(c.get('sway', 1.0)),
-                tilt=float(c.get('tilt', 0.0)),
-                yaw=float(c.get('yaw', 0.0)),
-                emit=float(c.get('emit', 0.0)),
-                bump=float(c.get('bump', 0.04)),
-                shadow=bool(c.get('shadow', True)),
-            )
+            show_pair = None
             if c.get('show'):
                 fa = _frame_for_ref(c['show'][0], timings, t0, fps)
                 fb = _frame_for_ref(c['show'][1], timings, t0, fps)
-                cd['show'] = [fa, fb]
+                if fb < 1 or fa > n_frames:
+                    continue  # Completely outside this shot — don't even spawn it!
+                show_pair = [max(1, fa), min(n_frames, fb)]
+
+            move_keys = None
             if c.get('move'):
-                cd['move'] = [[_frame_for_ref(k[0], timings, t0, fps), k[1]] for k in c['move']]
-            shot_cards.append(cd)
+                move_keys = [[_frame_for_ref(k[0], timings, t0, fps), k[1]] for k in c['move']]
+
+            cycle_len = len(png_list)
+            cycle_fps = float(c.get('cycle_fps', 6.0))
+            for idx_fr, png in enumerate(png_list):
+                png_use = BR.prepare_rim_png(png, rim_cache, rim_px=card_rim) if card_rim > 0 else png
+                im = Image.open(png_use)
+                h_m = float(c.get('h', 3.6))
+                w_m = float(c.get('w', h_m * im.width / max(1, im.height)))
+                cd = dict(
+                    name=f"{c.get('id', 'card')}_f{idx_fr + 1}" if cycle_len > 1 else c.get('id', 'card'),
+                    png=png_use,
+                    w=w_m,
+                    h=h_m,
+                    x=float(c.get('x', 0.0)),
+                    y=float(c.get('y', 0.8)),
+                    z=float(c.get('z', SETS.FLOOR_Z)),
+                    face=float(c.get('face', 0.35)),
+                    sway=float(c.get('sway', 1.0)),
+                    tilt=float(c.get('tilt', 0.0)),
+                    yaw=float(c.get('yaw', 0.0)),
+                    emit=float(c.get('emit', 0.0)),
+                    bump=float(c.get('bump', 0.04)),
+                    shadow=bool(c.get('shadow', True)),
+                    flip_x=bool(c.get('flip_x', False)),
+                    bob=float(c.get('bob', 0.0)),
+                    phase=float(c.get('phase', 0.0)),
+                    linear=bool(c.get('linear', False)),
+                )
+                if cycle_len > 1:
+                    cd['cycle_len'] = cycle_len
+                    cd['cycle_idx'] = idx_fr
+                    cd['cycle_fps'] = cycle_fps
+                if show_pair:
+                    cd['show'] = show_pair
+                if move_keys:
+                    cd['move'] = move_keys
+                shot_cards.append(cd)
 
         cam_key = f"cam_{'9x16' if fmt == 'short' else '16x9'}"
         if cam_key in sh:

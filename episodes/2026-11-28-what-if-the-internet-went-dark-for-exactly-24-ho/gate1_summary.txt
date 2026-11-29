@@ -1,0 +1,31 @@
+GATE 1 - Internet Dark 24h (short, ~64s, loop)
+Tags: visual_countdown / hour_by_hour_clock / dawn_teal_coral / street
+
+HOOKS
+A Myth: "Switch off the whole internet for a day, and the lights stay on. Here's what actually breaks."
+B Countdown (CHOSEN): "At midnight, every router on Earth goes quiet, for exactly 24 hours."
+C Precedent: "In 2021, Facebook vanished for 6 hours, and its own staff couldn't open their office doors."
+
+SCRIPT
+1 At midnight, every router on Earth goes quiet, for exactly 24 hours.
+2 Twist: the lights stay on. Grids mostly run on private control networks.
+3 Hr 1. Card readers freeze. Visa handles ~640M payments a day. Cash is king again.
+4 Hr 3. GPS still finds you, since it comes from satellites. But the map? Blank grey squares.
+5 Hr 6. Offices lock out their own staff. In 2021, Facebook's badges stopped opening doors.
+6 Hr 9. Airports go back to whiteboards. In 2024, one bad update froze 8.5M computers.
+7 Hr 12. Hospitals pull out paper charts. Healthcare took the biggest hit.
+8 Hr 18. Restock orders live online, so the trucks just wait.
+9 Meanwhile, 360B emails don't get sent. Neighbours actually talk.
+10 Hr 24. Everything reconnects at once, and that's the risky part.
+11 Facebook restarted its servers slowly so it wouldn't jolt the grid.
+12 One dark day won't end civilization. It shows how much hangs on one invisible thread.
+13 So check the clock. It's almost midnight...
+
+ART (10)
+Maya x4: curious(phone) > shocked(badge) > cash(deadpan) > clipboard(explain)
+Router x2: glowing > dark
+Phone map x2: live > grey squares (GPS dot on)
+Airport board x2: digital > handwritten whiteboard
+
+Thumbs: INTERNET OFF / 24H OFFLINE
+Hook B locked; rest approved. Next: Gate 2 cast sheet.

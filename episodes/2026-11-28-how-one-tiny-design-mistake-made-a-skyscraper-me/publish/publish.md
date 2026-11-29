@@ -5,10 +5,10 @@
 ---
 
 ## YouTube (A/B Testing Ready)
-- **Thumbnail A (9:16):** `thumb_A_9x16.jpg`
-- **Thumbnail B (9:16):** `thumb_B_9x16.jpg`
-- **Title A (Curiosity):** `How One Tiny Design Mistake Made a Skyscraper Melt Cars`
-- **Title B (Myth-Flip / Twist):** `Why How One Tiny Design Mistake Made a Skyscraper Melt Cars`
+- **Thumbnail A (`SUN MELTED CARS`):** `thumb_A_9x16.jpg`
+- **Thumbnail B (`GLASS DEATH RAY`):** `thumb_B_9x16.jpg`
+- **Title A:** `How One Building Curve Melted Cars in London`
+- **Title B:** `The Skyscraper That Turned Into a Giant Mirror`
 
 ### YouTube Description
 ```text
@@ -29,24 +29,22 @@ Sources & References:
 #Shorts #Science #WhatIf
 ```
 
-- **Pinned Comment:** What would you have guessed before the twist? Drop your answer below!
+- **Pinned Comment:** Would you have spotted this mistake before it happened? Tell me below!
 - **Tags:** `what if, science explained, history facts, paper cut animation, mini documentary, thought experiment`
 
 ---
 
-## TikTok (Short Title & Caption)
-- **Short Title:** `How One Tiny Design Mistake Made a Skyscraper Melt Cars`
+## TikTok (Short Title)
 ```text
-How One Tiny Design Mistake Made a Skyscraper Melt Cars #whatif #scienceexplained #papercut #mindblown #historyfacts
+London's skyscraper accidentally melted cars #whatif #scienceexplained #papercut #historyfacts #mindblown
 ```
 
 ---
 
-## Facebook (Short Title & Caption)
-- **Short Title:** `How One Tiny Design Mistake Made a Skyscraper Melt Cars`
+## Facebook (Short Title)
 ```text
-How One Tiny Design Mistake Made a Skyscraper Melt Cars
-What would you have guessed before the twist? Drop your answer below!
+One curved skyscraper turned into a giant death ray
+Would you have spotted this mistake before it happened? Tell me below!
 #WhatIf #Science #History #Explained
 ```
 
@@ -54,8 +52,8 @@ What would you have guessed before the twist? Drop your answer below!
 
 ## Instagram Reels
 ```text
-How One Tiny Design Mistake Made a Skyscraper Melt Cars
+London's skyscraper accidentally melted cars
 
-What would you have guessed before the twist? Drop your answer below!
-#whatif #scienceexplained #papercut #mindblown #historyfacts
+Would you have spotted this mistake before it happened? Tell me below!
+#whatif #scienceexplained #papercut #historyfacts #mindblown
 ```

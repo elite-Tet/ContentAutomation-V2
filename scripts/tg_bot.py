@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
-"""ADHD-Friendly 1-Tap Telegram Studio Bot for Channel 2.
+"""ADHD-Friendly 1-Tap Telegram Studio Bot for Channel 2 (with Stop, Fresh Chat, Retry & Feedback!).
 
 Zero commands to memorize:
-- Persistent bottom thumb-menu: [🎬 New Video] [💡 Suggest Topics] [📂 My Episodes] [🩺 Health Check]
-- 1-tap topic picker from brand/topic_bank.yaml (plus shuffle!)
-- Guided big green Next-Step button at every gate (Approve -> Art -> Storyboard+5s Test -> Final Render -> Cleanup)
-- Plain-text replies when tweaking anything (no slash commands needed!)
+- Persistent bottom thumb-menu:
+    [🎬 New Video] [💡 Suggest Topics] [📂 My Episodes]
+    [💬 Feedback]  [🛑 Stop]           [✨ Fresh Chat]
+- 🛑 Stop immediately kills any running background job (Blender / VoiceStudio / Claude / Art)
+- ✨ Fresh Chat clears active state and gives you a crisp, uncluttered Dashboard
+- 🔁 Retry re-runs the last step cleanly
+- 💬 Feedback logs notes to brand/memory/lessons.md and asks before rebuilding
 - 100% isolated from Channel 1's ~/.hermes/ bot.
-
-Usage:
-  .venv/bin/python scripts/tg_bot.py --init-chat   # Auto-detect chat ID + push menu buttons
-  .venv/bin/python scripts/tg_bot.py --push-menu   # Push welcome dashboard + bottom keyboard right now
-  .venv/bin/python scripts/tg_bot.py run           # Start long-polling bot daemon
 """
 import argparse
 import json
 import os
 import random
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -32,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENV_PATH = ROOT / '.env'
 STATE_FILE = ROOT / 'episodes' / '.bot_state.json'
 TOPIC_BANK = ROOT / 'brand' / 'topic_bank.yaml'
+LESSONS_FILE = ROOT / 'brand' / 'memory' / 'lessons.md'
 PY = str(ROOT / '.venv' / 'bin' / 'python')
 
 sys.path.insert(0, str(ROOT))
@@ -40,11 +40,11 @@ from scripts import pipeline as PL  # noqa: E402
 
 load_env(str(ENV_PATH))
 
-# Persistent big thumb buttons always visible at the bottom of Telegram!
 BOTTOM_KEYBOARD = {
     'keyboard': [
-        [{'text': '🎬 New Video'}, {'text': '💡 Suggest Topics'}],
-        [{'text': '📂 My Episodes'}, {'text': '🩺 Health Check'}],
+        [{'text': '🎬 New Video'}, {'text': '💡 Suggest Topics'}, {'text': '📂 My Episodes'}],
+        [{'text': '📊 Progress'}, {'text': '💬 Feedback'}, {'text': '🔁 Retry'}],
+        [{'text': '🛑 Stop'}, {'text': '✨ Fresh Chat'}],
     ],
     'resize_keyboard': True,
     'is_persistent': True,
@@ -65,6 +65,10 @@ STAGE_BADGE = {
     'gate4': '✅ Final Video Ready!',
     'done': '💾 Saved & Cleaned',
 }
+
+# Tracks currently running background subprocess so 🛑 Stop kills the entire process tree cleanly
+_JOB_LOCK = threading.Lock()
+_ACTIVE_JOB = {'proc': None, 'slug': '', 'action': '', 'prev_stage': 'new'}
 
 
 def _token():
@@ -105,7 +109,7 @@ def _load_bot_state():
             return json.loads(STATE_FILE.read_text(encoding='utf-8'))
         except Exception:
             pass
-    return {'active_slug': '', 'awaiting': None, 'shown_topics': []}
+    return {'active_slug': '', 'awaiting': None, 'shown_topics': [], 'last_action': None}
 
 
 def _save_bot_state(st):
@@ -128,7 +132,6 @@ def _list_episodes():
 
 
 def _slug_short_id(slug):
-    """Map slug to index for compact <=64-byte Telegram callback_data."""
     eps = _list_episodes()
     return eps.index(slug) if slug in eps else -1
 
@@ -139,27 +142,95 @@ def _slug_from_idx(idx_s):
     return eps[i] if 0 <= i < len(eps) else None
 
 
-def send_home(chat_id):
+def _append_lesson(text):
+    clean = ' '.join(text.strip().splitlines()).strip()
+    if not clean:
+        return
+    line = f'- User feedback ({time.strftime("%Y-%m-%d")}): {clean[:200]}\n'
+    LESSONS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    existing = LESSONS_FILE.read_text(encoding='utf-8') if LESSONS_FILE.exists() else '# Channel 2 Lessons\n\n'
+    LESSONS_FILE.write_text(existing.rstrip() + '\n' + line, encoding='utf-8')
+
+
+def stop_active_job(chat_id):
+    """Immediately stop any running Blender / VoiceStudio / Claude / Art process group."""
+    with _JOB_LOCK:
+        proc = _ACTIVE_JOB.get('proc')
+        slug = _ACTIVE_JOB.get('slug')
+        action = _ACTIVE_JOB.get('action')
+        prev_stage = _ACTIVE_JOB.get('prev_stage') or 'new'
+        _ACTIVE_JOB['proc'] = None
+        _ACTIVE_JOB['slug'] = ''
+        _ACTIVE_JOB['action'] = ''
+
+    if proc is None or proc.poll() is not None:
+        bst = _load_bot_state()
+        bst['awaiting'] = None
+        _save_bot_state(bst)
+        send_msg(chat_id, '🛑 Nothing is running right now — cleared any pending input. Ready!', inline=[[_btn('🏠 Home', 'm:home')]])
+        return
+
+    try:
+        os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+        time.sleep(0.5)
+        if proc.poll() is None:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+    except Exception:
+        try:
+            proc.terminate()
+        except Exception:
+            pass
+
+    if slug and (ROOT / 'episodes' / slug).exists():
+        PL.save_state(slug, {'stage': prev_stage})
+        idx = _slug_short_id(slug)
+        send_msg(
+            chat_id,
+            f'🛑 Stopped `{action}` on `{slug}`!\nRolled back safely to `{prev_stage}`.',
+            inline=[
+                [_btn('🔁 Retry That Step', f'go:{action}:{idx}'), _btn('📂 Episode Card', f'ep:{idx}')],
+                [_btn('🏠 Home', 'm:home')],
+            ],
+        )
+    else:
+        send_msg(chat_id, '🛑 Stopped background job!', inline=[[_btn('🏠 Home', 'm:home')]])
+
+
+def send_fresh_chat(chat_id):
+    """Clear active/pending state and show a crisp visual divider + clean dashboard."""
+    bst = _load_bot_state()
+    bst['awaiting'] = None
+    _save_bot_state(bst)
+    divider = '━━━━━━━━━━━━━━━━━━━━\n✨ FRESH WORKSPACE ✨\n━━━━━━━━━━━━━━━━━━━━'
+    send_msg(chat_id, divider, show_bottom=True)
+    send_home(chat_id, quiet_header=True)
+
+
+def send_home(chat_id, quiet_header=False):
     bst = _load_bot_state()
     bst['awaiting'] = None
     _save_bot_state(bst)
     active = bst.get('active_slug') or 'None yet'
-    send_msg(
-        chat_id,
-        f'🎬 Channel 2 Studio Dashboard\n'
-        f'Active episode: {active}\n\n'
-        f'Tap any button below — zero commands to type!',
-        show_bottom=True,
-    )
+    if not quiet_header:
+        send_msg(
+            chat_id,
+            f'🎬 Channel 2 Studio Dashboard\n'
+            f'Active episode: {active}\n\n'
+            f'Tap any button below — zero commands to type!',
+            show_bottom=True,
+        )
     rows = [
         [_btn('💡 Pick a Viral Topic Idea', 'm:ideas'), _btn('🎬 New Custom Topic', 'm:new')],
-        [_btn('📂 Open My Episodes', 'm:eps'), _btn('🧹 Free Disk Space', 'm:clnall')],
-        [_btn('🩺 Health Check', 'm:doc')],
+        [_btn('📂 My Episodes', 'm:eps'), _btn('🧹 Free Disk Space', 'm:clnall')],
+        [_btn('💬 Give Feedback', 'm:fb'), _btn('🩺 Health Check', 'm:doc')],
     ]
     if bst.get('active_slug') and (ROOT / 'episodes' / bst['active_slug']).exists():
         idx = _slug_short_id(bst['active_slug'])
         if idx >= 0:
-            rows.insert(0, [_btn(f"▶️ Resume: {bst['active_slug'][:26]}", f'ep:{idx}')])
+            top_row = [_btn(f"▶️ Resume: {bst['active_slug'][:22]}", f'ep:{idx}')]
+            if bst.get('last_action'):
+                top_row.append(_btn('🔁 Retry Last', 'm:retry'))
+            rows.insert(0, top_row)
     send_msg(chat_id, 'Quick Actions:', inline=rows)
 
 
@@ -206,31 +277,29 @@ def send_episode_card(chat_id, slug):
     topic = st.get('topic', slug)
     idx = _slug_short_id(slug)
 
-    # Smart big green primary Next-Step button depending on current stage!
     rows = []
     if stage in ('new', 'drafting'):
         rows.append([_btn('📝 Step 1: Draft Script + 3 Hooks', f'go:draft:{idx}')])
     elif stage == 'gate1':
         rows.append([_btn('✅ Approve Script → Make Art', f'go:art:{idx}')])
-        rows.append([_btn('⏭ Skip Art → Clone Voice', f'go:voc:{idx}'), _btn('✏️ Tweak Script', f'tw:draft:{idx}')])
+        rows.append([_btn('⏭ Skip Art → Clone Voice', f'go:voc:{idx}'), _btn('💬 Feedback / Tweak', f'fb:{idx}')])
     elif stage in ('gate2', 'making_art'):
         rows.append([_btn('✅ Approve Art → Clone Voice First', f'go:voc:{idx}')])
-        rows.append([_btn('🔄 Redo Art', f'go:art:{idx}')])
+        rows.append([_btn('🔄 Redo Art', f'go:art:{idx}'), _btn('💬 Feedback', f'fb:{idx}')])
     elif stage in ('gate3a_voice', 'voicing'):
         rows.append([_btn('✅ Voice Approved → 3D Storyboard & 5s Test', f'go:sb:{idx}')])
-        rows.append([_btn('✏️ Tweak Voice / Lines', f'tw:voc:{idx}'), _btn('🔁 Re-Clone Voice', f'go:voc:{idx}')])
+        rows.append([_btn('💬 Tweak Voice / Script', f'tw:voc:{idx}'), _btn('🔁 Re-Clone Voice', f'go:voc:{idx}')])
     elif stage in ('gate3', 'gate3b_storyboard', 'building_storyboard'):
         rows.append([_btn('🚀 Approve → Render Full 1080p', f'go:fin:{idx}')])
-        rows.append([_btn('✏️ Tweak Scenes / Camera', f'tw:sb:{idx}'), _btn('🔁 Redo Storyboard', f'go:sb:{idx}')])
+        rows.append([_btn('💬 Tweak Scenes / Camera', f'tw:sb:{idx}'), _btn('🔁 Redo Storyboard', f'go:sb:{idx}')])
     elif stage in ('gate4', 'rendering'):
-        rows.append([_btn('💾 Keep & Clean Disk (bgr/)', f'go:cln:{idx}')])
+        rows.append([_btn('💾 Keep & Free Disk (bgr/)', f'go:cln:{idx}')])
         if fmt == 'long':
             rows.append([_btn('📱 Extract 9:16 Shorts', f'go:rep:{idx}')])
-        rows.append([_btn('🔁 Re-Render Final', f'go:fin:{idx}')])
+        rows.append([_btn('💬 Give Feedback & Fix', f'fb:{idx}'), _btn('🔁 Re-Render', f'go:fin:{idx}')])
     else:
-        rows.append([_btn('🎙️ Re-Run Voice Check', f'go:voc:{idx}')])
+        rows.append([_btn('🎙️ Re-Run Voice Check', f'go:voc:{idx}'), _btn('💬 Feedback', f'fb:{idx}')])
 
-    # Manual jump buttons (always handy if you want to jump straight to any stage)
     rows.append([
         _btn('📝 Script', f'go:draft:{idx}'),
         _btn('🎨 Art', f'go:art:{idx}'),
@@ -238,7 +307,7 @@ def send_episode_card(chat_id, slug):
         _btn('🎬 Board', f'go:sb:{idx}'),
         _btn('🚀 Final', f'go:fin:{idx}'),
     ])
-    rows.append([_btn('🧹 Cleanup Disk', f'go:cln:{idx}'), _btn('📂 All Episodes', 'm:eps'), _btn('🏠 Home', 'm:home')])
+    rows.append([_btn('🛑 Stop Job', 'm:stop'), _btn('🧹 Cleanup', f'go:cln:{idx}'), _btn('🏠 Home', 'm:home')])
 
     send_msg(
         chat_id,
@@ -281,7 +350,7 @@ def _create_episode_and_start(chat_id, topic, fmt):
     send_msg(
         chat_id,
         f'✅ Created {"📱 9:16 Short" if fmt == "short" else "🖥️ 16:9 Long"}:\n`{slug}`\n\n'
-        f'Tap below to auto-draft the script, 3 hooks & cast list!',
+        f'Tap below to auto-draft the script, 3 hooks & multi-state art list!',
         inline=[
             [_btn('📝 Auto-Draft Script + 3 Hooks Now', f'go:draft:{idx}')],
             [_btn('📂 Open Episode Controls', f'ep:{idx}'), _btn('🏠 Home', 'm:home')],
@@ -290,93 +359,139 @@ def _create_episode_and_start(chat_id, topic, fmt):
 
 
 def _run_step_bg(chat_id, slug, action, feedback=''):
+    with _JOB_LOCK:
+        if _ACTIVE_JOB['proc'] is not None and _ACTIVE_JOB['proc'].poll() is None:
+            send_msg(
+                chat_id,
+                f"⚠️ Already running `{_ACTIVE_JOB['action']}` on `{_ACTIVE_JOB['slug']}`.\nTap 🛑 Stop first if you want to cancel it.",
+                inline=[[_btn('🛑 Stop Current Job', 'm:stop'), _btn('🏠 Home', 'm:home')]],
+            )
+            return
+
     idx = _slug_short_id(slug)
+    bst = _load_bot_state()
+    bst['active_slug'] = slug
+    bst['last_action'] = {'slug': slug, 'action': action, 'feedback': feedback}
+    _save_bot_state(bst)
+
+    prev_stage = PL.load_state(slug).get('stage', 'new')
     labels = {
-        'draft': ('📝 Drafting Script + 3 Hooks (~1 min)...', [PY, 'scripts/pipeline.py', 'draft', slug] + (['--feedback', feedback] if feedback else [])),
-        'art':   ('🎨 Generating Sample B Paper-Cut Art...', [PY, 'scripts/pipeline.py', 'make-art', slug]),
-        'voc':   ('🎙️ Cloning Voice in VoiceStudio + Aligning Words...', [PY, 'scripts/pipeline.py', 'voice-prep', slug] + (['--feedback', feedback] if feedback else [])),
-        'sb':    ('🎬 Building 3D Storyboard + Safe Zones + 5s Preview...', [PY, 'scripts/pipeline.py', 'storyboard-prep', slug] + (['--feedback', feedback] if feedback else [])),
+        'draft': ('📝 Drafting Script + 3 Hooks...', [PY, 'scripts/pipeline.py', 'draft', slug] + (['--feedback', feedback] if feedback else [])),
+        'art':   ('🎨 Generating Sample B Multi-State Art...', [PY, 'scripts/pipeline.py', 'make-art', slug]),
+        'voc':   ('🎙️ Cloning Voice (VoiceStudio + faster-whisper)...', [PY, 'scripts/pipeline.py', 'voice-prep', slug] + (['--feedback', feedback] if feedback else [])),
+        'sb':    ('🎬 Building 3D Storyboard + Safe Zones + 5s Test...', [PY, 'scripts/pipeline.py', 'storyboard-prep', slug] + (['--feedback', feedback] if feedback else [])),
         'g3':    ('🎬 Running Voice + 3D Storyboard...', [PY, 'scripts/pipeline.py', 'gate3-prep', slug] + (['--feedback', feedback] if feedback else [])),
         'fin':   ('🚀 Rendering Full 1080p 3D World + Stereo Master + A/B Kit...', [PY, 'scripts/pipeline.py', 'render-final', slug]),
         'rep':   ('📱 Extracting 9:16 Shorts from 16:9 Episode...', [PY, '-m', 'engine.cli', f'episodes/{slug}/episode.yaml', 'repurpose']),
-        'cln':   ('🧹 Running Cleanup Crew (freeing Blender bgr/ & temp files)...', [PY, '-m', 'engine.cleanup', f'episodes/{slug}', '--purge']),
+        'cln':   ('🧹 Running Cleanup Crew...', [PY, '-m', 'engine.cleanup', f'episodes/{slug}', '--purge']),
     }
     start_msg, cmd = labels[action]
-    # Note: draft/art/voc/sb/g3/fin send their own live-updating step-by-step progress card!
     if action in ('rep', 'cln'):
         send_msg(chat_id, f'[{slug}]\n{start_msg}')
 
     def worker():
+        proc = subprocess.Popen(
+            cmd, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            start_new_session=True,
+        )
+        with _JOB_LOCK:
+            _ACTIVE_JOB.update({'proc': proc, 'slug': slug, 'action': action, 'prev_stage': prev_stage})
         try:
-            r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=3600)
-            out = (r.stdout or '').strip()
-            err = (r.stderr or '').strip()
-            if r.returncode != 0:
-                send_msg(
-                    chat_id,
-                    f'❌ [{slug}] Step `{action}` failed:\n{(err or out)[-1200:]}',
-                    inline=[[_btn('🔁 Retry Step', f'go:{action}:{idx}'), _btn('📂 Episode Card', f'ep:{idx}')]],
-                )
-                return
+            out, err = proc.communicate(timeout=3600)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+            except Exception:
+                proc.kill()
+            out, err = '', 'Timed out after 60 minutes.'
+        finally:
+            with _JOB_LOCK:
+                was_stopped = (_ACTIVE_JOB.get('proc') is not proc)
+                if _ACTIVE_JOB.get('proc') is proc:
+                    _ACTIVE_JOB.update({'proc': None, 'slug': '', 'action': ''})
 
-            if action == 'draft':
-                send_msg(chat_id, f'📝 GATE 1 — Script & 3 Hooks Ready:\n\n{out[:3300]}')
-                send_msg(
-                    chat_id,
-                    'What do you think? Tap a button below:',
-                    inline=[
-                        [_btn('✅ Approve → Make Art', f'go:art:{idx}')],
-                        [_btn('⏭ Skip Art → Clone Voice', f'go:voc:{idx}'), _btn('✏️ Tweak Script', f'tw:draft:{idx}')],
-                        [_btn('🔄 Redo Script', f'go:draft:{idx}'), _btn('🏠 Home', 'm:home')],
-                    ],
-                )
-            elif action == 'art':
-                send_msg(
-                    chat_id,
-                    f'🎨 GATE 2 — Art Cutouts Ready!\n{out[-500:]}',
-                    inline=[
-                        [_btn('✅ Approve Art → Clone Voice First', f'go:voc:{idx}')],
-                        [_btn('🔄 Redo Art', f'go:art:{idx}'), _btn('🏠 Home', 'm:home')],
-                    ],
-                )
-            elif action == 'voc':
-                send_msg(
-                    chat_id,
-                    '🎙️ GATE 3A — Listen to your cloned voice clip above!\nApprove it before we spend time rendering the 3D storyboard:',
-                    inline=[
-                        [_btn('✅ Voice Approved → Build 3D Storyboard & 5s Test', f'go:sb:{idx}')],
-                        [_btn('✏️ Tweak Voice / Script', f'tw:voc:{idx}'), _btn('🔁 Re-Clone Voice', f'go:voc:{idx}')],
-                        [_btn('🏠 Home', 'm:home')],
-                    ],
-                )
-            elif action in ('sb', 'g3'):
-                send_msg(
-                    chat_id,
-                    '🎬 GATE 3B — Storyboard, Safe Zones & 5s Motion Test sent above!\nCheck framing & motion, then tap:',
-                    inline=[
-                        [_btn('🚀 Approve → Render Full 1080p', f'go:fin:{idx}')],
-                        [_btn('✏️ Tweak Scenes / Camera', f'tw:sb:{idx}'), _btn('🔁 Redo Storyboard', f'go:sb:{idx}')],
-                        [_btn('🎙️ Redo Voice Instead', f'go:voc:{idx}'), _btn('🏠 Home', 'm:home')],
-                    ],
-                )
-            elif action == 'fin':
-                send_msg(
-                    chat_id,
-                    '🎉 GATE 4 — Final 1080p Video, A/B Thumbnails & Ready-to-Post Copy sent above!',
-                    inline=[
-                        [_btn('💾 Keep & Clean Disk (bgr/)', f'go:cln:{idx}')],
-                        [_btn('✏️ Request Edits', f'tw:sb:{idx}'), _btn('🏠 Home', 'm:home')],
-                    ],
-                )
-            elif action == 'cln':
-                PL.save_state(slug, {'stage': 'done'})
-                send_msg(chat_id, f'✅ Cleaned up heavy files for `{slug}`!\n{out[-600:]}', inline=[[_btn('💡 Start Next Video', 'm:ideas'), _btn('🏠 Home', 'm:home')]])
-            else:
-                send_msg(chat_id, f'✅ Done:\n{out[-1000:]}', inline=[[_btn('📂 Episode Card', f'ep:{idx}'), _btn('🏠 Home', 'm:home')]])
-        except Exception as e:
-            send_msg(chat_id, f'❌ [{slug}] Error: {e}', inline=[[_btn('🔁 Retry', f'go:{action}:{idx}'), _btn('🏠 Home', 'm:home')]])
+        if was_stopped:
+            return
+
+        out, err = (out or '').strip(), (err or '').strip()
+        if proc.returncode != 0:
+            send_msg(
+                chat_id,
+                f'❌ [{slug}] Step `{action}` failed:\n{(err or out)[-1200:]}',
+                inline=[[_btn('🔁 Retry Step', f'go:{action}:{idx}'), _btn('📂 Episode Card', f'ep:{idx}')]],
+            )
+            return
+
+        if action == 'draft':
+            send_msg(chat_id, f'📝 GATE 1 — Script & 3 Hooks Ready:\n\n{out[:3300]}')
+            send_msg(
+                chat_id,
+                'What do you think? Tap a button below:',
+                inline=[
+                    [_btn('✅ Approve → Make Art', f'go:art:{idx}')],
+                    [_btn('⏭ Skip Art → Clone Voice', f'go:voc:{idx}'), _btn('💬 Give Feedback', f'fb:{idx}')],
+                    [_btn('🔄 Redo Script', f'go:draft:{idx}'), _btn('🏠 Home', 'm:home')],
+                ],
+            )
+        elif action == 'art':
+            send_msg(
+                chat_id,
+                f'🎨 GATE 2 — Art Cutouts Ready!\n{out[-500:]}',
+                inline=[
+                    [_btn('✅ Approve Art → Clone Voice First', f'go:voc:{idx}')],
+                    [_btn('🔄 Redo Art', f'go:art:{idx}'), _btn('💬 Give Feedback', f'fb:{idx}')],
+                ],
+            )
+        elif action == 'voc':
+            send_msg(
+                chat_id,
+                '🎙️ GATE 3A — Listen to your cloned voice clip above!\nApprove it before rendering the 3D storyboard:',
+                inline=[
+                    [_btn('✅ Voice Approved → 3D Storyboard & 5s Test', f'go:sb:{idx}')],
+                    [_btn('💬 Tweak Voice / Lines', f'tw:voc:{idx}'), _btn('🔁 Re-Clone Voice', f'go:voc:{idx}')],
+                    [_btn('🏠 Home', 'm:home')],
+                ],
+            )
+        elif action in ('sb', 'g3'):
+            send_msg(
+                chat_id,
+                '🎬 GATE 3B — Storyboard, Safe Zones & 5s Motion Test sent above!',
+                inline=[
+                    [_btn('🚀 Approve → Render Full 1080p', f'go:fin:{idx}')],
+                    [_btn('💬 Tweak Scenes / Camera', f'tw:sb:{idx}'), _btn('🔁 Redo Storyboard', f'go:sb:{idx}')],
+                    [_btn('🎙️ Redo Voice Instead', f'go:voc:{idx}'), _btn('🏠 Home', 'm:home')],
+                ],
+            )
+        elif action == 'fin':
+            send_msg(
+                chat_id,
+                '🎉 GATE 4 — Final 1080p Video, A/B Thumbnails & Ready-to-Post Copy sent above!',
+                inline=[
+                    [_btn('💾 Keep & Free Disk (bgr/)', f'go:cln:{idx}')],
+                    [_btn('💬 Give Feedback & Fix', f'fb:{idx}'), _btn('🏠 Home', 'm:home')],
+                ],
+            )
+        elif action == 'cln':
+            PL.save_state(slug, {'stage': 'done'})
+            send_msg(chat_id, f'✅ Freed disk space for `{slug}`!\n{out[-600:]}', inline=[[_btn('💡 Start Next Video', 'm:ideas'), _btn('🏠 Home', 'm:home')]])
+        else:
+            send_msg(chat_id, f'✅ Done:\n{out[-1000:]}', inline=[[_btn('📂 Episode Card', f'ep:{idx}'), _btn('🏠 Home', 'm:home')]])
 
     threading.Thread(target=worker, daemon=True).start()
+
+
+def _prompt_feedback(chat_id, slug=''):
+    bst = _load_bot_state()
+    slug = slug or bst.get('active_slug') or ''
+    bst['awaiting'] = {'kind': 'feedback', 'slug': slug}
+    _save_bot_state(bst)
+    target = f' for `{slug}`' if slug else ''
+    send_msg(
+        chat_id,
+        f'💬 Type your feedback{target} in plain English (e.g., "voice too slow", "change camera angle", "thumbnail text too small"):\n\n'
+        f'I will save it to Channel 2 memory and ask before rebuilding!',
+        inline=[[_btn('❌ Cancel', 'm:home')]],
+    )
 
 
 def handle_callback(chat_id, data):
@@ -391,6 +506,19 @@ def handle_callback(chat_id, data):
             send_topic_suggestions(chat_id)
         elif sub == 'eps':
             send_episodes_list(chat_id)
+        elif sub == 'stop':
+            stop_active_job(chat_id)
+        elif sub == 'fresh':
+            send_fresh_chat(chat_id)
+        elif sub == 'fb':
+            _prompt_feedback(chat_id)
+        elif sub == 'retry':
+            bst = _load_bot_state()
+            la = bst.get('last_action')
+            if la and la.get('slug') and la.get('action'):
+                _run_step_bg(chat_id, la['slug'], la['action'], feedback=la.get('feedback', ''))
+            else:
+                send_msg(chat_id, 'No previous step to retry yet.', inline=[[_btn('📂 My Episodes', 'm:eps')]])
         elif sub == 'doc':
             r = subprocess.run([PY, 'scripts/pipeline.py', 'doctor'], cwd=str(ROOT), capture_output=True, text=True)
             send_msg(chat_id, (r.stdout + r.stderr).strip(), inline=[[_btn('🏠 Home', 'm:home')]])
@@ -415,13 +543,12 @@ def handle_callback(chat_id, data):
         _save_bot_state(bst)
         send_msg(
             chat_id,
-            f'✍️ Type your topic for the {"📱 9:16 Short" if fmt == "short" else "🖥️ 16:9 Long"} right now (just plain English, no command needed!):',
+            f'✍️ Type your topic for the {"📱 9:16 Short" if fmt == "short" else "🖥️ 16:9 Long"} right now (just plain English!):',
             inline=[[_btn('💡 Pick a Suggested Idea Instead', 'm:ideas'), _btn('❌ Cancel', 'm:home')]],
         )
     elif head == 'tp':
         t_idx = int(parts[1])
-        bst = _load_bot_state()
-        picks = bst.get('shown_topics') or []
+        picks = _load_bot_state().get('shown_topics') or []
         if 0 <= t_idx < len(picks):
             title = picks[t_idx]['title']
             send_msg(
@@ -435,23 +562,26 @@ def handle_callback(chat_id, data):
             )
     elif head == 'tpf':
         t_idx, fmt = int(parts[1]), parts[2]
-        bst = _load_bot_state()
-        picks = bst.get('shown_topics') or []
+        picks = _load_bot_state().get('shown_topics') or []
         if 0 <= t_idx < len(picks):
             _create_episode_and_start(chat_id, picks[t_idx]['title'], fmt)
     elif head == 'ep':
         slug = _slug_from_idx(parts[1])
-        if slug:
-            send_episode_card(chat_id, slug)
-        else:
-            send_episodes_list(chat_id)
+        send_episode_card(chat_id, slug) if slug else send_episodes_list(chat_id)
     elif head == 'go':
         action, idx = parts[1], parts[2]
         slug = _slug_from_idx(idx)
+        _run_step_bg(chat_id, slug, action) if slug else send_episodes_list(chat_id)
+    elif head == 'fb':
+        slug = _slug_from_idx(parts[1]) if len(parts) > 1 else ''
+        _prompt_feedback(chat_id, slug or '')
+    elif head == 'fbrun':
+        # Apply saved feedback to chosen stage
+        action, idx = parts[1], parts[2]
+        slug = _slug_from_idx(idx)
+        fb_txt = _load_bot_state().get('last_feedback', '')
         if slug:
-            _run_step_bg(chat_id, slug, action)
-        else:
-            send_episodes_list(chat_id)
+            _run_step_bg(chat_id, slug, action, feedback=fb_txt)
     elif head == 'tw':
         action, idx = parts[1], parts[2]
         slug = _slug_from_idx(idx)
@@ -461,44 +591,138 @@ def handle_callback(chat_id, data):
             _save_bot_state(bst)
             send_msg(
                 chat_id,
-                f'✏️ Tell me what you want changed for `{slug}` in plain English (e.g., "make hook 2 punchier" or "slower voice"):',
+                f'✏️ Tell me what you want changed for `{slug}` in plain English:',
                 inline=[[_btn('❌ Cancel', f'ep:{idx}')]],
             )
 
 
-def handle_text(chat_id, text):
-    t = text.strip()
-    # Bottom persistent keyboard taps!
-    if t == '🎬 New Video':
-        handle_callback(chat_id, 'm:new')
-        return
-    if t == '💡 Suggest Topics':
-        send_topic_suggestions(chat_id)
-        return
-    if t == '📂 My Episodes':
-        send_episodes_list(chat_id)
-        return
-    if t == '🩺 Health Check':
-        handle_callback(chat_id, 'm:doc')
-        return
-    if t.lower().startswith(('/start', '/help', '/menu', 'menu', 'home')):
-        send_home(chat_id)
+def send_progress_report(chat_id):
+    """Inspect live background processes + voice/Blender output files so user always knows exact progress."""
+    bst = _load_bot_state()
+    slug = bst.get('active_slug', '')
+    ps_out = subprocess.run(['ps', '-eo', 'pid,etime,command'], capture_output=True, text=True).stdout
+    active_lines = [
+        ln.strip() for ln in ps_out.splitlines()
+        if any(k in ln for k in ('scripts/pipeline.py', 'engine.cli', 'voicestudio speak', 'Blender'))
+        and 'grep' not in ln and 'tg_bot.py' not in ln
+    ]
+    if not slug:
+        for ln in active_lines:
+            for tok in ln.split():
+                if (ROOT / 'episodes' / tok).is_dir():
+                    slug = tok
+                    break
+    if not active_lines:
+        if slug and (ROOT / 'episodes' / slug).exists():
+            st = PL.load_state(slug)
+            badge = STAGE_BADGE.get(st.get('stage', 'new'), st.get('stage', 'new'))
+            send_msg(
+                chat_id,
+                f'📊 Live Progress\n\n✅ No background job is currently running.\n📁 Episode: {slug}\n📍 Status: {badge}',
+                inline=[[_btn('📂 Open Episode', f'ep:{_slug_short_id(slug)}'), _btn('🏠 Home', 'm:home')]],
+            )
+        else:
+            send_msg(chat_id, '📊 Live Progress\n\n✅ Idle — no background job is running right now.', show_bottom=True)
         return
 
-    # Check if we're waiting for plain-English user input (new topic or feedback tweak!)
+    details = []
+    vs_ln = next((ln for ln in active_lines if 'voicestudio speak' in ln), '')
+    bl_ln = next((ln for ln in active_lines if 'Blender' in ln), '')
+    pl_ln = next((ln for ln in active_lines if 'scripts/pipeline.py' in ln), '')
+    elapsed = pl_ln.split()[1] if pl_ln and len(pl_ln.split()) > 1 else ''
+
+    if vs_ln:
+        m_file = next((tok for tok in vs_ln.split() if tok.endswith('.wav')), '')
+        details.append(f'🎙️ VoiceStudio is actively cloning: `{Path(m_file).name if m_file else "audio"}`')
+    if bl_ln:
+        details.append('🎬 Blender 3D EEVEE is actively rendering frames...')
+        if slug:
+            bgr = ROOT / 'episodes' / slug / 'bgr'
+            if bgr.exists():
+                n_png = sum(1 for _ in bgr.rglob('*.png'))
+                details.append(f'🖼️ Rendered 3D frames so far: {n_png}')
+    if not vs_ln and not bl_ln:
+        details.append('🤖 Pipeline / AI step is actively running...')
+
+    msg = (
+        f'📊 Live Progress — RUNNING\n\n'
+        f'📁 Episode: {slug or "(detecting)"}\n'
+        + (f'⏱ Elapsed: {elapsed}\n' if elapsed else '')
+        + '\n'.join(details)
+        + '\n\nTap 📊 Progress again anytime to refresh.'
+    )
+    send_msg(chat_id, msg, show_bottom=True)
+
+
+def handle_text(chat_id, text):
+    t = text.strip()
+    if t == '🎬 New Video':
+        handle_callback(chat_id, 'm:new'); return
+    if t == '💡 Suggest Topics':
+        send_topic_suggestions(chat_id); return
+    if t == '📂 My Episodes':
+        send_episodes_list(chat_id); return
+    if t == '📊 Progress':
+        send_progress_report(chat_id); return
+    if t == '💬 Feedback':
+        _prompt_feedback(chat_id); return
+    if t == '🔁 Retry':
+        retry_last_action(chat_id); return
+    if t == '🛑 Stop':
+        stop_active_job(chat_id); return
+    if t == '✨ Fresh Chat':
+        send_fresh_chat(chat_id); return
+    if t == '🩺 Health Check':
+        handle_callback(chat_id, 'm:doc'); return
+    if t.lower().startswith(('/start', '/help', '/menu', 'menu', 'home')):
+        send_home(chat_id); return
+    if t.lower() in ('/progress', 'progress', 'status'):
+        send_progress_report(chat_id); return
+    if t.lower() in ('/retry', 'retry'):
+        retry_last_action(chat_id); return
+    if t.lower() in ('/stop', 'stop'):
+        stop_active_job(chat_id); return
+    if t.lower() in ('/new', '/reset', '/clear'):
+        send_fresh_chat(chat_id); return
+
     bst = _load_bot_state()
     wait = bst.get('awaiting')
     if wait:
         bst['awaiting'] = None
-        _save_bot_state(bst)
         if wait['kind'] == 'new_topic':
+            _save_bot_state(bst)
             _create_episode_and_start(chat_id, t, wait['format'])
             return
         if wait['kind'] == 'tweak':
+            _save_bot_state(bst)
+            _append_lesson(t)
             _run_step_bg(chat_id, wait['slug'], wait['action'], feedback=t)
             return
+        if wait['kind'] == 'feedback':
+            slug = wait.get('slug') or bst.get('active_slug') or ''
+            prev = bst.get('last_feedback', '')
+            combined = (prev + '; ' + t).strip('; ') if prev and wait.get('append') else t
+            bst['last_feedback'] = combined
+            _save_bot_state(bst)
+            _append_lesson(t)
+            rows = []
+            if slug and (ROOT / 'episodes' / slug).exists():
+                idx = _slug_short_id(slug)
+                rows = [
+                    [_btn('📝 Apply to Script & Multi-State Art', f'fbrun:draft:{idx}')],
+                    [_btn('🎙️ Apply to Voice & Timing', f'fbrun:voc:{idx}'), _btn('🎬 Apply to 3D Storyboard', f'fbrun:sb:{idx}')],
+                    [_btn('➕ Add More Feedback', f'fb:{idx}'), _btn('🏠 Done (Save Only)', 'm:home')],
+                ]
+            else:
+                rows = [[_btn('🏠 Home', 'm:home')]]
+            send_msg(
+                chat_id,
+                f'📝 Got your feedback (saved to Channel 2 memory!):\n"{combined}"\n\n'
+                f'Any more feedback, or tap where to apply these fixes:',
+                inline=rows,
+            )
+            return
 
-    # If user just casually drops ANY topic idea in chat -> 1-tap Short or Long!
     bst['shown_topics'] = [{'title': t, 'angle': ''}]
     _save_bot_state(bst)
     send_msg(
@@ -506,7 +730,7 @@ def handle_text(chat_id, text):
         f'🎬 Make a video about:\n"{t}"?',
         inline=[
             [_btn('📱 Yes — 9:16 Short', 'tpf:0:short'), _btn('🖥️ Yes — 16:9 Long', 'tpf:0:long')],
-            [_btn('💡 Show Suggested Topics', 'm:ideas'), _btn('🏠 Home', 'm:home')],
+            [_btn('💬 Actually Save as Feedback', 'm:fb'), _btn('🏠 Cancel', 'm:home')],
         ],
     )
 
@@ -514,7 +738,11 @@ def handle_text(chat_id, text):
 def register_bot_menu():
     _api('setMyCommands', {
         'commands': json.dumps([
-            {'command': 'menu', 'description': 'Open 1-tap Channel 2 Studio Dashboard'},
+            {'command': 'menu', 'description': 'Open 1-tap Channel 2 Dashboard'},
+            {'command': 'progress', 'description': 'Check live progress of current job'},
+            {'command': 'retry', 'description': 'Retry the last stopped or failed step'},
+            {'command': 'stop', 'description': 'Stop any running job immediately'},
+            {'command': 'clear', 'description': 'Start a fresh workspace view'},
         ]),
     })
 
@@ -526,7 +754,7 @@ def push_menu():
         return 1
     register_bot_menu()
     send_home(cid)
-    print(f'Pushed 1-tap dashboard + bottom keyboard to Telegram chat {cid}.')
+    print(f'Pushed upgraded 1-tap dashboard + Stop/Feedback/Fresh Chat keyboard to chat {cid}.')
     return 0
 
 
@@ -552,7 +780,7 @@ def init_chat():
     os.environ['TELEGRAM_CHAT_ID'] = cid
     register_bot_menu()
     send_home(cid)
-    print(f'Connected chat {cid} and sent 1-tap dashboard.')
+    print(f'Connected chat {cid} and sent upgraded dashboard.')
     return 0
 
 

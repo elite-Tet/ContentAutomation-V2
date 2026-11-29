@@ -23,7 +23,10 @@ from engine import blender_runner, load_env, voice  # noqa: E402
 
 load_env(str(ROOT / '.env'))
 PY = str(ROOT / '.venv' / 'bin' / 'python')
-CLAUDE_BIN = os.environ.get('CLAUDE_BIN', str(Path.home() / '.local' / 'bin' / 'claude'))
+AGY_BIN = os.environ.get('AGY_BIN', str(Path.home() / '.local' / 'bin' / 'agy'))
+AGY_WRITER_MODEL = os.environ.get('AGY_WRITER_MODEL', 'gpt-oss-120b-medium')
+AGY_REVIEWER_MODEL = os.environ.get('AGY_REVIEWER_MODEL', 'claude-opus-5-5-medium')
+AGY_MODEL = AGY_REVIEWER_MODEL
 HERMES_GEMINI = Path.home() / '.hermes' / 'browser-tools' / 'gemini-image'
 HERMES_CHROME = Path.home() / '.hermes' / 'browser-tools' / 'start-chrome'
 STYLE_REF = ROOT / 'assets' / 'cast' / 'style_ref.png'
@@ -184,21 +187,18 @@ def save_state(slug, updates):
     return st
 
 
-def _run_claude(prompt, model='sonnet', timeout=600):
-    """Run headless Claude Code with token-smart model routing (Sonnet default; falls back to account default on error)."""
-    if not Path(CLAUDE_BIN).exists():
-        raise RuntimeError(f'Claude CLI not found at {CLAUDE_BIN}')
-    allowed = [
-        'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch',
-        'Bash(.venv/bin/python:*)', 'Bash(ls:*)', 'Bash(mkdir:*)', 'Bash(cp:*)',
-    ]
-    attempts = [model, None] if model else [None]
+def _run_claude(prompt, model=None, timeout=600):
+    """Run headless Antigravity CLI (agy) on your Antigravity account plan (Claude Opus default, never Claude Code CLI)."""
+    if not Path(AGY_BIN).exists():
+        raise RuntimeError(f'Antigravity CLI (agy) not found at {AGY_BIN}')
+    chosen = AGY_MODEL if (not model or model in ('sonnet', 'opus', 'haiku')) else model
+    attempts = [chosen, None]
     last_err = ''
     for m in attempts:
         cmd = [
-            CLAUDE_BIN, '-p', prompt,
-            '--permission-mode', 'dontAsk',
-            '--allowedTools', ','.join(allowed),
+            AGY_BIN, '--dangerously-skip-permissions',
+            '--output-format', 'text',
+            '-p', prompt,
         ]
         if m:
             cmd += ['--model', m]
@@ -206,7 +206,7 @@ def _run_claude(prompt, model='sonnet', timeout=600):
         if r.returncode == 0:
             return r.stdout.strip()
         last_err = (r.stderr or r.stdout)[-400:]
-    raise RuntimeError(f'Claude CLI failed: {last_err}')
+    raise RuntimeError(f'Antigravity CLI (agy) failed: {last_err}')
 
 
 def cmd_doctor():
@@ -233,7 +233,7 @@ def cmd_doctor():
                 lines.append(f"     Voices: {', '.join(names)}")
     else:
         lines.append('  ⚠️ VoiceStudio: not found (using edge-tts fallback)')
-    lines.append(f"  {'✅' if Path(CLAUDE_BIN).exists() else '⚠️'} Script AI (Claude CLI): {'ready' if Path(CLAUDE_BIN).exists() else 'missing'}")
+    lines.append(f"  {'✅' if Path(AGY_BIN).exists() else '⚠️'} Script AI (Antigravity {AGY_MODEL}): {'ready' if Path(AGY_BIN).exists() else 'missing'}")
     tok, cid = _read_tg_creds()
     lines.append(f"  {'✅' if (tok and cid) else '⚠️'} Channel 2 Bot: {'connected' if (tok and cid) else 'not set'}")
     has_api = bool(os.environ.get('GEMINI_API_KEY'))
@@ -271,18 +271,29 @@ Do ONLY Gate 1 (no rendering/voice):
 2. Verify key science/history facts concisely via WebSearch if unsure.
 3. Write episodes/{slug}/idea.md (concept, chosen variation tags, 3 non-ragebait Hook Options A/B/C, verified facts + sources).
 4. Write episodes/{slug}/script.md (Part 1 Clean Narration numbered lines, Part 2 Performance Notes, Part 3 Visual Shot Sheet with varied camera angles: OTS, top-down, cutaway, close-up, wide reveal).
-5. Write episodes/{slug}/art/cast.json (up to 8-10 items for short, 14 for long):
+5. Write episodes/{slug}/art/cast.json (7-10 items for short, 12-16 for long):
    - MULTI-STATE RULE: Every transforming hero prop MUST have 2-3 distinct drawn states (e.g. normal -> mid -> after), chaining state 2/3 with `"ref": ["episodes/{slug}/art/<state1>.png", "assets/cast/style_ref.png"]`! NEVER rely on stretching/flattening 1 static prop.
-   - Give recurring characters 3-4 distinct pose/expression states chained from pose 1 + `assets/cast/style_ref.png`.
+   - Include Sample B human characters with 3-4 distinct pose/expression states chained from pose 1 + `assets/cast/style_ref.png` so EVERY scene has living visual storytelling (zero empty rooms!).
    - Format: `{{"file": "art/<name>.png", "prompt": "<Sample B stacked matte cardstock prompt, flat #808080 grey bg, no floor shadow>", "ref": ["assets/cast/style_ref.png"]}}`.
-6. Write concise phone summary (<1800 chars) to episodes/{slug}/gate1_summary.txt (3 hooks, clean script, grouped multi-state art list).
+6. Write episodes/{slug}/publish/hooks.json with crisp human-sharp A/B hooks:
+   `{{"thumb_A":"<2-3 punchy words>","thumb_B":"<2-3 different punchy words>","title_A":"<YT title A <65 chars>","title_B":"<YT title B <65 chars>","tiktok_title":"<short punchy TikTok hook>","fb_title":"<short punchy Facebook hook>","pinned_comment":"<1 engaging question>"}}`.
+7. Write concise phone summary (<1800 chars) to episodes/{slug}/gate1_summary.txt (3 hooks, clean script, grouped multi-state art list).
 """
     try:
-        prog.start(1, 'AI (Sonnet) is verifying facts, writing 3 hooks & multi-state cast list...')
-        _run_claude(prompt, model='sonnet', timeout=480)
+        prog.start(1, f'Writer ({AGY_WRITER_MODEL}) drafting script, 3 hooks & directing...')
+        _run_claude(prompt, model=AGY_WRITER_MODEL, timeout=480)
+        prog.note(f'Verifier ({AGY_REVIEWER_MODEL}) checking facts, pacing, loop & multi-state props...')
+        review_prompt = f"""Review and verify the draft files written for `{slug}` in {ROOT}:
+Read episodes/{slug}/idea.md, episodes/{slug}/script.md, episodes/{slug}/art/cast.json, episodes/{slug}/publish/hooks.json, and brand/quick_brief.md.
+Fix any issues directly in those files:
+1. Verify facts, snappy connected narration pacing (no filler, seamless loop for Shorts), and punchy 2-3 word thumbnail hooks in publish/hooks.json.
+2. Verify directing shot sheet has varied camera angles (no steep top-down over standing 2D cutouts, daytime lighting for daylight stories) and multi-state props + Sample B characters in art/cast.json.
+3. Update episodes/{slug}/gate1_summary.txt if you improved any hook or line.
+Keep edits surgical and fast. Do NOT run voice or Blender."""
+        _run_claude(review_prompt, model=AGY_REVIEWER_MODEL, timeout=360)
         prog.start(2, 'Saving state & preparing Telegram review...')
         save_state(slug, {'stage': 'gate1'})
-        prog.finish('Script + 3 Hooks ready for your approval!')
+        prog.finish('Script + 3 Hooks written by GPT & verified by Claude Opus!')
     except Exception as e:
         prog.fail(1, e)
         raise
@@ -392,7 +403,7 @@ def _run_cli(ep_yaml, *args):
 
 def _build_yamls_with_claude(slug, feedback=''):
     ep_dir = ROOT / 'episodes' / slug
-    if not ((ep_dir / 'script.md').exists() and Path(CLAUDE_BIN).exists()):
+    if not ((ep_dir / 'script.md').exists() and Path(AGY_BIN).exists()):
         return
     fb = f'\nUser feedback to apply:\n<<<{feedback}>>>\n' if feedback else ''
     prompt = f"""Build episode.yaml + world.yaml for `{slug}` inside {ROOT}.
@@ -403,7 +414,12 @@ Read ONLY (save tokens): brand/quick_brief.md, brand/channel.yaml, episodes/{slu
 3. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` until `lint: OK`.
 Do NOT run voice or Blender rendering yet.
 """
-    _run_claude(prompt, model='sonnet', timeout=480)
+    _run_claude(prompt, model=AGY_WRITER_MODEL, timeout=480)
+    verify_yaml = f"""Verify episodes/{slug}/episode.yaml and episodes/{slug}/world.yaml in {ROOT}.
+1. Ensure every scene has characters/multi-state props (no empty rooms), daytime lighting for daylight scenes, varied camera angles (no steep top-down squashing upright 2D cards), and wide walls.
+2. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` and fix any warnings/errors until `lint: OK`.
+Do NOT run voice or Blender."""
+    _run_claude(verify_yaml, model=AGY_REVIEWER_MODEL, timeout=360)
 
 
 def cmd_voice_prep(slug, feedback=''):

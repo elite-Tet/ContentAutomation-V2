@@ -69,17 +69,38 @@ def lint_episode(yaml_path):
     if is_loop and scenes and not scenes[-1].get('loop'):
         warnings.append('Short-form looping enabled, but last scene does not set `loop: true`.')
 
-    # Optional world.yaml validation
+    # Optional world.yaml validation + 2.5D camera/empty-room guardrails
     world_p = os.path.join(ep_dir, cfg.get('world', 'world.yaml'))
     if os.path.exists(world_p):
         try:
             wcfg = spec.read_yaml(world_p)
-            if not wcfg.get('shots'):
+            shots = wcfg.get('shots') or []
+            cards = wcfg.get('cards') or []
+            if not shots:
                 warnings.append('world.yaml has no `shots` defined.')
-            for card in wcfg.get('cards') or []:
+            for card in cards:
                 p = spec.resolve_asset(card.get('png'), ep_dir)
                 if card.get('png') and (not p or not os.path.exists(p)):
                     errors.append(f"world.yaml card {card.get('id', '?')}: missing PNG {card.get('png')!r}")
+            # Guardrail 1: detect empty stations/shots with zero hero cards nearby
+            for sh in shots:
+                sid = sh.get('id', '?')
+                cam = sh.get('cam') or {}
+                look = cam.get('look') or [0, 0, 0]
+                cfrom = cam.get('from') or [0, -7, 1]
+                cto = cam.get('to') or cfrom
+                lx = float(look[0]) if isinstance(look, list) and look else 0.0
+                near = [c for c in cards if abs(float(c.get('x', 0.0)) - lx) <= 6.5]
+                if cards and not near:
+                    warnings.append(f'world.yaml shot {sid}: NO cards near x={lx:.1f} (empty room!). Place props/characters here.')
+                # Guardrail 2: steep top-down camera onto standing vertical cards squashes them!
+                if isinstance(cfrom, list) and isinstance(look, list) and len(cfrom) >= 3 and len(look) >= 3:
+                    if (float(cfrom[2]) - float(look[2])) > 4.0:
+                        upright = [c for c in near if abs(float(c.get('tilt', 0.0))) < 45]
+                        if upright:
+                            warnings.append(f'world.yaml shot {sid}: steep top-down camera (z={cfrom[2]}->{look[2]}) over upright 2D cards squashes them! Use eye-level z=0.2..2.2 or tilt:-90 tabletop cards.')
+                    if min(float(cfrom[1]), float(cto[1])) < -10.5:
+                        warnings.append(f'world.yaml shot {sid}: camera y < -10.5 may expose backdrop side edges.')
         except Exception as e:
             errors.append(f'world.yaml error: {e}')
 

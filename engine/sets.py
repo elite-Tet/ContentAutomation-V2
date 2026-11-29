@@ -259,20 +259,27 @@ def build_station(set_name, cache_dir, x=0.0, palette='midnight_gold', time_of_d
         ]
 
     elif set_name == 'street':
-        sky_p = _cached_piece(cache_dir, f'{tag}_sky', lambda: _draw_sky(p, stars=70))
-        b1_p = _cached_piece(cache_dir, f'{tag}_b1', lambda: _draw_building_row(p, seed=4))
-        b2_p = _cached_piece(cache_dir, f'{tag}_b2', lambda: _draw_building_row(p, seed=9))
-        flr_p = _cached_piece(cache_dir, f'{tag}_road', lambda: _draw_floor(p))
+        is_day = (time_of_day == 'day')
+        p_use = dict(p)
+        if is_day:
+            p_use.update(sky_top='#5DA3D4', sky_bot='#F6EAD2', wall='#DFD5C0', wall2='#C9BDA6',
+                         hill1='#A8B4BD', hill2='#8796A3', floor='#6E6A63', world='#B8D4E3', light='#FFF7E2')
+        sky_p = _cached_piece(cache_dir, f'{tag}_sky', lambda: _draw_sky(p_use, stars=0 if is_day else 70))
+        b1_p = _cached_piece(cache_dir, f'{tag}_b1', lambda: _draw_building_row(p_use, seed=4))
+        b2_p = _cached_piece(cache_dir, f'{tag}_b2', lambda: _draw_building_row(p_use, seed=9))
+        flr_p = _cached_piece(cache_dir, f'{tag}_road', lambda: _draw_floor(p_use))
+        # Extra-wide backdrops (w=26-30m) so wide pull-backs NEVER expose empty side edges!
         cards += [
-            dict(png=sky_p, w=22.0, h=14.0, x=x, y=10.0, z=FLOOR_Z - 0.5, emit=0.35, bump=0.02, shadow=False),
-            dict(png=b2_p, w=17.0, h=8.5, x=x - 0.5, y=7.2, z=FLOOR_Z, bump=0.05),
-            dict(png=b1_p, w=15.0, h=7.5, x=x + 0.4, y=4.0, z=FLOOR_Z, bump=0.06),
-            dict(png=flr_p, w=16.0, h=14.0, x=x, y=-5.0, z=FLOOR_Z, tilt=-90, bump=0.07),
+            dict(png=sky_p, w=32.0, h=18.0, x=x, y=11.0, z=FLOOR_Z - 0.5, emit=0.75 if is_day else 0.35, bump=0.01, shadow=False),
+            dict(png=b2_p, w=28.0, h=10.0, x=x - 0.5, y=7.6, z=FLOOR_Z, bump=0.05),
+            dict(png=b1_p, w=26.0, h=8.8, x=x + 0.4, y=4.2, z=FLOOR_Z, bump=0.06),
+            dict(png=flr_p, w=28.0, h=18.0, x=x, y=-6.0, z=FLOOR_Z, tilt=-90, bump=0.07),
         ]
         lights += [
-            dict(type='AREA', at=[x, -3.5, 4.5], aim=[x, 1.5, 0.0], energy=360 * light_scale, color=p['light'], size=5.0),
-            dict(type='POINT', at=[x - 2.5, 1.8, 2.2], energy=220 * light_scale, color=p['accent']),
+            dict(type='AREA', at=[x + 2.0, -4.5, 6.0], aim=[x, 1.5, 0.0], energy=(820 if is_day else 380) * light_scale, color=p_use['light'], size=7.0),
+            dict(type='AREA', at=[x - 4.0, -3.0, 3.0], aim=[x, 1.0, 0.0], energy=(340 if is_day else 160) * light_scale, color='#FFFFFF' if is_day else p['accent'], size=4.5),
         ]
+        return dict(cards=cards, lights=lights, world=p_use['world'], world_strength=1.05 if is_day else 0.65)
 
     elif set_name == 'hills':
         sky_p = _cached_piece(cache_dir, f'{tag}_sky', lambda: _draw_sky(p, stars=80 if time_of_day == 'night' else 0))
