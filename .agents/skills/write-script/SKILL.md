@@ -28,8 +28,9 @@ Always read `brand/show_bible.md`, `brand/hook_playbook.md`, `brand/memory/episo
    - *Hook C (Contrarian / Myth-Breaker)*
 4. **Verified Facts & Sources** (separate verified facts from dramatized visual metaphors; never invent quotes or statistics).
 
-### In `script.md`
-1. **Part 1 — Clean Narration (numbered lines):** Exact spoken words ready for TTS. Use `|` only for deliberate punchy rhythmic pauses.
+### In `script.md` (Master Blueprint Stage 1 — natural AI voice)
+0. **Write for speaking:** short sentences, one idea each, contractions, everyday words, lists split into lines. Pauses are punctuation: `,` short breath, `...` longer beat (engine inserts a real 0.34 s pause), `|` crisp beat right before the key word. Put a plain-language `[delivery note]` at the START of each line where the tone changes (e.g. `[calm, curious, slightly slower]`); the engine strips it from speech/captions and uses it as VoiceStudio direction until the next note. Max 1–2 CAPS words per section. Add **Before/After** (2–3 examples), **Pronunciation warnings** (→ `pronunciations:`), and a **Voice-tool checklist** (one locked voice, test one sentence, 1–3 hero lines for mirroring).
+1. **Part 1 — Clean Narration (numbered lines):** Exact spoken words ready for TTS, with the `[delivery notes]`, `...` and `|` beats above.
 2. **Part 2 — Performance Narration:** Exact same words annotated with Channel 2 voice tags mapped to `episode.yaml` overrides:
 
 | Voice Tag | `rate` | `pitch` | `gap` (after prev) | Delivery Note |
@@ -48,3 +49,5 @@ Always read `brand/show_bible.md`, `brand/hook_playbook.md`, `brand/memory/episo
    - Foreground/Midground/Background Paper Cutouts & Actions
    - Sound Design (stereo pan left/center/right + music mood)
    - On-screen Markup (`[tag]`, `[!banner]`, `[*stamp]`) — max 3 labels on screen, strictly inside safe zones.
+
+4. **Part 4 — Stage 3 Shot List:** `Line | Action & world interaction | Direction of travel | Sprite set | Start→end scale | Camera move | Duration`. The narrator (1.70 m, 8-fps kit from `brand/sprite_kit.md`) walks to every object the narration names, stops at a believable distance, faces/points/looks up, brakes before stopping, crouches before starting, turns via the `turn` set, and changes pose or steps at least every 2 s.

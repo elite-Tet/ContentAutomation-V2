@@ -22,6 +22,8 @@ STOP_WORDS = {
     'how', 'why', 'what', 'when', 'where', 'who', 'if', 'the', 'a', 'an', 'of', 'to', 'in', 'on',
     'for', 'and', 'or', 'is', 'are', 'was', 'were', 'did', 'do', 'does', 'one', 'tiny', 'really',
     'actually', 'made', 'make', 'this', 'that', 'just', 'only', 'every', 'all', 'about', 'with',
+    'stronger', 'weaker', 'bigger', 'smaller', 'faster', 'slower', 'exactly', 'would', 'could', 'have', 'your',
+    'they', 'their', 'went', 'were', 'happened', 'happens', 'disappeared', 'everyone', 'same', 'time', 'seconds',
 }
 
 
@@ -30,11 +32,30 @@ def _fmt_ts(sec):
     return f'{s // 60}:{s % 60:02d}'
 
 
-def _extract_sources(idea_path):
+def _clean_plain_text(s):
+    """Strip LaTeX, markdown bold/italics/backticks, and extra whitespace for crisp YouTube descriptions."""
+    s = re.sub(r'\$[^$]*\$', '', s)
+    s = re.sub(r'[*_`]+', '', s)
+    s = re.sub(r'^Sources?:\s*', '', s, flags=re.I)
+    s = re.sub(r'\s+', ' ', s).strip(' -—:;,.')
+    return s
+
+
+def _smart_truncate(text, max_len):
+    """Truncate cleanly at a word boundary (never chop mid-word like 'leave Ear'!)."""
+    text = re.sub(r'\s+', ' ', (text or '').strip())
+    if len(text) <= max_len:
+        return text
+    cut = text[:max_len].rsplit(' ', 1)[0].rstrip(' ,;:-—…')
+    return (cut or text[:max_len - 1]).rstrip() + '…'
+
+
+def _extract_sources(idea_path, max_items=3):
+    """Extract at most 3 concise source names/citations (NEVER multi-paragraph textbook dumps!)."""
     if not idea_path.exists():
         return []
     txt = idea_path.read_text(encoding='utf-8', errors='ignore')
-    sources, in_src = [], False
+    raw_lines, in_src = [], False
     for line in txt.splitlines():
         if re.search(r'verified facts|sources', line, re.I):
             in_src = True
@@ -44,8 +65,53 @@ def _extract_sources(idea_path):
         if in_src and line.strip().startswith(('-', '*', '•')):
             clean = line.strip().lstrip('-*• ').strip()
             if clean and clean != 'Fact 1 (Source)':
-                sources.append(clean)
-    return sources[:8]
+                raw_lines.append(clean)
+
+    # Prefer explicit named citations ("Source:", journal/study/NASA/Nature/Cell/etc.) first
+    cited = [l for l in raw_lines if re.search(r'source:|nature|cell|nasa|science|study|et al\.|\(\d{4}\)|university|journal', l, re.I)]
+    chosen = cited or raw_lines
+    out = []
+    for item in chosen:
+        c = _clean_plain_text(item)
+        # Keep only the citation part before long explanatory dashes
+        if ' — ' in c and len(c) > 60:
+            c = c.split(' — ', 1)[0].strip()
+        m_cite = re.search(r'([A-Z][A-Za-z\-]+)[^()]*?\((\d{4})\)[^A-Za-z]*(?:["\u201c][^"\u201d]+["\u201d],?\s*)?([A-Z][A-Za-z ]{2,30})?', c)
+        if m_cite and len(c) > 60:
+            c = f"{m_cite.group(1)} et al. ({m_cite.group(2)})" + (f", {m_cite.group(3).strip()}" if m_cite.group(3) else '')
+        if c:
+            out.append(_smart_truncate(c, 82))
+        if len(out) >= max_items:
+            break
+    return out
+
+
+def _topic_hashtags(title, is_short=True, custom=None):
+    """Build 5-6 crisp, topic-matched hashtags guaranteed to appear in YouTube description."""
+    tags = []
+    if custom and isinstance(custom, list):
+        for t in custom:
+            tok = str(t).strip()
+            if tok:
+                tags.append(tok if tok.startswith('#') else f'#{tok}')
+    base = ['#Shorts', '#WhatIf', '#Science'] if is_short else ['#WhatIf', '#Science', '#Explained']
+    for b in base:
+        if b.lower() not in {x.lower() for x in tags}:
+            tags.append(b)
+    # Extract 2-3 punchy topic keywords from the episode title
+    clean = re.sub(r'[^A-Za-z0-9\s]', ' ', title or '')
+    for w in clean.split():
+        wl = w.lower()
+        if len(wl) >= 4 and wl not in STOP_WORDS and not wl.isdigit():
+            tag = '#' + w.capitalize()
+            if tag.lower() not in {x.lower() for x in tags}:
+                tags.append(tag)
+        if len(tags) >= 6:
+            break
+    for extra in ('#Facts', '#DidYouKnow'):
+        if len(tags) < 5 and extra.lower() not in {x.lower() for x in tags}:
+            tags.append(extra)
+    return tags[:6]
 
 
 def _pick_bg_frames(ep_dir):
@@ -119,10 +185,10 @@ def build_publish_kit(ep_dir, fmt_override=None, title_a='', title_b='', thumb_t
     timings = json.loads(timings_p.read_text(encoding='utf-8')) if timings_p.exists() else {}
 
     def_ta, def_tb = _smart_thumb_hooks(base_title)
-    yt_title_a = (title_a or hooks.get('title_A') or base_title)[:68]
-    yt_title_b = (title_b or hooks.get('title_B') or f'The Real Science Behind: {base_title}')[:68]
-    tk_short = (tiktok_title or hooks.get('tiktok_title') or base_title)[:60]
-    fb_short = (fb_title or hooks.get('fb_title') or base_title)[:60]
+    yt_title_a = _smart_truncate(title_a or hooks.get('title_A') or base_title, 68)
+    yt_title_b = _smart_truncate(title_b or hooks.get('title_B') or f'The Real Science Behind: {base_title}', 68)
+    tk_short = _smart_truncate(tiktok_title or hooks.get('tiktok_title') or base_title, 60)
+    fb_short = _smart_truncate(fb_title or hooks.get('fb_title') or base_title, 60)
     ta_txt = (thumb_text_a or hooks.get('thumb_A') or def_ta).upper()
     tb_txt = (thumb_text_b or hooks.get('thumb_B') or def_tb).upper()
 
@@ -145,22 +211,27 @@ def build_publish_kit(ep_dir, fmt_override=None, title_a='', title_b='', thumb_t
             label = sc.get('name', f'Chapter {idx + 1}').replace('_', ' ').title()
             chapters.append(f'{_fmt_ts(t0)} {label}')
 
-    sources = _extract_sources(ep_dir / 'idea.md')
-    hashtags_yt = ['#Shorts', '#Science', '#WhatIf'] if is_short else ['#Science', '#History', '#WhatIf']
-    hashtags_tk = ['#whatif', '#scienceexplained', '#papercut', '#historyfacts', '#mindblown']
-    hashtags_fb = ['#WhatIf', '#Science', '#History', '#Explained']
-    question = pinned_q or hooks.get('pinned_comment') or 'Would you have spotted this mistake before it happened? Tell me below!'
+    sources = _extract_sources(ep_dir / 'idea.md', max_items=2 if is_short else 4)
+    hashtags_yt = _topic_hashtags(base_title, is_short=is_short, custom=hooks.get('hashtags'))
+    hashtags_tk = [h.lower() for h in hashtags_yt if h.lower() != '#shorts'][:4] + ['#papercut', '#mindblown']
+    hashtags_tk = list(dict.fromkeys(hashtags_tk))[:5]
+    hashtags_fb = [h for h in hashtags_yt if h.lower() != '#shorts'][:4]
+    question = pinned_q or hooks.get('pinned_comment') or 'Would you have spotted this before it happened? Tell me below!'
 
-    desc_parts = [
-        hook_line,
-        '',
-        f"A miniature paper-cut breakdown exploring the real science and history behind {base_title}.",
-    ]
+    # SHORT copy-paste YouTube description: hook + 1-line teaser + comment question + 1 compact source + hashtags.
+    # Shorts stay under ~300 chars (fits above "...more"); long-form adds chapters. Hashtags ALWAYS last.
+    clean_hook = _smart_truncate(_clean_plain_text(hook_line), 110)
+    teaser = _smart_truncate(_clean_plain_text(hooks.get('yt_teaser') or ''), 90)
+    desc_parts = [clean_hook]
+    if teaser:
+        desc_parts.append(teaser)
+    desc_parts += ['', f'\U0001F447 {_smart_truncate(question, 100)}']
     if chapters:
-        desc_parts += ['', 'Chapters:'] + chapters
-    if sources:
-        desc_parts += ['', 'Sources & References:'] + [f'- {s}' for s in sources]
-    desc_parts += ['', ' '.join(hashtags_yt)]
+        desc_parts += [''] + chapters
+    short_src = [x for x in sources if len(x) <= 70][:1 if is_short else 3]
+    if short_src:
+        desc_parts += ['', 'Source: ' + ' | '.join(short_src)]
+    desc_parts += ['', ' '.join(hashtags_yt[:5] if is_short else hashtags_yt)]
     yt_description = '\n'.join(desc_parts)
 
     meta = {

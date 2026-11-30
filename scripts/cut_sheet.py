@@ -84,21 +84,40 @@ def cut_image(img_path, use_flat=False, tol=28.0):
     return remove_flat_bg(Image.open(img_path).convert('RGBA'), tol=tol)
 
 
-def _clean_alpha_bbox(im, alpha_thr=18):
+def _clean_alpha_bbox(im, alpha_thr=18, pad=0):
     arr = np.array(im)
     ys, xs = np.where(arr[:, :, 3] > alpha_thr)
     if len(xs) == 0:
         return im
-    return im.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+    cropped = im.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+    if pad > 0:
+        canvas = Image.new('RGBA', (cropped.width + pad * 2, cropped.height + pad * 2), (0, 0, 0, 0))
+        canvas.paste(cropped, (pad, pad), cropped)
+        return canvas
+    return cropped
 
 
-def normalize_cycle_frames(frames, pad=12):
-    """Bottom-center align all motion-cycle frames on a shared canvas so characters don't jump vertically."""
-    cropped = [_clean_alpha_bbox(fr) for fr in frames]
-    max_w = max(im.width for im in cropped) + pad * 2
-    max_h = max(im.height for im in cropped) + pad * 2
-    aligned = []
+def normalize_cycle_frames(frames, pad=16):
+    """Bottom-center align all 8-frame stop-motion cycle frames on a shared canvas with uniform scale & ground line."""
+    cropped = [_clean_alpha_bbox(fr, pad=0) for fr in frames]
+    heights = [im.height for im in cropped if im.height > 10]
+    med_h = float(np.median(heights)) if heights else 0.0
+
+    # Smooth out mild AI size drift (±5%..22%) while keeping intentional crouches/jumps (<78% median) intact
+    scaled = []
     for im in cropped:
+        if med_h > 20 and im.height > 10:
+            ratio = im.height / med_h
+            if 0.78 <= ratio <= 1.22 and abs(ratio - 1.0) > 0.03:
+                new_h = int(round(med_h))
+                new_w = max(1, int(round(im.width * (new_h / im.height))))
+                im = im.resize((new_w, new_h), Image.Resampling.LANCZOS)
+        scaled.append(im)
+
+    max_w = max(im.width for im in scaled) + pad * 2
+    max_h = max(im.height for im in scaled) + pad * 2
+    aligned = []
+    for im in scaled:
         canvas = Image.new('RGBA', (max_w, max_h), (0, 0, 0, 0))
         ox = (max_w - im.width) // 2
         oy = max_h - pad - im.height  # floor-locked bottom alignment!
@@ -107,12 +126,20 @@ def normalize_cycle_frames(frames, pad=12):
     return aligned
 
 
-def split_grid(img_path, grid_spec, use_flat=False, tol=28.0, margin_pct=0.02):
-    """Slice an RxC sprite sheet (e.g. '2x2' or '1x4'), run rmbg per cell, and bottom-align frames."""
+def split_grid(img_path, grid_spec, use_flat=False, tol=28.0, margin_pct=0.025):
+    """Slice a sprite sheet (e.g. '4x2' = 4 cols x 2 rows = 8 cells, or '2x2'), run rmbg per cell, and bottom-align frames."""
     parts = grid_spec.lower().split('x')
-    rows, cols = int(parts[0]), int(parts[1])
+    a, b = int(parts[0]), int(parts[1])
     im = Image.open(img_path).convert('RGB')
     w, h = im.size
+    # Auto-orient asymmetric grids (e.g. 4x2 or 2x4) to match the image aspect ratio so 4-col x 2-row sheets never slice sideways!
+    if a != b:
+        if w >= h:
+            cols, rows = max(a, b), min(a, b)
+        else:
+            rows, cols = max(a, b), min(a, b)
+    else:
+        rows, cols = a, b
     cw, ch = w / cols, h / rows
     mx, my = int(cw * margin_pct), int(ch * margin_pct)
     raw_frames = []
@@ -129,7 +156,7 @@ def split_grid(img_path, grid_spec, use_flat=False, tol=28.0, margin_pct=0.02):
                 cell_p = os.path.join(td, f'cell_{idx}.png')
                 cell.save(cell_p)
                 raw_frames.append(cut_image(cell_p, use_flat=use_flat, tol=tol))
-    return normalize_cycle_frames(raw_frames)
+    return normalize_cycle_frames(raw_frames, pad=16)
 
 
 def split_components(im, min_area=2500):
@@ -191,7 +218,8 @@ def main():
         print(f'[{backend}] Split {len(pieces)} cutouts -> {out_dir}')
     else:
         out_p = args.output or (os.path.splitext(args.input)[0] + '_nobg.png')
-        cut = _clean_alpha_bbox(cut)
+        # Keep 16px transparent margin so shader ink-like silhouette outlines wrap cleanly without clipping
+        cut = _clean_alpha_bbox(cut, pad=16)
         if args.rim > 0:
             cut = add_paper_rim(cut, rim_px=args.rim)
         cut.save(out_p)

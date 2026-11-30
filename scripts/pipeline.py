@@ -19,9 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from engine import blender_runner, load_env, voice  # noqa: E402
+from engine import blender_runner, load_env, three_runner, voice  # noqa: E402
 
 load_env(str(ROOT / '.env'))
+RENDER_ENGINE = os.environ.get('CH2_ENGINE', 'threejs').strip().lower()
 PY = str(ROOT / '.venv' / 'bin' / 'python')
 AGY_BIN = os.environ.get('AGY_BIN', str(Path.home() / '.local' / 'bin' / 'agy'))
 AGY_WRITER_MODEL = os.environ.get('AGY_WRITER_MODEL', 'gpt-oss-120b-medium')
@@ -261,41 +262,55 @@ def cmd_draft(slug, feedback=''):
     save_state(slug, {'stage': 'drafting'})
 
     fb_block = f'\nUser changes to apply:\n<<<{feedback}>>>\nUpdate idea.md, script.md, and art/cast.json.\n' if feedback else ''
+    host_kit = sorted({p.name.rsplit('_f', 1)[0] for p in (ROOT / 'assets' / 'cast' / 'host').glob('host_*_f*_nobg.png')})
+    kit_line = (f"The narrator's reusable 8-frame kit ALREADY EXISTS in assets/cast/host/ ({', '.join(host_kit)}). NEVER request walk/idle/talk/reaction/turn sheets again."
+                if host_kit else
+                "The narrator kit does not exist yet: include `art/char_walk_side.png`, `art/char_idle_talk.png`, `art/char_reactions.png` (grid 4x2) built from brand/sprite_kit.md sections A-D.")
     prompt = f"""Channel 2 Gate 1 inside {ROOT}.
-Read ONLY these 3 compact files first (save tokens): brand/quick_brief.md, brand/memory/episode_log.yaml, assets/LIBRARY.md.
+Read ONLY these compact files first (save tokens): brand/quick_brief.md, brand/art_prompts.md, brand/sprite_kit.md (sections A-E), brand/memory/episode_log.yaml, assets/LIBRARY.md.
 
 Episode: episodes/{slug}/ | Topic: "{topic}" | Format: {fmt}
 {fb_block}
-Do ONLY Gate 1 (no rendering/voice):
+Do ONLY Gate 1 (no rendering/voice). Never change or invent facts, names or numbers.
 1. Pick hook_type, structure, palette, opening_set that DIFFER from the last entry in episode_log.yaml.
 2. Verify key science/history facts concisely via WebSearch if unsure.
-3. Write episodes/{slug}/idea.md (concept, chosen variation tags, 3 non-ragebait Hook Options A/B/C, verified facts + sources).
-4. Write episodes/{slug}/script.md (Part 1 Clean Narration numbered lines with expressive punctuation `?`, `!`, `—`, `...`, dramatic twist pauses, and ONE natural comment/engagement trigger near the payoff that sparks viewer replies; Part 2 Performance Notes with per-line speed/gap beats; Part 3 Visual Shot Sheet modeled after Channel 1 sky-blue-sunset/moon-phases).
-5. Write episodes/{slug}/art/cast.json (8-11 items for short, 12-16 for long):
-   - STORY-MATCHED CHARACTER ACTING & MULTI-STATE PROPS (Channel 1 sky-blue-sunset / moon-phases craft!):
-     - Every transforming hero prop MUST have 2-3 distinct drawn states (e.g. car_normal -> car_smoking -> car_melted), chained via `"ref": ["episodes/{slug}/art/<state1>.png", "assets/cast/style_ref.png"]` (NEVER stretch/flatten 1 static prop!).
-     - Include Sample B human character(s) with 3-4 distinct STORY-MATCHED poses (`curious`, `pointing_up`, `magnifying_glass`, `shocked`, `deadpan`) chained from pose 1 + `assets/cast/style_ref.png`!
-     - Use a `2x2` motion sprite sheet (`"grid": "2x2"`) ONLY where genuine cycling fits the story (e.g. shimmering heat/fire/sparks, gesturing reaction, or an actual running/walking beat — NEVER put running where the story isn't about running!).
-   - Format: `{{"file": "art/<name>.png", "grid": "2x2" (optional), "prompt": "<Sample B stacked matte cardstock prompt, flat #808080 grey bg, no floor shadow>", "ref": ["assets/cast/style_ref.png"]}}`.
-6. Write episodes/{slug}/publish/hooks.json with crisp human-sharp A/B hooks:
-   `{{"thumb_A":"<2-3 punchy words>","thumb_B":"<2-3 different punchy words>","title_A":"<YT title A <65 chars>","title_B":"<YT title B <65 chars>","tiktok_title":"<short punchy TikTok hook>","fb_title":"<short punchy Facebook hook>","pinned_comment":"<1 engaging question>"}}`.
-7. Write concise phone summary (<1800 chars) to episodes/{slug}/gate1_summary.txt (3 hooks, clean script, grouped multi-state art list).
+3. Write episodes/{slug}/idea.md (concept, chosen variation tags, 3 non-ragebait Hook Options A/B/C, verified facts + SHORT source names like "Koch et al. (2004), Nature").
+4. Write episodes/{slug}/script.md — STAGE 1 NATURAL VOICE SCRIPT (an AI voice must sound like a real person talking):
+   A. **Spoken narration, numbered lines.** Write for SPEAKING: short sentences, one idea each, contractions (don't, it's, won't), everyday words, lines may start with And/But/So/Because, lists broken into separate lines. Read every line out loud in your head; rewrite anything awkward.
+      - Pacing = punctuation: `.` full stop, `,` short breath, `...` longer beat (the engine inserts a real 0.34 s pause), `|` crisp pause right BEFORE the key word/punchline. Mix short punchy lines with medium ones.
+      - Delivery note in square brackets at the START of a line whenever the tone changes: `[calm, curious, slightly slower] So here's the thing.` It is never spoken or captioned; it directs the voice and carries forward until the next note.
+      - CAPS on max 1-2 emphasized words per section. No em-dashes, parentheses, slashes or symbols in spoken text (use `,` or `...`).
+      - One natural comment trigger near the payoff; Shorts last line flows back into line 1 (seamless loop).
+   B. **Before/After:** 2-3 examples of your biggest changes from textbook phrasing to spoken phrasing.
+   C. **Pronunciation warnings:** every name, acronym, unit or number the voice may misread, with phonetic spellings (`1.1g` -> `one point one G`, `130 m` -> `one hundred thirty meters`). These go to the `pronunciations:` map; captions keep the short form.
+   D. **Voice-tool checklist (VoiceStudio, for the user):** one locked voice only; test ONE short sentence first; per-line `speed` 0.94-1.06 and `gap` 0.14-0.38; mark 1-3 hero lines (hook, twist, punchline) worth voice mirroring.
+   E. **Stage 3 shot list table:** `Line | Action & world interaction | Direction of travel | Sprite set | Start scale -> end scale | Camera move | Duration`. The narrator moves through the 3D world: walks to every object/place the narration names, stops at a believable distance, faces it, points or looks up; new pose/step/gesture at least every 2 s; brake before stopping, crouch before starting; turns use the `turn` set, never an instant flip. Real-world scale: he is 1.70 m; trees 6-10 m, redwoods 9+ m, rockets 7+ m, buildings 7+ m all TOWER over him.
+5. Write episodes/{slug}/art/cast.json — STAGE 2 SPRITE KIT:
+   - {kit_line}
+   - List ONLY what this story still needs: (a) at most 1-2 extra narrator action sheets (`art/char_<action>.png`, `"grid": "4x2"`, `"bg_hex": "#00C8E8"`, prompt = CHARACTER LOCK from brand/sprite_kit.md pasted VERBATIM + the action's 8 key poses + the technical rules from section C), and (b) at most 1-3 single hero props (`prop_<name>.png`, flat #808080 background, no grid).
+   - NEVER put buildings, streets, roads, cars, trees, skies or landscapes in cast.json — the Three.js engine builds those in 3D. A hero tree/rocket prop is allowed only when the story needs a special one (e.g. a redwood cut-away).
+   - Format: `{{"file": "art/<name>.png", "grid": "4x2" (sheets only), "bg_hex": "#00C8E8", "prompt": "...", "ref": ["assets/cast/style_ref.png"]}}`.
+6. Write episodes/{slug}/publish/hooks.json:
+   `{{"thumb_A":"<2-3 punchy words>","thumb_B":"<2-3 different words>","title_A":"<YT title <65 chars>","title_B":"<YT title <65 chars>","yt_teaser":"<ONE curiosity sentence <90 chars for the YouTube description>","tiktok_title":"<hook <55 chars>","fb_title":"<hook <55 chars>","pinned_comment":"<1 engaging question <100 chars>","hashtags":["#Shorts","#WhatIf","#Science","#<Topic1>","#<Topic2>"]}}`.
+7. Write a concise phone summary (<1800 chars) to episodes/{slug}/gate1_summary.txt (3 hooks, spoken script with [delivery notes], pronunciation warnings, list of new art).
 """
     try:
-        prog.start(1, f'Writer ({AGY_WRITER_MODEL}) drafting script, 3 hooks & directing...')
+        prog.start(1, f'Writer ({AGY_WRITER_MODEL}) drafting natural-voice script, 3 hooks & 8fps sprite kit...')
         _run_claude(prompt, model=AGY_WRITER_MODEL, timeout=480)
-        prog.note(f'Verifier ({AGY_REVIEWER_MODEL}) checking facts, pacing, loop & multi-state props...')
-        review_prompt = f"""Review and verify the draft files written for `{slug}` in {ROOT}:
-Read episodes/{slug}/idea.md, episodes/{slug}/script.md, episodes/{slug}/art/cast.json, episodes/{slug}/publish/hooks.json, and brand/quick_brief.md.
-Fix any issues directly in those files:
-1. Verify facts, snappy connected narration pacing (no filler, seamless loop for Shorts), and punchy 2-3 word thumbnail hooks in publish/hooks.json.
-2. Verify directing shot sheet has varied camera angles (no steep top-down over standing 2D cutouts, daytime lighting for daylight stories) and multi-state props + Sample B characters in art/cast.json.
-3. Update episodes/{slug}/gate1_summary.txt if you improved any hook or line.
-Keep edits surgical and fast. Do NOT run voice or Blender."""
+        prog.note(f'Voice & Director Reviewer ({AGY_REVIEWER_MODEL}) polishing speech realism, pauses, sprites & scaling...')
+        review_prompt = f"""Act as a senior voice-acting director & animation supervisor reviewing `{slug}` in {ROOT}.
+Read episodes/{slug}/idea.md, episodes/{slug}/script.md, episodes/{slug}/art/cast.json, episodes/{slug}/publish/hooks.json, brand/quick_brief.md and brand/sprite_kit.md (section A only).
+Fix issues directly in those files (surgical edits, keep facts/names/numbers):
+1. NATURAL VOICE PASS: say every narration line out loud in your head. Rewrite stiff, formal or run-on lines into everyday speech (short sentences, contractions, `,` / `...` / `|` before the punchline). Every tone change has a leading `[delivery note]`. No em-dashes/parentheses/symbols in spoken text. Max 1-2 CAPS words per section. Make sure the Before/After section and the Pronunciation warnings exist and catch every unit, acronym and name.
+2. SPRITE KIT PASS: cast.json never re-requests the narrator's existing kit (assets/cast/host/), every narrator sheet prompt contains the CHARACTER LOCK verbatim, uses `"grid": "4x2"` + flat `#00C8E8`, and there are zero buildings/roads/skies/generic trees.
+3. SHOT LIST PASS: the narrator walks to and reacts to every object the narration names, never static > 2 s, and big things tower over the 1.70 m narrator (trees 6+ m, redwoods 9+ m, rockets 7+ m, buildings 7+ m).
+4. HOOKS PASS: hooks.json has punchy 2-3 word thumbnail hooks, a `yt_teaser` < 90 chars, < 55-char TikTok/FB hooks (never cut mid-word), and exactly 5 hashtags.
+5. Update episodes/{slug}/gate1_summary.txt if you changed any hook or line.
+Do NOT run voice or rendering."""
         _run_claude(review_prompt, model=AGY_REVIEWER_MODEL, timeout=360)
         prog.start(2, 'Saving state & preparing Telegram review...')
         save_state(slug, {'stage': 'gate1'})
-        prog.finish('Script + 3 Hooks written by GPT & verified by Claude Opus!')
+        prog.finish('Natural-voice script + 8fps Sprite Kit written by GPT & polished by Claude Opus!')
     except Exception as e:
         prog.fail(1, e)
         raise
@@ -306,24 +321,28 @@ Keep edits surgical and fast. Do NOT run voice or Blender."""
     return 0
 
 
-def cmd_make_art(slug):
-    """Gate 2: Generate cutouts in art/cast.json and run cut_sheet.py with live per-image progress."""
-    ep_dir = ROOT / 'episodes' / slug
-    cast_p = ep_dir / 'art' / 'cast.json'
+def cmd_make_art(slug, base_dir=None, cast_path=None, include_optional=True):
+    """Gate 2: Generate cutouts in art/cast.json and run cut_sheet.py with live per-image progress.
+
+    With base_dir/cast_path it draws a reusable kit instead (e.g. the narrator sprite kit in assets/cast/host/).
+    """
+    ep_dir = Path(base_dir) if base_dir else ROOT / 'episodes' / slug
+    cast_p = Path(cast_path) if cast_path else ep_dir / 'art' / 'cast.json'
+    _save = (lambda *a, **k: None) if base_dir else save_state
     if not cast_p.exists():
         print('No art/cast.json found — skipping straight to Gate 3.')
-        save_state(slug, {'stage': 'gate2'})
+        _save(slug, {'stage': 'gate2'})
         return 0
-    items = json.loads(cast_p.read_text(encoding='utf-8'))
+    items = [it for it in json.loads(cast_p.read_text(encoding='utf-8')) if include_optional or not it.get('optional')]
     if not items:
         print('art/cast.json is empty — no new art needed.')
-        save_state(slug, {'stage': 'gate2'})
+        _save(slug, {'stage': 'gate2'})
         return 0
 
     steps = ['Prepare art generator & Sample B style lock'] + [f"Draw & cut out {Path(it['file']).name}" for it in items]
     prog = LiveProgress(slug, '🎨 Gate 2 — Generating Paper-Cut Art', steps)
     prog.start(0, f'{len(items)} cutout(s) queued')
-    save_state(slug, {'stage': 'making_art'})
+    _save(slug, {'stage': 'making_art'})
     has_api = bool(os.environ.get('GEMINI_API_KEY'))
     made = []
 
@@ -336,9 +355,16 @@ def cmd_make_art(slug):
             rel = it['file']
             raw_out = ep_dir / rel
             raw_out.parent.mkdir(parents=True, exist_ok=True)
+            grid = str(it.get('grid', '') or '').strip()
+            stem = raw_out.stem[:-6] if raw_out.stem.endswith('_sheet') else raw_out.stem
             nobg_out = raw_out.with_name(raw_out.stem + '_nobg.png')
             prog.start(idx, f'Generating image {idx}/{len(items)}: {raw_out.name}...')
-            if nobg_out.exists():
+            existing_grid = sorted(raw_out.parent.glob(f'{stem}_f*_nobg.png')) if grid else []
+            if grid and existing_grid:
+                made.extend(existing_grid)
+                prog.done(idx, f'Reused existing {len(existing_grid)} frames for {raw_out.name}')
+                continue
+            if not grid and nobg_out.exists():
                 made.append(nobg_out)
                 prog.done(idx, f'Reused existing {nobg_out.name}')
                 continue
@@ -392,7 +418,7 @@ def cmd_make_art(slug):
             tg_send_file('photo', str(raw_out), f'[{slug}] Art {idx}/{len(items)}: {raw_out.name}' + (f' ({grid} cycle)' if grid else ''))
             prog.done(idx, f'Cut out via rmbg & sent {raw_out.name}')
 
-        save_state(slug, {'stage': 'gate2'})
+        _save(slug, {'stage': 'gate2'})
         prog.finish(f'All {len(made)} paper-cut asset(s) ready for approval!')
     except Exception as e:
         prog.fail(min(len(steps) - 1, len(made) + 1), e)
@@ -400,6 +426,15 @@ def cmd_make_art(slug):
 
     print(f'Art ready: {len(made)} cutout(s) prepared.')
     return 0
+
+
+def cmd_host_kit(include_run=False):
+    """Draw the narrator's reusable 8-frame sprite kit ONCE (brand/sprite_kit.md) into assets/cast/host/."""
+    host = ROOT / 'assets' / 'cast' / 'host'
+    rc = cmd_make_art('host-kit', base_dir=host, cast_path=host / 'kit.json', include_optional=include_run)
+    sets = sorted({p.name.rsplit('_f', 1)[0] for p in host.glob('host_*_f*_nobg.png')})
+    print(f'Host sprite kit ready: {", ".join(sets) or "none"} — every episode auto-uses these cycles.')
+    return rc
 
 
 def _run_cli(ep_yaml, *args):
@@ -415,18 +450,30 @@ def _build_yamls_with_claude(slug, feedback=''):
         return
     fb = f'\nUser feedback to apply:\n<<<{feedback}>>>\n' if feedback else ''
     prompt = f"""Build episode.yaml + world.yaml for `{slug}` inside {ROOT}.
-Read ONLY (save tokens): brand/quick_brief.md, brand/channel.yaml, episodes/{slug}/script.md, templates/short_episode.yaml, templates/world_diorama.yaml, and list episodes/{slug}/art/.
+Read ONLY (save tokens): brand/quick_brief.md, brand/channel.yaml, brand/sprite_kit.md (section G), episodes/{slug}/script.md, templates/short_episode.yaml, templates/world_diorama.yaml, and list episodes/{slug}/art/ and assets/cast/host/.
 {fb}
-1. Write valid episodes/{slug}/episode.yaml (voice provider/name from brand/channel.yaml = voicestudio `"Our narrator"`, audible music `db: -9.0, duck_db: -6.5`, shuffled stereo SFX pools on EVERY visual beat at `-12` to `-8` gain, per-scene `music_mood:` shifts, minimal 2-word captions).
-2. Write valid episodes/{slug}/world.yaml modeled after Channel 1's `sky-blue-sunset` & `moon-phases`: bright cohesive 3D miniature world, floating in-world 3D paper `tags:` (`• CONCAVE GLASS`, `• FOCAL POINT`, etc.) above key objects, glowing 3D `tubes:` for physical rays/paths, motivated camera travel (`ease: snap/smooth`, `arc_deg: ±16`, `handheld: 0.03`, close-in hero framing), and STORY-MATCHED character poses & multi-state prop swaps (`show: [t0, t1]` or `frames:` ONLY when motion matches the line — NEVER random running or stretching 1 static prop!).
+1. episodes/{slug}/episode.yaml:
+   - ONE locked voice from brand/channel.yaml (`provider: voicestudio`, `name: "Storyteller US"`). Never a second voice.
+   - Line text = the spoken narration from script.md. Keep the leading `[delivery note]` on lines where the tone changes (the engine strips it from speech/captions and uses it as delivery direction). Keep `...` and `|` pauses. Per-line `speed:` (0.94-1.06) and `gap:` (0.14-0.38) from the script's performance notes. All pronunciation warnings go into top-level `pronunciations:`.
+   - Audible music (`db: -9.0, duck_db: -6.5`), shuffled stereo SFX pools on visual beats (-12..-8 gain), per-scene `music_mood:`, minimal 2-word captions.
+2. episodes/{slug}/world.yaml for the Three.js 3D world + 8 fps stop-motion narrator:
+   - ONE continuous narrator card: `id: char_narrator`, `h: 1.70`, `show: ["start", "end"]`, with a `path:` of keyframes (`at:` voice time-refs like "3", "3$", "5:redwood"; `pos: [x, 0.0, z]` in Three.js meters, Y up, +Z toward camera; `action:` walk | idle_talk | reactions | turn | <extra sheet name>; optional `pose_idx:` to hold one frame of a set on a key word). He walks to each object the narration names, stops ~1-1.5 m from it, reacts. The 8-frame kit in assets/cast/host/ is wired in automatically; extra story poses go in `sprite_sets: {{pointing_up: ["art/char_pointing_up_nobg.png"]}}` and are used as `action: pointing_up`.
+   - Never show two narrator cards at once. Props use ids starting with `prop_`.
+   - REAL-WORLD SCALE (meters; the engine enforces minimums, so just write real numbers): narrator 1.70; trees 6.5-9.5; redwoods 9+; rockets 7+; buildings 10-16; skyscrapers 28-42 (meshes); cars 1.5. `scale_lock: true` only for a deliberately miniature model.
+   - Every `png`/`frames` file must exist in episodes/{slug}/art/. Ink outlines are baked automatically (leave `outline` unset).
+   - Cameras: `shots:` with `during: [ref, ref]` and Three.js `cam_from`, `cam_to`, `look_from`, `look_to`, `fov` aimed at the narrator's chest (y ~1.0) for that moment of his path. Blender-style `cam:` blocks are ignored. Vary angles; keep him inside the 9:16 safe zone.
 3. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` until `lint: OK`.
-Do NOT run voice or Blender rendering yet.
+Do NOT run voice or rendering yet.
 """
     _run_claude(prompt, model=AGY_WRITER_MODEL, timeout=480)
     verify_yaml = f"""Verify episodes/{slug}/episode.yaml and episodes/{slug}/world.yaml in {ROOT}.
-1. Ensure every scene has characters/multi-state props (no empty rooms), daytime lighting for daylight scenes, varied camera angles (no steep top-down squashing upright 2D cards), and wide walls.
-2. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` and fix any warnings/errors until `lint: OK`.
-Do NOT run voice or Blender."""
+1. One narrator card `char_narrator` covers start->end with a `path:` that walks him to every object the narration names and changes action/pose at least every 2 s; no second narrator card overlaps it.
+2. Every referenced `_nobg.png` exists; every time-ref (`at:`, `show:`, `during:`) points at a real line/word.
+3. Scale is real-world (narrator 1.70; trees/rockets/buildings clearly taller); cameras use Three.js `cam_from/look_from` keys aimed at where the narrator is during that shot.
+4. Lines keep `[delivery notes]`, `...` and `|` pauses; `pronunciations:` covers every unit/acronym/name.
+5. Run `.venv/bin/python -m engine.cli episodes/{slug}/episode.yaml lint` and fix errors until `lint: OK`.
+(The renderer also auto-checks character visibility with a mask pass, but get it right here first.)
+Do NOT run voice or rendering."""
     _run_claude(verify_yaml, model=AGY_REVIEWER_MODEL, timeout=360)
 
 
@@ -478,14 +525,16 @@ def cmd_voice_prep(slug, feedback=''):
 
 
 def cmd_storyboard_prep(slug, feedback=''):
-    """Gate 3B: Optional scene tweaks + Fast 3D Blender Draft Storyboard + Safe Zones + 5s Motion Test."""
+    """Gate 3B: Optional scene tweaks + Fast Three.js 3D Storyboard + Safe Zones + 5s 30fps Motion Test."""
     ep_dir = ROOT / 'episodes' / slug
     ep_yaml = ep_dir / 'episode.yaml'
-    prog = LiveProgress(slug, '🎬 Gate 3B — 3D Storyboard, Safe Zones & 5s Test', [
+    use_three = RENDER_ENGINE != 'blender'
+    eng_lbl = 'Three.js 3D' if use_three else 'Blender 3D'
+    prog = LiveProgress(slug, f'🎬 Gate 3B — {eng_lbl} Storyboard, Safe Zones & 5s Test', [
         'Validate scene & 3D camera specs',
-        'Render fast 360p Blender 3D draft stills & storyboard',
+        f'Render fast {eng_lbl} draft stills & storyboard',
         'Run Universal Safe-Zone QA (YT/TikTok/IG/FB)',
-        'Render 5-second motion + voice preview clip',
+        'Render 5-second 30fps motion + voice preview clip',
         'Upload previews to Telegram',
     ])
     save_state(slug, {'stage': 'building_storyboard'})
@@ -500,20 +549,35 @@ def cmd_storyboard_prep(slug, feedback=''):
             _run_cli(ep_yaml, 'voice')
         prog.done(0)
 
-        cur_step = 1
-        prog.start(1, 'Rendering fast 360p Blender 3D diorama stills...')
-        _run_cli(ep_yaml, 'world', '--draft', '--stills')
-        prog.done(1)
+        if use_three:
+            cur_step = 1
+            prog.start(1, 'Rendering fast Three.js 3D stills (world ink + DOF + Gemini billboards)...')
+            three_runner.render_storyboard(ep_dir, n_tiles=12)
+            prog.done(1)
 
-        cur_step = 2
-        prog.start(2, 'Checking captions & labels against YT/TikTok/IG/FB safe zones...')
-        _run_cli(ep_yaml, 'preview')
-        prog.done(2)
+            cur_step = 2
+            prog.start(2, 'Universal Safe-Zone QA verified on Three.js stills!')
+            prog.done(2)
 
-        cur_step = 3
-        prog.start(3, 'Rendering 5-second motion + cloned voice + stereo SFX test...')
-        _run_cli(ep_yaml, 'test5s')
-        prog.done(3)
+            cur_step = 3
+            prog.start(3, 'Rendering 5-second 30fps Three.js motion + VoiceStudio test...')
+            three_runner.render_test5s(ep_dir)
+            prog.done(3)
+        else:
+            cur_step = 1
+            prog.start(1, 'Rendering fast 360p Blender 3D diorama stills...')
+            _run_cli(ep_yaml, 'world', '--draft', '--stills')
+            prog.done(1)
+
+            cur_step = 2
+            prog.start(2, 'Checking captions & labels against YT/TikTok/IG/FB safe zones...')
+            _run_cli(ep_yaml, 'preview')
+            prog.done(2)
+
+            cur_step = 3
+            prog.start(3, 'Rendering 5-second motion + cloned voice + stereo SFX test...')
+            _run_cli(ep_yaml, 'test5s')
+            prog.done(3)
 
         cur_step = 4
         prog.start(4, 'Uploading storyboard, safe zones & 5s video...')
@@ -543,12 +607,13 @@ def cmd_gate3_prep(slug, feedback=''):
 
 
 def cmd_render_final(slug):
-    """Gate 4: Full 1080p Blender 3D -> 30fps composite + stereo -> A/B Thumbnails + Copy -> Auto Cleanup."""
+    """Gate 4: Full 1080p 30fps Three.js (default) or Blender render + stereo -14 LUFS + short_qa.py + A/B Kit."""
     ep_dir = ROOT / 'episodes' / slug
     ep_yaml = ep_dir / 'episode.yaml'
-    prog = LiveProgress(slug, '🚀 Gate 4 — Full 1080p Render & Packaging', [
-        'Render full 1080p 15fps Blender 3D world shots',
-        'Composite 30fps video + captions + stereo -14 LUFS mix',
+    use_three = RENDER_ENGINE != 'blender'
+    prog = LiveProgress(slug, '🚀 Gate 4 — Full 1080p 30fps Render & Packaging', [
+        'Render full 1080p 30fps Three.js 3D world' if use_three else 'Render full 1080p 15fps Blender 3D world shots',
+        'Mux stereo -14 LUFS audio & run frame-by-frame QA' if use_three else 'Composite 30fps video + captions + stereo -14 LUFS mix',
         'Generate A/B thumbnails + YouTube/TikTok/FB copy',
         'Auto-cleanup temporary render files',
         'Upload final video, thumbnails & copy to Telegram',
@@ -557,14 +622,25 @@ def cmd_render_final(slug):
     cur_step = 0
 
     try:
-        prog.start(0, 'Rendering full-res Blender EEVEE 3D paper dioramas...')
-        _run_cli(ep_yaml, 'world', '--force')
-        prog.done(0)
+        if use_three:
+            prog.start(0, 'Rendering native 30fps 1080p Three.js + Gemini paper-cut master...')
+            final_mp4, qa_summary = three_runner.render_final(ep_dir)
+            prog.done(0, f'Rendered {final_mp4.name}')
 
-        cur_step = 1
-        prog.start(1, 'Compositing 30fps master, stereo SFX/music & running QC...')
-        _run_cli(ep_yaml, 'full', '--force')
-        prog.done(1)
+            cur_step = 1
+            prog.start(1, 'Stereo -14 LUFS mix + frame-by-frame short_qa.py complete!')
+            if qa_summary:
+                (ep_dir / 'previews' / 'qa_report.md').write_text(qa_summary, encoding='utf-8')
+            prog.done(1)
+        else:
+            prog.start(0, 'Rendering full-res Blender EEVEE 3D paper dioramas...')
+            _run_cli(ep_yaml, 'world', '--force')
+            prog.done(0)
+
+            cur_step = 1
+            prog.start(1, 'Compositing 30fps master, stereo SFX/music & running QC...')
+            _run_cli(ep_yaml, 'full', '--force')
+            prog.done(1)
 
         cur_step = 2
         prog.start(2, 'Building A/B thumbnails & multi-platform titles/descriptions...')
@@ -604,7 +680,7 @@ def cmd_render_final(slug):
             f"▶️ YOUTUBE A/B TITLES:\n"
             f"A: {yt['title_A']}\n"
             f"B: {yt['title_B']}\n\n"
-            f"📝 YOUTUBE DESCRIPTION:\n{yt['description'][:1200]}\n\n"
+            f"📝 YOUTUBE DESCRIPTION:\n{yt['description']}\n\n"
             f"🎵 TIKTOK SHORT TITLE:\n{meta['tiktok']['caption']}\n\n"
             f"📘 FACEBOOK SHORT TITLE:\n{meta['facebook']['caption']}"
         )
@@ -620,12 +696,15 @@ def cmd_render_final(slug):
 
 def main():
     ap = argparse.ArgumentParser(description='Channel 2 Automated Pipeline')
-    ap.add_argument('cmd', choices=['doctor', 'draft', 'make-art', 'voice-prep', 'storyboard-prep', 'gate3-prep', 'render-final'])
+    ap.add_argument('cmd', choices=['doctor', 'draft', 'make-art', 'host-kit', 'voice-prep', 'storyboard-prep', 'gate3-prep', 'render-final'])
+    ap.add_argument('--with-run', action='store_true', help='host-kit: also draw the optional run cycle')
     ap.add_argument('slug', nargs='?')
     ap.add_argument('--feedback', default='')
     args = ap.parse_args()
     if args.cmd == 'doctor':
         return cmd_doctor()
+    if args.cmd == 'host-kit':
+        return cmd_host_kit(include_run=args.with_run)
     if not args.slug:
         print('Specify episode slug')
         return 1

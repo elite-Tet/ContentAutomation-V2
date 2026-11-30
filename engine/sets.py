@@ -305,11 +305,40 @@ def build_station(set_name, cache_dir, x=0.0, palette='midnight_gold', time_of_d
             dict(png=road_p, w=110.0, h=7.0, x=x, y=2.5, z=FLOOR_Z + 0.01, tilt=-90, bump=0.06),
             dict(png=walk_p, w=110.0, h=14.0, x=x, y=9.5, z=FLOOR_Z, tilt=-90, bump=0.04),
         ]
+        # Real 3D Blender miniature street geometry (raised 3D kerbs, 3D extruded buildings, lampposts, trees & drifting clouds!)
+        meshes = [
+            # Raised near sidewalk + crisp beveled kerb lip along y=2.45
+            dict(kind='box', x=x, y=-4.8, z=FLOOR_Z - 0.14, w=110.0, d=14.4, h=0.18, color='#CEC6B4' if is_day else '#525874', bevel=0.03),
+            dict(kind='box', x=x, y=2.45, z=FLOOR_Z - 0.10, w=110.0, d=0.28, h=0.16, color='#E4DDD0' if is_day else '#727A9A', bevel=0.025),
+            # Raised far sidewalk + far kerb along y=9.55
+            dict(kind='box', x=x, y=13.8, z=FLOOR_Z - 0.14, w=110.0, d=8.4, h=0.18, color='#CEC6B4' if is_day else '#525874', bevel=0.03),
+            dict(kind='box', x=x, y=9.55, z=FLOOR_Z - 0.10, w=110.0, d=0.28, h=0.16, color='#E4DDD0' if is_day else '#727A9A', bevel=0.025),
+            # Real 3D miniature paper buildings flanking both sides of the hero street slot (casts real 3D shadows!)
+            dict(kind='building', x=x - 16.5, y=15.0, z=FLOOR_Z, w=5.6, d=4.8, h=9.5,  color='#D9CBB4' if is_day else '#313B5C', roof_color='#6E584D', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x - 10.2, y=16.0, z=FLOOR_Z, w=5.2, d=4.6, h=11.5, color='#C6B79E' if is_day else '#262F4D', roof_color='#5A4C46', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x - 4.6,  y=15.2, z=FLOOR_Z, w=4.6, d=4.4, h=8.2,  color='#DDD2BD' if is_day else '#374266', roof_color='#7C5A4A', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x + 8.6,  y=15.2, z=FLOOR_Z, w=5.0, d=4.6, h=10.2, color='#CFC1AA' if is_day else '#2E3756', roof_color='#63534A', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x + 14.4, y=16.2, z=FLOOR_Z, w=5.4, d=4.8, h=8.6,  color='#DED3BF' if is_day else '#394469', roof_color='#74584C', window_emit=0.18 if is_day else 1.4),
+            # 3D street lampposts lining the near kerb (authentic foreground depth & shadows)
+            dict(kind='lamp', x=x - 6.8, y=2.15, z=FLOOR_Z, h=4.4, emit=0.6 if is_day else 2.4),
+            dict(kind='lamp', x=x + 5.8, y=2.15, z=FLOOR_Z, h=4.4, emit=0.6 if is_day else 2.4),
+            dict(kind='lamp', x=x + 12.2, y=2.15, z=FLOOR_Z, h=4.4, emit=0.6 if is_day else 2.4),
+            # 3D layered paper-cut street trees (far sidewalk & foreground wing)
+            dict(kind='tree', x=x - 13.4, y=10.6, z=FLOOR_Z, h=4.8, color='#5B8C5A' if is_day else '#28473F'),
+            dict(kind='tree', x=x + 11.4, y=10.6, z=FLOOR_Z, h=4.6, color='#669862' if is_day else '#2E5248'),
+        ]
+        if is_day:
+            meshes += [
+                # Drifting 3D matte cardstock clouds across the bright sky (environmental animation!)
+                dict(kind='cloud', x=x - 10.0, y=30.0, z=15.0, scale=1.7, drift_x=0.35),
+                dict(kind='cloud', x=x + 4.0,  y=34.0, z=18.5, scale=2.1, drift_x=0.25),
+                dict(kind='cloud', x=x + 18.0, y=32.0, z=14.0, scale=1.6, drift_x=0.30),
+            ]
         lights += [
             dict(type='AREA', at=[x + 4.0, -6.0, 14.0], aim=[x, 8.0, 2.0], energy=(2400 if is_day else 900) * light_scale, color=p_use['light'], size=14.0),
             dict(type='AREA', at=[x - 8.0, -4.0, 6.0], aim=[x, 4.0, 0.5], energy=(900 if is_day else 380) * light_scale, color='#FFFFFF' if is_day else p['accent'], size=9.0),
         ]
-        return dict(cards=cards, lights=lights, world=p_use['world'], world_strength=1.15 if is_day else 0.65)
+        return dict(cards=cards, lights=lights, meshes=meshes, world=p_use['world'], world_strength=1.15 if is_day else 0.65)
 
     elif set_name == 'hills':
         sky_p = _cached_piece(cache_dir, f'{tag}_sky', lambda: _draw_sky(p, stars=80 if time_of_day == 'night' else 0))

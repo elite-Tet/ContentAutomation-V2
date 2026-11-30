@@ -71,10 +71,36 @@ def parse_marks(text):
     return ''.join(out), marks
 
 
+# Leading plain-language delivery note, e.g. "[calm, curious, slightly slower] So here's the thing."
+# (Master Blueprint Stage 1). It is NEVER spoken or captioned: it becomes the line's `delivery` (VoiceStudio
+# instruct) and carries forward to following lines until the next note or an explicit per-line `delivery:`.
+_DELIVERY_WORDS = (
+    'calm', 'curious', 'slow', 'slower', 'fast', 'quick', 'quicker', 'soft', 'warm', 'dry', 'deadpan', 'whisper',
+    'excited', 'surprised', 'shocked', 'playful', 'serious', 'suspense', 'lower', 'leaned', 'tense', 'urgent',
+    'amused', 'sarcastic', 'awe', 'wonder', 'gentle', 'confident', 'energetic', 'punchy', 'measured', 'pause',
+    'understated', 'teasing', 'grim', 'hushed', 'bright', 'mock', 'flat', 'beat', 'tone', 'delivery',
+)
+_LEAD_NOTE = re.compile(r'^\s*\[([^\[\]=!*~^][^\[\]=]*)\]\s*')
+
+
+def split_delivery(raw):
+    """Return (delivery_note or '', text_without_note)."""
+    m = _LEAD_NOTE.match(raw or '')
+    if not m:
+        return '', raw
+    note = m.group(1).strip()
+    rest = raw[m.end():]
+    words = re.findall(r'[a-z]+', note.lower())
+    if rest.strip() and (',' in note or any(w in _DELIVERY_WORDS for w in words)):
+        return note, rest
+    return '', raw
+
+
 def lines_text(cfg):
     out = []
     for ln in cfg.get('lines') or []:
         raw = ln if isinstance(ln, str) else ln['text']
+        _, raw = split_delivery(raw)
         clean, _ = parse_marks(raw)
         out.append(clean)
     return out
@@ -85,13 +111,29 @@ def voice_args(cfg):
     v = dict(ch_v)
     v.update(cfg.get('voice') or {})
     gaps, opts = {}, {}
+    carry_note = ''
     for i, ln in enumerate(cfg.get('lines') or [], 1):
+        note, _ = split_delivery(ln if isinstance(ln, str) else ln.get('text', ''))
+        if note:
+            carry_note = note
+        has_own = isinstance(ln, dict) and (ln.get('delivery') or ln.get('instruct'))
+        if carry_note and not has_own:
+            opts.setdefault(i, {})['delivery'] = carry_note
         if isinstance(ln, dict):
             if 'gap' in ln:
                 gaps[i] = float(ln['gap'])
-            o = {k: ln[k] for k in ('voice', 'rate', 'pitch', 'instruct', 'speed', 'seed', 'engine_id', 'chunk_pause', 'chunks', 'provider') if k in ln}
+            o = {
+                k: ln[k]
+                for k in (
+                    'voice', 'rate', 'pitch', 'instruct', 'delivery', 'speak',
+                    'speed', 'seed', 'engine_id', 'chunk_pause', 'chunks', 'provider',
+                )
+                if k in ln
+            }
             if o:
-                opts[i] = o
+                opts.setdefault(i, {}).update(o)
+    pronunciations = dict(v.get('pronunciations') or {})
+    pronunciations.update(cfg.get('pronunciations') or {})
     return dict(
         provider=v.get('provider', 'edge'),
         voice=v.get('name', 'en-US-BrianNeural'),
@@ -101,11 +143,13 @@ def voice_args(cfg):
         speed=v.get('speed'),
         seed=v.get('seed'),
         engine_id=v.get('engine_id'),
-        gap=float(v.get('gap', 0.16)),
-        lead=float(v.get('lead', 0.20)),
-        tail=float(v.get('tail', 0.20)),
+        gap=float(v.get('gap', 0.14)),
+        lead=float(v.get('lead', 0.15)),
+        tail=float(v.get('tail', 0.15)),
+        chunk_pause=float(v.get('chunk_pause', 0.22)),
         gaps=gaps,
         opts=opts,
+        pronunciations=pronunciations,
     )
 
 
@@ -213,6 +257,7 @@ def _mark_events(cfg, line_nums):
     for n in line_nums:
         ln = cfg['lines'][n - 1]
         raw = ln if isinstance(ln, str) else ln['text']
+        _, raw = split_delivery(raw)
         _, marks = parse_marks(raw)
         for mk in marks:
             ref = f"{n}:{mk['word']}" + (f"#{mk['nth'] + 1}" if mk['nth'] else '') + '-0.05'

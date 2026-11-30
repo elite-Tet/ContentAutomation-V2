@@ -10,3 +10,8 @@ episodes/*/mix.wav
 episodes/*/previews/draft*
 episodes/*/publish/*.mp4
 *.blend1
+
+# Three.js studio (generated)
+studio3d/node_modules/
+studio3d/out/
+studio3d/public/ep/

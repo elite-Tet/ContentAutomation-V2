@@ -31,7 +31,7 @@ voice:
   instruct: ""                       # Leave empty so VoiceStudio uses the saved voice profile directly
   fallback_provider: "edge"
   fallback_name: "en-US-BrianNeural"
-  secondary_voice: "en-US-AvaNeural" # Optional second voice for quotes/dialogues
+  secondary_voice: ""                # Disabled: ALWAYS use only ONE locked voice (Storyteller US)
   speed: 1.05                        # Crisp, natural documentary storytelling pace
   rate: "+5%"
   pitch: "+0Hz"

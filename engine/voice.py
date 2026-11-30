@@ -53,8 +53,8 @@ def _rate_to_speed(rate):
         return 1.15
 
 
-def _compress_pauses(x, thr=0.008, max_silence_s=0.22, keep_s=0.10):
-    """Tighten awkward dead-air gaps inside cloned voice lines so narration flows smoothly & punchily."""
+def _compress_pauses(x, thr=0.008, max_silence_s=0.42, keep_s=0.20):
+    """Tighten excessive AI dead-air gaps (>0.42s) while preserving natural human breaths & dramatic '...' beats."""
     if len(x) < int(0.4 * SR):
         return x
     win = int(0.02 * SR)
@@ -341,29 +341,45 @@ def _normalize_rms(x, target_rms=0.14):
     return out.astype(np.float32)
 
 
-def _say(text, path, provider, voice, rate, pitch, instruct='', speed=None, seed=None, engine_id=None):
+def _apply_pronunciations(text, pronunciations):
+    """Replace tricky names/acronyms/terms with phonetic spellings for TTS while keeping display text clean."""
+    if not pronunciations:
+        return text
+    spoken = text
+    for term, phonetic in sorted(pronunciations.items(), key=lambda kv: -len(str(kv[0]))):
+        term_s = str(term).strip()
+        phon_s = str(phonetic).strip()
+        if not term_s or not phon_s:
+            continue
+        pattern = r'\b' + re.escape(term_s) + r'\b' if term_s[0].isalnum() and term_s[-1].isalnum() else re.escape(term_s)
+        spoken = re.sub(pattern, phon_s, spoken, flags=re.IGNORECASE)
+    return spoken
+
+
+def _say(text, path, provider, voice, rate, pitch, instruct='', speed=None, seed=None, engine_id=None, speak_text=None):
     actual_path = path
     native_words = []
+    tts_input = (speak_text or text).strip()
     if provider == 'mock':
-        actual_path, native_words = _tts_mock(text, path)
+        actual_path, native_words = _tts_mock(tts_input, path)
     elif provider == 'voicestudio':
         actual_path, native_words = _tts_voicestudio(
-            text, path, voice, rate=rate, instruct=instruct, speed=speed, seed=seed, engine_id=engine_id,
+            tts_input, path, voice, rate=rate, instruct=instruct, speed=speed, seed=seed, engine_id=engine_id,
         )
     elif provider == 'elevenlabs':
-        native_words = _tts_elevenlabs(text, path, voice)
+        native_words = _tts_elevenlabs(tts_input, path, voice)
     elif provider == 'openai':
-        native_words = _tts_openai(text, path, voice)
+        native_words = _tts_openai(tts_input, path, voice)
     else:
-        native_words = _tts_edge(text, path, voice, rate, pitch)
+        native_words = _tts_edge(tts_input, path, voice, rate, pitch)
 
     x = load_audio_mono(actual_path)
     a, b = _trim(x)
     x = x[a:b]
 
-    # For VoiceStudio / ElevenLabs / OpenAI: compress awkward internal dead pauses & re-align on final audio!
+    # For VoiceStudio / ElevenLabs / OpenAI: trim only unnatural long dead-air (>0.42s), keeping natural human pauses!
     if provider != 'edge' and provider != 'mock':
-        x = _compress_pauses(x, max_silence_s=0.22, keep_s=0.10)
+        x = _compress_pauses(x, max_silence_s=0.42, keep_s=0.20)
         x = _normalize_rms(x)
         clean_wav = os.path.splitext(actual_path)[0] + '_clean.wav'
         save_wav(clean_wav, x)
@@ -394,11 +410,20 @@ def _say(text, path, provider, voice, rate, pitch, instruct='', speed=None, seed
 
 
 def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAULT_RATE,
-               pitch=DEFAULT_PITCH, gap=0.08, lead=0.15, tail=0.15, gaps=None, opts=None,
-               chunk_pause=0.10, instruct='', speed=None, seed=None, engine_id=None):
-    """Generate per-line clips, joined 48kHz voice.wav, and exact word-level timings.json."""
+               pitch=DEFAULT_PITCH, gap=0.14, lead=0.15, tail=0.15, gaps=None, opts=None,
+               chunk_pause=0.22, instruct='', speed=None, seed=None, engine_id=None,
+               pronunciations=None, ellipsis_pause=0.34):
+    """Generate per-line clips, joined 48kHz voice.wav, and exact word-level timings.json.
+
+    Supports natural conversational pacing:
+    - `|` splits a line into rhythmic beats with `chunk_pause` (default 0.22s)
+    - `...` inside a line adds a natural dramatic beat (~0.28s) if not already split
+    - `delivery` / `instruct` per-line directs VoiceStudio emotion/tone cleanly
+    - `pronunciations` maps tricky words/acronyms -> phonetic TTS spellings while keeping clean caption text
+    """
     os.makedirs(out_dir, exist_ok=True)
     gaps, opts = gaps or {}, opts or {}
+    pronunciations = pronunciations or {}
     out, chunks = [], [np.zeros(int(lead * SR), np.float32)]
     cursor = lead
     ext = '.wav' if provider in ('voicestudio', 'mock') else '.mp3'
@@ -409,22 +434,45 @@ def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAUL
             instruct=instruct, speed=speed, seed=seed, engine_id=engine_id,
             chunk_pause=chunk_pause, chunks={},
         )
-        base_o.update(opts.get(i, {}))
-        parts = [p.strip() for p in raw.split('|') if p.strip()]
+        line_opt = dict(opts.get(i, {}))
+        # Accept `delivery` (plain-language [delivery note] from Master Blueprint) as alias for `instruct`
+        if 'delivery' in line_opt and not line_opt.get('instruct'):
+            line_opt['instruct'] = line_opt.pop('delivery')
+        base_o.update(line_opt)
+        # `|` = crisp beat (chunk_pause); `...` mid-line = longer human beat (>= ellipsis_pause). Both are real
+        # silences inserted AFTER dead-air compression, so they survive and the voice gets room to breathe.
+        raw = raw.replace('\u2026', '...')
+        parts, part_pause, part_pipe = [], [], []
+        for pi, seg in enumerate(s.strip() for s in raw.split('|')):
+            if not seg:
+                continue
+            subs = [x.strip() for x in re.split(r'(?<=\.\.\.)\s+(?=\S)', seg) if x.strip()]
+            for si, sub in enumerate(subs):
+                parts.append(sub)
+                part_pipe.append(pi)
+                part_pause.append(None if si == 0 else max(float(base_o.get('chunk_pause', chunk_pause)), ellipsis_pause))
+        if not parts:
+            parts, part_pause, part_pipe = [raw.strip() or '...'], [None], [0]
         text = ' '.join(parts)
         path = os.path.join(out_dir, f'line{i:02d}{ext}')
         xs, gw, t = [], [], 0.0
         for k, part in enumerate(parts):
             p = path if len(parts) == 1 else os.path.join(out_dir, f'line{i:02d}{chr(97 + k)}{ext}')
-            co = dict(base_o, **(base_o['chunks'].get(k) or {}))
+            co = dict(base_o, **(base_o['chunks'].get(part_pipe[k]) or {}))
+            if 'delivery' in co and not co.get('instruct'):
+                co['instruct'] = co['delivery']
+            speak_part = co.get('speak') or _apply_pronunciations(part, pronunciations)
             x, ws = _say(
                 part, p, co['provider'], co['voice'], co['rate'], co['pitch'],
                 instruct=co.get('instruct', ''), speed=co.get('speed'),
                 seed=co.get('seed'), engine_id=co.get('engine_id'),
+                speak_text=speak_part,
             )
             if k:
-                xs.append(np.zeros(int(base_o['chunk_pause'] * SR), np.float32))
-                t += base_o['chunk_pause']
+                dflt = part_pause[k] if part_pause[k] is not None else base_o['chunk_pause']
+                pause_k = float(co.get('pause_before', dflt)) if part_pause[k] is None else float(dflt)
+                xs.append(np.zeros(int(pause_k * SR), np.float32))
+                t += pause_k
             gw += [
                 dict(w=w['w'], start=round(cursor + t + w['start'], 3), end=round(cursor + t + w['end'], 3))
                 for w in ws
@@ -438,7 +486,9 @@ def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAUL
             start=round(cursor, 3), end=round(cursor + dur, 3), dur=round(dur, 3), words=gw,
         ))
         chunks.append(x)
-        pause = gap + float(gaps.get(i, 0.0))
+        # Slightly longer breath after "..." or "?" endings if no explicit gap override was set
+        natural_extra = 0.08 if (text.endswith('...') or text.endswith('…') or text.endswith('?')) and i not in gaps else 0.0
+        pause = gap + float(gaps.get(i, 0.0)) + natural_extra
         chunks.append(np.zeros(int(pause * SR), np.float32))
         cursor += dur + pause
 

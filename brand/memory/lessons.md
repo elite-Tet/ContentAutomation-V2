@@ -17,3 +17,18 @@
 - User feedback (2026-11-29): Add playful engagement bait in scripts — expressive tone shifts (`WHAAT?!`), dry modern meme lines, subtle intentional miswording/slips that spark comments, and a comment question near the payoff.
 - User feedback (2026-11-29): Prop synergy & curb placement — match camera perspective across all props in an episode (clean side-profile cars parked neatly curbside at y=2.6..3.0, NEVER floating mid-road; avoid flat cartoon starburst cards for light beams — use real 3D Blender `tubes:` + matching palettes).
 - User feedback (2026-11-29): The voice is a bit too fast there no pause or room to breath
+- User feedback (2026-11-29): Change the building prop
+- User feedback (2026-11-29): Use only one voice for every video
+- User feedback (2026-11-29): can you make the youtube description shorter also include # too
+- User feedback (2026-11-29): Use only one voice please
+- User feedback (2026-11-29): Why does the voice all different use only one voice
+- User feedback (2026-11-29): can you video redo the car prop because they are legs coming out of a car
+- Voice lock (2026-11-30): ALWAYS use ONLY ONE locked voice (`voicestudio` `"Storyteller US"`) for every line of every Channel 2 video — never use secondary voices or switch voices mid-video.
+- Character motion & poses (2026-11-30): NEVER bounce characters or props (`bobAmp: 0`, smooth non-bouncy entrances); generate 5-6 expressive Fright-style character poses per episode so acting comes from pose/expression swaps.
+- User feedback (2026-11-30): why don't i see any character
+- User feedback (2026-11-30): there no character i only see the background
+- User feedback (2026-11-30): characters vanishing (background only) — fixed for good: baked ink outline, gap-free `show:` healing, loud bad-time-ref warnings, per-character sight-line culling, and a mask-render gate that auto-reframes or stops before sending an empty storyboard.
+- User feedback (2026-11-30): props must be real-world scale vs the 1.70 m narrator (tree taller than him!) — engine now enforces trees ≥6 m, redwoods ≥9 m, rockets ≥7 m, buildings ≥7 m, humans 1.55–1.85 m.
+- User feedback (2026-11-30): add an ink-like outline around every character/prop after placing them (baked `_ink.png`, matches the 3D world's ink lines).
+- User feedback (2026-11-30): use the Master Blueprint — natural spoken script with `[delivery notes]` + `...`/`|` pauses, 4x2 8-frame narrator sprite kit (`brand/sprite_kit.md`, reused from `assets/cast/host/`), narrator walks to and reacts to everything the narration names.
+- User feedback (2026-11-30): YouTube description must be short (hook, teaser, question, 1 source, 5 hashtags, ~250 chars).

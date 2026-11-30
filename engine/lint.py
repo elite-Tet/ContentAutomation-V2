@@ -6,7 +6,7 @@ from . import spec
 
 TOP_KEYS = {
     'title', 'format', 'width', 'height', 'fps', 'unit', 'loop', 'push',
-    'voice', 'captions', 'music', 'cast', 'images', 'lines', 'scenes', 'clips', 'world',
+    'voice', 'pronunciations', 'captions', 'music', 'cast', 'images', 'lines', 'scenes', 'clips', 'world',
 }
 SCENE_KEYS = {
     'name', 'lines', 'bg', 'fallback', 'push', 'busy', 'transition', 'tdur',
@@ -85,10 +85,44 @@ def lint_episode(yaml_path):
                         p = spec.resolve_asset(fp, ep_dir)
                         if not p or not os.path.exists(p):
                             errors.append(f'world.yaml card {cid}: missing frame PNG {fp!r}')
+                elif card.get('sprite_sets') or card.get('spriteSets'):
+                    ssets = card.get('sprite_sets') or card.get('spriteSets') or {}
+                    for sk, sframes in ssets.items():
+                        if isinstance(sframes, list):
+                            for fp in sframes:
+                                p = spec.resolve_asset(fp, ep_dir)
+                                if not p or not os.path.exists(p):
+                                    errors.append(f'world.yaml card {cid}.{sk}: missing sprite PNG {fp!r}')
                 else:
                     p = spec.resolve_asset(card.get('png'), ep_dir)
                     if card.get('png') and (not p or not os.path.exists(p)):
                         errors.append(f"world.yaml card {cid}: missing PNG {card.get('png')!r}")
+
+            # Real-world scale guardrails: human ~1.7m, trees/rockets/buildings must tower over characters!
+            char_heights = [
+                float(c.get('h', 1.7))
+                for c in cards
+                if any(k in str(c.get('id', '')).lower() for k in ('char', 'host', 'narrator', 'actor', 'clone'))
+            ]
+            ref_char_h = (sum(char_heights) / len(char_heights)) if char_heights else 1.70
+            for c in cards:
+                cid_l = str(c.get('id', '')).lower()
+                ch = float(c.get('h', 1.7))
+                if any(k in cid_l for k in ('char', 'host', 'narrator', 'actor')) and ch > 2.05:
+                    warnings.append(
+                        f"world.yaml card {c.get('id')}: human character h={ch:.2f}m is too tall (keep 1.60-1.85m so trees/props tower over them!)."
+                    )
+                if any(k in cid_l for k in ('tree', 'redwood', 'pine', 'oak', 'rocket', 'tower', 'skyscraper')) and ch < ref_char_h * 2.2:
+                    warnings.append(
+                        f"world.yaml card {c.get('id')}: tall prop h={ch:.2f}m looks too small next to character ({ref_char_h:.2f}m) — make it >= {ref_char_h * 2.5:.1f}m!"
+                    )
+            for m in wcfg.get('meshes') or []:
+                if str(m.get('kind', '')).lower() == 'tree':
+                    mh = float(m.get('h', (m.get('size') or [3, 6, 3])[1]))
+                    if 2.0 <= mh < ref_char_h * 2.5:
+                        warnings.append(
+                            f"world.yaml 3D tree {m.get('id', '?')}: h={mh:.1f}m is too short next to character ({ref_char_h:.2f}m) — use h >= 5.5m."
+                        )
             # Guardrail 1: detect empty stations/shots with zero hero cards nearby
             for sh in shots:
                 sid = sh.get('id', '?')

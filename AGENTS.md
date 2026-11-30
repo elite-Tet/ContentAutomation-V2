@@ -3,7 +3,7 @@
 Workspace for producing narrated, paper-cut **2.5D / 3D World** explainer and mini-documentary videos in both **Long-Form (16:9 1080p)** and **Short-Form (9:16 1080×1920)** for YouTube, TikTok, Instagram Reels, and Facebook Reels.
 
 ## Before Every Episode
-1. Read `brand/channel.yaml`, `brand/show_bible.md`, `brand/hook_playbook.md`, `brand/directing_playbook.md`, `brand/proof_checklist.md`, and `brand/memory/lessons.md`.
+1. Read `brand/channel.yaml`, `brand/director_master_prompt.md`, `brand/show_bible.md`, `brand/hook_playbook.md`, `brand/directing_playbook.md`, `brand/proof_checklist.md`, and `brand/memory/lessons.md`.
 2. Read `brand/visual_style.md` or `brand/art_prompts.md` whenever generating new art or building a 3D set.
 3. Follow the Antigravity skills under `.agents/skills/`:
    - `make-video` — full end-to-end production workflow

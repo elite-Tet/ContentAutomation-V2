@@ -111,8 +111,8 @@ def render_world(yaml_path, draft=False, stills=False, force=False, format_overr
     sets_cache = os.path.join(ep_dir, 'bgr', '_sets')
     rim_cache = os.path.join(ep_dir, 'bgr', '_rims')
 
-    # Build all stations
-    all_cards, all_lights = [], []
+    # Build all stations (cards, lights, AND real 3D miniature meshes)
+    all_cards, all_lights, all_meshes = [], [], []
     world_hex = '#111626'
     world_strength = 0.7
     for idx, st in enumerate(wcfg.get('stations') or []):
@@ -126,6 +126,7 @@ def render_world(yaml_path, draft=False, stills=False, force=False, format_overr
         )
         all_cards += built['cards']
         all_lights += built['lights']
+        all_meshes += list(built.get('meshes') or [])
         if idx == 0:
             world_hex = built['world']
             world_strength = built['world_strength']
@@ -199,6 +200,9 @@ def render_world(yaml_path, draft=False, stills=False, force=False, format_overr
                     bob=float(c.get('bob', 0.0)),
                     phase=float(c.get('phase', 0.0)),
                     linear=bool(c.get('linear', False)),
+                    thickness=float(c.get('thickness', 0.015 if abs(float(c.get('tilt', 0.0))) < 45 else 0.0)),
+                    enter=str(c.get('enter', '') or ''),
+                    enter_frames=int(c.get('enter_frames', 8)),
                 )
                 if cycle_len > 1:
                     cd['cycle_len'] = cycle_len
@@ -240,12 +244,27 @@ def render_world(yaml_path, draft=False, stills=False, force=False, format_overr
                 emit=float(tg.get('emit', 0.35)),
                 bump=0.01,
                 shadow=False,
+                thickness=0.012,
+                enter=str(tg.get('enter', 'pop') or 'pop'),
+                enter_frames=int(tg.get('enter_frames', 7)),
             )
             if show_pair:
                 td['show'] = show_pair
             if tg.get('move'):
                 td['move'] = [[_frame_for_ref(k[0], timings, t0, fps), k[1]] for k in tg['move']]
             shot_cards.append(td)
+
+        # Resolve custom 3D Blender meshes (`meshes:` — curved towers, 3D buildings, boxes, lampposts, clouds)
+        shot_meshes = list(all_meshes)
+        for m in wcfg.get('meshes') or []:
+            mc = dict(m)
+            if mc.get('show'):
+                fa = _frame_for_ref(mc['show'][0], timings, t0, fps)
+                fb = _frame_for_ref(mc['show'][1], timings, t0, fps)
+                if fb < 1 or fa > n_frames:
+                    continue
+                mc['show'] = [max(1, fa), min(n_frames, fb)]
+            shot_meshes.append(mc)
 
         cam_key = f"cam_{'9x16' if fmt == 'short' else '16x9'}"
         if cam_key in sh:
@@ -260,10 +279,23 @@ def render_world(yaml_path, draft=False, stills=False, force=False, format_overr
                 for k in cam_cfg['path']
             ]
 
+        # Resolve 3D tubes (supporting optional voice time-ref `show: [t0, t1]`!)
+        shot_tubes = []
+        for tb in wcfg.get('tubes') or []:
+            tc = dict(tb)
+            if tc.get('show'):
+                fa = _frame_for_ref(tc['show'][0], timings, t0, fps)
+                fb = _frame_for_ref(tc['show'][1], timings, t0, fps)
+                if fb < 1 or fa > n_frames:
+                    continue
+                tc['show'] = [max(1, fa), min(n_frames, fb)]
+            shot_tubes.append(tc)
+
         shot_spec = dict(
             cards=shot_cards,
+            meshes=shot_meshes,
             lights=all_lights,
-            tubes=wcfg.get('tubes') or [],
+            tubes=shot_tubes,
             world=wcfg.get('world_color', world_hex),
             world_strength=float(wcfg.get('world_strength', world_strength)),
             cam=cam_cfg,

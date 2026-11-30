@@ -1,0 +1,82 @@
+[
+  {
+    "file": "host_turnaround.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": false,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Neutral standing pose, 8 views: front, front-3/4 right, side right, back-3/4 right, back, back-3/4 left, side left, front-3/4 left.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "host_walk_side.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": false,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Walk cycle, side view facing RIGHT: contact, down, passing, up, then the same four with the other leg. Relaxed stride.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "host_walk_front.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": false,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Walk cycle toward the camera (front view), same 8 key poses, slight shoulder sway.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "host_walk_back.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": false,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Walk cycle away from the camera (back view), same 8 key poses.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "host_idle_talk.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": false,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Talking/idle loop facing 3/4 front: breathe in, breathe out, open palms, point up, point to the side, hand on chin thinking, shrug, emphatic two-hand gesture.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "host_reactions.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": false,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Reactions: surprised jaw-drop, brake/stop pose, crouch (anticipation), small jump, land, wave, nod, deadpan facepalm.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "host_turn.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": false,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Turn while moving: front, 3/4, side, back, skid-stop, look-back over shoulder, push-off, first step.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "host_run_side.png",
+    "grid": "4x2",
+    "bg_hex": "#00C8E8",
+    "optional": true,
+    "prompt": "CHARACTER LOCK \u2014 \"the Narrator\": curious young-adult science storyteller, organic human proportions ~6.5 heads tall,\nslim build. Oval face, warm peach skin, bold natural dark-brown brows, friendly hazel eyes, small straight nose,\nsubtle warm smile. Tidy tousled dark-brown layered paper hair with a soft side fringe. Delicate ROUND\ntortoiseshell-brown glasses. Warm terracotta (#C8643C) matte-cardstock blazer with notched lapels and two flap\npockets, over a cream (#EFE3CC) knit-texture crew-neck sweater. Slate-navy (#2E3A55) straight trousers. Brown\n(#6B4430) lace-up paper boots. No hat, no bag, no jewellery unless the sheet asks for it. Style: theatrical miniature\ndiorama paper-cut \u2014 stacked matte cardstock layers, crisp hand-cut edges, soft micro-shadows between layers, paper\nfibre grain. NO black ink outlines, NO glossy 3D, NOT chibi.\n\nSHEET: Run cycle, side view facing RIGHT (only if a story needs running): contact, down, passing, up x2.\n\nTECHNICAL RULES: 4 columns x 2 rows = 8 equal cells, landscape sheet. ONE flat solid #00C8E8 background in every cell; no floor, no shadows, no text, labels, numbers, borders or cell lines. Same character size in every cell, feet on the same invisible ground line, centred with equal margins, nothing crossing a cell edge, full body visible. Looping cycle: frame 8 leads back to frame 1 (read left-to-right, top row then bottom row). Clear, slightly exaggerated stop-motion pose changes; opposite arm and leg swing.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  }
+]
