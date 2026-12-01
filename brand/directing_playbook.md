@@ -10,30 +10,26 @@
 
 ---
 
-## 2. Camera Angle Rotation (Never 2 Flat Eye-Level Shots in a Row!)
-Rotate deliberately across these **6 cinematic camera angles** in `world.yaml`:
-1. **Over-the-Shoulder (OTS):** Place a blurred foreground silhouette/shoulder at `y = -2.2` while the hero/prop speaks in midground (`y = 0.8`). Instant movie depth.
-2. **High-Angle / Bird's-Eye Top-Down:** Look down onto a desk, map, ledger, floor, or doorway (`cam z = 5..7`, `look z = -2.5`) for setups, clues, and reveals.
-3. **Cross-Section / Cutaway:** Split the frame into above/below or outside/inside (e.g., ground surface + underground chamber, ship deck + ocean depth) — powerhouse technique for **What-If & Science** explainers!
-4. **Spotlight Close-Up / Framing Vignette:** Tight lens (`42–50mm`) with dark vignette or window/porthole/doorway framing on a character's deadpan reaction or a key prop.
-5. **Wide Scale Reveal:** Pull back (`lens 24–28mm`) to show a tiny human/object beside a massive scale (giant wave, towering stack, entire town) — triggers instant "whoa" retention.
-6. **Gentle Push / Pull / Truck:** Keep the camera subtly alive in every shot; use **soft cross-dissolves** for time/dream/memory jumps and **crisp cuts** for punchlines or scale shocks.
+## 2. Reference-Video Kinetic Camera Language (Never Flat or Static!)
+Match the high-retention camera craft of `ref-to-study/` — hero characters/props should fill **50–70% of the vertical frame** with clear foreground/midground/background parallax, and EVERY shot must move purposefully:
+1. **Snap Push-In / Punch-In (`ease: snap`, lens `32 -> 48`):** Fast punchy ease-out push into a character's deadpan reaction or a key prop on the exact punchline word!
+2. **Parallax Orbit Arc (`arc_deg: 16..24` or `-16..-24`):** Swing the camera in a smooth 3D arc around the hero so foreground props/counters and background walls slide past each other with rich miniature depth.
+3. **Over-the-Shoulder (OTS) + Foreground Depth Prop:** Place a slightly blurred foreground shoulder/prop/railing at `y = -2.2` while the hero acts in midground (`y = 0.5`).
+4. **Dutch Tilt / Tension Roll (`roll: [-2.5, 2.0]` + `handheld: 0.04`):** Subtle organic handheld breathing on every shot, plus a slight `±2–3°` camera roll on shocking reveals, chaos, or tension beats.
+5. **Cross-Section / Cutaway + Crane Reveal:** Start high on an upper detail (satellite, glowing wire, window) and crane down to eye-level (`z = 2.0 -> 0.4`) into the character or flat tabletop prop (`tilt: -90`).
+6. **Whip-Pan / Multi-Beat `path:`:** Use 3–4 voice-synced keyframes (`path:`) with `ease: whip` or `snap` so the camera darts cleanly between two subjects mid-line instead of sitting still!
 
 ---
 
-## 3. Lighting & Color-Temperature Storytelling
-Shift lighting temperature between acts so the viewer feels the emotional turn even on mute:
-- **Setup / Normal World:** Warm parchment/amber indoor glow (`#FFE5B4`) or crisp daylight.
-- **Tension / Mystery / Night:** Deep midnight navy/indigo (`#161B2E` → `#243154`) with a single warm practical spotlight or moonlight beam.
-- **Twist / Climax:** High-contrast crimson or golden-amber rim light + subtle atmospheric dust motes.
-
----
-
-## 4. In-World Diegetic Props Over Floating Clutter
-- Prefer **in-world paper props with readable text** (a label on a jar/tin, a sign on a door, a headline on a newspaper, a brass gauge/counter) over slapping 4 floating UI banners on screen.
-- Keep captions **ultra-clean**: **1–2 words at a time**, crisp bold parchment + amber active highlight, centered in the lower-middle safe zone (`y = 0.69`), never covering faces.
-
----
-
-## 5. Deadpan Character Acting
-- Let **understated, deadpan human reactions** (slight eyebrow raise, calm half-smile, quiet stare while something absurd escalates behind them) carry the dry humor — never over-the-top cartoon mugging.
+## 5. Story-Matched Character Acting, 3D Science Models & Paper Tags (Channel 1 Spark → Mosquito Craft!)
+Borrow the exact craft from Channel 1's best videos (`circuit` [spark], `moon-phases`, `sky-blue-sunset`, `mosquito-dark`):
+- **One Cohesive Miniature 3D Film Set (`moon-follow` Real Depth Planes & 1:1 Scale!):**
+  Model street/outdoor prop placement directly on Channel 1's **`moon-follow`** real-world meter layout (NEVER cram cars/buildings together or shove small props in front of the lens!):
+  - **Sidewalk (`y = 0.5`):** Humans at true scale (`h = 1.8m`), pavement props (`h = 0.4–0.7m`).
+  - **Road (`y = 4.0..5.0`):** Parked cars at true scale (`h = 1.55–1.8m`, slightly shorter than a human — NEVER `h = 2.4m` at `y = -0.4`!).
+  - **Across the street (`y = 11.5..15.0`):** Shops/houses (`h = 5–9m`), Skyscrapers (`h = 20–26m` towering behind!).
+  - **Use 3D Camera Dolly/Zoom Instead of Faking Scale:** Dolly the camera IN close (`y = 1.2, lens = 48mm`) for car/detail close-ups, and pull OUT (`y = -6.5, lens = 26mm`) to reveal massive buildings towering overhead!
+- **Floating 3D In-World Paper Tags (`tags:`):** Float crisp cream paper tags (`• SUNBEAM`, `• CONCAVE GLASS`, `• FOCAL POINT`, `• 117°C`) directly above key objects in 3D space when explaining the science/mechanics, hiding them in reaction close-ups.
+- **Story-Matched Character Acting ONLY:** Character movement & poses MUST match the exact sentence being spoken (curious glance, pointing up at the sky/building, holding a magnifying glass/thermometer, leaning in, shocked reaction on impact, calm deadpan on the twist — with subtle 1–2° breathing sway & 0.3–0.5 camera turn). **NEVER put a running/walking cycle on a line where the character isn't actually running in the story!**
+- **Multi-State Props & Targeted Action Cycles:** Whenever a prop transforms (`car_normal` → `car_smoking` → `car_melted`) or pulses/flickers, swap distinct `rmbg` cutouts on the exact word beat (`show: [t0, t1]` or `frames:`). **NEVER squash, stretch, or flatten 1 static PNG.**
+- **Rich Multi-Frame Storyboard (24–36 tiles):** Always render 2–3 frames per shot (`--draft --stills`) so the user can inspect start → action → end of every beat before approving full render.

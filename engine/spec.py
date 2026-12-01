@@ -71,10 +71,36 @@ def parse_marks(text):
     return ''.join(out), marks
 
 
+# Leading plain-language delivery note, e.g. "[calm, curious, slightly slower] So here's the thing."
+# (Master Blueprint Stage 1). It is NEVER spoken or captioned: it becomes the line's `delivery` (VoiceStudio
+# instruct) and carries forward to following lines until the next note or an explicit per-line `delivery:`.
+_DELIVERY_WORDS = (
+    'calm', 'curious', 'slow', 'slower', 'fast', 'quick', 'quicker', 'soft', 'warm', 'dry', 'deadpan', 'whisper',
+    'excited', 'surprised', 'shocked', 'playful', 'serious', 'suspense', 'lower', 'leaned', 'tense', 'urgent',
+    'amused', 'sarcastic', 'awe', 'wonder', 'gentle', 'confident', 'energetic', 'punchy', 'measured', 'pause',
+    'understated', 'teasing', 'grim', 'hushed', 'bright', 'mock', 'flat', 'beat', 'tone', 'delivery',
+)
+_LEAD_NOTE = re.compile(r'^\s*\[([^\[\]=!*~^][^\[\]=]*)\]\s*')
+
+
+def split_delivery(raw):
+    """Return (delivery_note or '', text_without_note)."""
+    m = _LEAD_NOTE.match(raw or '')
+    if not m:
+        return '', raw
+    note = m.group(1).strip()
+    rest = raw[m.end():]
+    words = re.findall(r'[a-z]+', note.lower())
+    if rest.strip() and (',' in note or any(w in _DELIVERY_WORDS for w in words)):
+        return note, rest
+    return '', raw
+
+
 def lines_text(cfg):
     out = []
     for ln in cfg.get('lines') or []:
         raw = ln if isinstance(ln, str) else ln['text']
+        _, raw = split_delivery(raw)
         clean, _ = parse_marks(raw)
         out.append(clean)
     return out
@@ -85,13 +111,29 @@ def voice_args(cfg):
     v = dict(ch_v)
     v.update(cfg.get('voice') or {})
     gaps, opts = {}, {}
+    carry_note = ''
     for i, ln in enumerate(cfg.get('lines') or [], 1):
+        note, _ = split_delivery(ln if isinstance(ln, str) else ln.get('text', ''))
+        if note:
+            carry_note = note
+        has_own = isinstance(ln, dict) and (ln.get('delivery') or ln.get('instruct'))
+        if carry_note and not has_own:
+            opts.setdefault(i, {})['delivery'] = carry_note
         if isinstance(ln, dict):
             if 'gap' in ln:
                 gaps[i] = float(ln['gap'])
-            o = {k: ln[k] for k in ('voice', 'rate', 'pitch', 'instruct', 'speed', 'seed', 'engine_id', 'chunk_pause', 'chunks', 'provider') if k in ln}
+            o = {
+                k: ln[k]
+                for k in (
+                    'voice', 'rate', 'pitch', 'instruct', 'delivery', 'speak',
+                    'speed', 'seed', 'engine_id', 'chunk_pause', 'chunks', 'provider', 'emotion_tags',
+                )
+                if k in ln
+            }
             if o:
-                opts[i] = o
+                opts.setdefault(i, {}).update(o)
+    pronunciations = dict(v.get('pronunciations') or {})
+    pronunciations.update(cfg.get('pronunciations') or {})
     return dict(
         provider=v.get('provider', 'edge'),
         voice=v.get('name', 'en-US-BrianNeural'),
@@ -101,11 +143,14 @@ def voice_args(cfg):
         speed=v.get('speed'),
         seed=v.get('seed'),
         engine_id=v.get('engine_id'),
-        gap=float(v.get('gap', 0.16)),
-        lead=float(v.get('lead', 0.20)),
-        tail=float(v.get('tail', 0.20)),
+        ref_f0=v.get('ref_f0'),
+        gap=float(v.get('gap', 0.14)),
+        lead=float(v.get('lead', 0.15)),
+        tail=float(v.get('tail', 0.15)),
+        chunk_pause=float(v.get('chunk_pause', 0.22)),
         gaps=gaps,
         opts=opts,
+        pronunciations=pronunciations,
     )
 
 
@@ -134,8 +179,20 @@ def resolve_global_ref(ref, timings, scene_start=0.0, scene_end=None):
             w_s, nth_s = w_s.split('#', 1)
             nth = max(0, int(nth_s) - 1)
         ln = L[int(n_s)]
-        hits = [w for w in ln['words'] if _tok(w['w']).startswith(w_s.lower())]
-        base = hits[min(nth, len(hits) - 1)]['start'] if hits else ln['start']
+        target = w_s.lower().strip()
+        hits = []  # (start_time) of every match; dash-joined tokens like "harmless—right?" count as two words
+        for w in ln['words']:
+            parts = [x for x in re.split(r'[\u2014\u2013/-]+', w['w']) if x]
+            total = max(1, sum(len(x) for x in parts))
+            done = 0
+            for x in parts:
+                if _tok(x).startswith(target):
+                    frac = done / total
+                    hits.append(w['start'] + (w['end'] - w['start']) * frac)
+                done += len(x)
+        if not hits:
+            print(f'[spec] WARN time-ref {ref!r}: word {target!r} not found in line {n_s}; using line start')
+        base = hits[min(nth, len(hits) - 1)] if hits else ln['start']
     else:
         base = L[int(head)]['start']
     return base + off
@@ -213,6 +270,7 @@ def _mark_events(cfg, line_nums):
     for n in line_nums:
         ln = cfg['lines'][n - 1]
         raw = ln if isinstance(ln, str) else ln['text']
+        _, raw = split_delivery(raw)
         _, marks = parse_marks(raw)
         for mk in marks:
             ref = f"{n}:{mk['word']}" + (f"#{mk['nth'] + 1}" if mk['nth'] else '') + '-0.05'
@@ -439,9 +497,9 @@ def auto_cues(episode):
             pan = P.clamp((x_frac - 0.5) * 1.1, -0.65, 0.65)
             if ev.get('big') or 'banner' in ev or 'stamp' in ev:
                 cues.append((tg, 'riser', -16.0, pan * 0.5, {}))
-                cues.append((tg, 'stamp' if 'stamp' in ev else 'boom', -10.0, pan, {}))
+                cues.append((tg, 'impact' if 'stamp' in ev else 'reveal', -10.0, pan, {}))
             elif 'tag' in ev or 'badge' in ev:
-                cues.append((tg, 'paper_land', -16.0, pan, {}))
+                cues.append((tg, 'paper', -16.0, pan, {}))
         for snd in sc_cfg.get('sounds') or []:
             tg = resolve_global_ref(snd.get('at', 0.0), timings, sc.start, sc.end)
             pan = float(snd.get('pan', 0.0))

@@ -1,14 +1,45 @@
-"""SFX library loader + procedural synth SFX + stereo mood music beds."""
+"""Categorized & Auto-Shuffling SFX Pool + Multi-Mood Stereo Music Shuffler.
+
+Features:
+- 12 curated SFX pools across all 79 recorded clips (`paper`, `whoosh`, `impact`, `pop`,
+  `click`, `tick`, `reveal`, `riser`, `tension`, `comedy`, `ambience`, `transition`)
+- No-repeat deck shuffling + subtle ±4% pitch/speed micro-variation so repeated hits never sound robotic
+- Anti-repeat stereo music shuffler across `assets/music/<mood>/` (tracks recent picks in
+  `brand/memory/audio_history.json`) + smooth multi-mood crossfades mid-video!
+"""
+import json
 import os
+import random
 import subprocess
+from pathlib import Path
 
 import numpy as np
 
-from . import ASSETS_DIR
+from . import ASSETS_DIR, BRAND_DIR
 
 SR = 48000
 LIB_DIR = os.path.join(ASSETS_DIR, 'sfx', 'lib')
 MUSIC_DIR = os.path.join(ASSETS_DIR, 'music')
+HISTORY_FILE = os.path.join(BRAND_DIR, 'memory', 'audio_history.json')
+
+# 12 Categorized SFX Shuffle Pools (mapped to real clips in assets/sfx/lib/)
+SFX_POOLS = {
+    'paper':      ['paper_land', 'paper_fold', 'page_turn', 'page_flips', 'box_unfold', 'paper_swirl', 'paper_rain', 'ticket'],
+    'whoosh':     ['swoosh_in', 'whoosh_close', 'air_rush', 'whip_whoosh', 'flyby', 'plane_whoosh', 'zip', 'zip_away'],
+    'impact':     ['stamp', 'drawer_thud', 'board_slam', 'lid_slam', 'box_burst', 'stone_answer', 'ball_knock', 'sneaker_land'],
+    'pop':        ['pop', 'catch', 'chalk_tap', 'tap', 'glass_set', 'spark_snap'],
+    'click':      ['button_click', 'shutter', 'stapler', 'padlock', 'mail_clank', 'typing', 'machine_turn'],
+    'tick':       ['tick', 'needle_tick', 'geiger_click', 'brass_ring'],
+    'reveal':     ['reveal', 'chime_ok', 'glint', 'bell_ding', 'ring_align', 'field_bloom', 'glow_swell'],
+    'riser':      ['spin_rise', 'suck_up', 'vortex', 'inflate', 'glow_swell'],
+    'tension':    ['cavity_hum', 'stone_rumble', 'box_rumble', 'stone_shift', 'desert_wind', 'scan', 'glitch', 'calc_glitch'],
+    'comedy':     ['boing', 'cartoon_scram', 'accordion', 'gull_squawk', 'box_meow', 'fry_shake'],
+    'ambience':   ['desert_wind', 'cavity_hum', 'gull_call', 'wing_flaps', 'feet_planks', 'van', 'wheel'],
+    'writing':    ['scribble', 'pencil_circle', 'typing', 'chalk_tap', 'coins', 'magnet_slide'],
+    'transition': ['paper_fold', 'page_turn', 'swoosh_in', 'air_rush', 'glint', 'paper_swirl', 'whoosh_close', 'zip'],
+}
+
+_DECKS = {}
 
 
 def _load_clip(path, mono=True):
@@ -30,10 +61,33 @@ def _find_lib(name):
     return None
 
 
+def _pitch_vary(x, factor):
+    """Subtle resampling micro-variation (±4%) so repeated SFX feel organic and handcrafted."""
+    if abs(factor - 1.0) < 0.003 or len(x) < 64:
+        return x
+    n_out = max(32, int(round(len(x) / factor)))
+    idx = np.linspace(0, len(x) - 1, n_out, dtype=np.float32)
+    return np.interp(idx, np.arange(len(x), dtype=np.float32), x).astype(np.float32)
+
+
+def _draw_from_pool(pool_name, seed=None):
+    """Deck-shuffle draw: plays every available clip in a pool once before reshuffling."""
+    cands = [n for n in SFX_POOLS.get(pool_name, []) if _find_lib(n)]
+    if not cands:
+        return None
+    deck = _DECKS.get(pool_name)
+    if not deck:
+        deck = list(cands)
+        rng = random.Random(seed) if seed is not None else random.Random()
+        rng.shuffle(deck)
+        _DECKS[pool_name] = deck
+    return deck.pop()
+
+
+# --- Procedural synth fallbacks ---
 def _synth_pop(dur=0.14):
     t = np.arange(int(dur * SR), dtype=np.float32) / SR
-    freq = 280.0 * np.exp(t * 14.0)
-    phase = 2 * np.pi * np.cumsum(freq) / SR
+    phase = 2 * np.pi * np.cumsum(280.0 * np.exp(t * 14.0)) / SR
     return (np.sin(phase) * np.exp(-t * 28.0) * 0.7).astype(np.float32)
 
 
@@ -54,7 +108,7 @@ def _synth_stamp(dur=0.28):
     return np.clip((thump * 0.7 + slap) * 0.85, -1, 1).astype(np.float32)
 
 
-def _synth_riser(dur=0.9):
+def _synth_riser(dur=0.85):
     t = np.arange(int(dur * SR), dtype=np.float32) / SR
     u = t / max(1e-5, dur)
     rng = np.random.default_rng(21)
@@ -73,42 +127,49 @@ def _synth_whoosh(dur=0.42, up=True):
     return (sig * env * 0.55).astype(np.float32)
 
 
-def _synth_click(dur=0.06):
-    t = np.arange(int(dur * SR), dtype=np.float32) / SR
-    return (np.sin(2 * np.pi * 1650.0 * t) * np.exp(-t * 95.0) * 0.65).astype(np.float32)
-
-
 def _synth_chime(dur=0.8):
     t = np.arange(int(dur * SR), dtype=np.float32) / SR
     sig = np.sin(2 * np.pi * 880 * t) + 0.5 * np.sin(2 * np.pi * 1320 * t) + 0.25 * np.sin(2 * np.pi * 1760 * t)
     return (sig * np.exp(-t * 5.2) * 0.35).astype(np.float32)
 
 
-def _synth_transition(idx=0, dur=0.45):
-    modes = [
-        lambda: _synth_whoosh(dur, up=True) * 0.65,
-        lambda: _synth_whoosh(dur * 1.1, up=False) * 0.6,
-        lambda: _synth_chime(dur * 1.2) * 0.5,
-        lambda: _synth_pop(0.18) * 0.7,
-    ]
-    return modes[int(idx) % len(modes)]()
+def _normalize_sfx(x, target_rms=0.25, max_peak=0.88):
+    """Normalize quiet recorded Foley clips (like paper/tick) to crisp broadcast stem level (~ -12 dBFS RMS)."""
+    if len(x) < 16:
+        return x
+    # Compute active RMS (above 5% of peak) so long trailing silence doesn't distort loudness
+    pk = float(np.max(np.abs(x)))
+    if pk < 1e-5:
+        return x
+    active = x[np.abs(x) > pk * 0.05]
+    rms = float(np.sqrt(np.mean(active * active))) if len(active) else pk * 0.3
+    gain = min(14.0, target_rms / max(1e-5, rms))
+    out = x * gain
+    npk = float(np.max(np.abs(out)))
+    if npk > max_peak:
+        out = out * (max_peak / npk)
+    return out.astype(np.float32)
 
 
-def make(name, **kw):
-    """Return a mono float32 48kHz numpy array for any library clip or synth SFX name."""
+def make(name, vary=True, **kw):
+    """Resolve an exact SFX name OR a shuffled pool name (`paper`, `whoosh`, `impact`, `transition`, etc.)."""
+    chosen = name
     if name.startswith('transition:'):
-        idx = int(name.split(':', 1)[1])
-        # Prefer soft library clips if present
-        soft_choices = ['paper_fold', 'air_rush', 'swoosh_in', 'glint']
-        p = _find_lib(soft_choices[idx % len(soft_choices)])
-        return _load_clip(p, mono=True) if p else _synth_transition(idx)
+        chosen = _draw_from_pool('transition') or 'whoosh'
+    elif name.startswith('pool:'):
+        chosen = _draw_from_pool(name.split(':', 1)[1]) or 'pop'
+    elif name in SFX_POOLS and not name.startswith('lib:'):
+        # Always shuffle when a category name is given (e.g. `paper`, `whoosh`, `impact`, `reveal`, `pop`, `click`, `tick`)
+        chosen = _draw_from_pool(name) or name
 
-    p = _find_lib(name)
+    p = _find_lib(chosen)
     if p is not None:
         arr = _load_clip(p, mono=True)
         if 'dur' in kw and kw['dur']:
             arr = arr[:int(float(kw['dur']) * SR)]
-        return arr
+        if vary:
+            arr = _pitch_vary(arr, random.uniform(0.96, 1.04))
+        return _normalize_sfx(arr)
 
     synths = {
         'pop': _synth_pop,
@@ -117,53 +178,98 @@ def make(name, **kw):
         'riser': _synth_riser,
         'whoosh': _synth_whoosh,
         'thud': _synth_stamp,
-        'click': _synth_click,
         'chime': _synth_chime,
-        'paper_land': _synth_stamp,
     }
-    fn = synths.get(name, _synth_pop)
-    return fn(**{k: v for k, v in kw.items() if k in ('dur', 'up')})
+    arr = synths.get(chosen, _synth_pop)(**{k: v for k, v in kw.items() if k in ('dur', 'up')})
+    return _pitch_vary(arr, random.uniform(0.97, 1.03)) if vary else arr
 
 
-def stereo_music_bed(dur, mood='mystery', seed=1):
-    """Load a royalty-free stereo stem from assets/music/<mood>/ if available, else synthesize a warm stereo pad."""
-    mdir = os.path.join(MUSIC_DIR, mood)
-    if os.path.isdir(mdir):
-        tracks = sorted(fn for fn in os.listdir(mdir) if fn.endswith(('.mp3', '.wav', '.m4a')))
-        if tracks:
-            st = _load_clip(os.path.join(mdir, tracks[seed % len(tracks)]), mono=False)
-            need = int(dur * SR)
+# --- Anti-Repeat Multi-Mood Stereo Music Shuffler ---
+def _load_audio_history():
+    if os.path.exists(HISTORY_FILE):
+        try:
+            return json.load(open(HISTORY_FILE, encoding='utf-8'))
+        except Exception:
+            pass
+    return {'recent_music': []}
+
+
+def _record_music(rel_track):
+    hist = _load_audio_history()
+    rec = [x for x in hist.get('recent_music', []) if x != rel_track]
+    rec.append(rel_track)
+    hist['recent_music'] = rec[-8:]
+    os.makedirs(os.path.dirname(HISTORY_FILE), exist_ok=True)
+    with open(HISTORY_FILE, 'w', encoding='utf-8') as f:
+        json.dump(hist, f, indent=2)
+
+
+def list_music(mood=None):
+    """List available stereo music tracks in assets/music/<mood>/ (or across all moods if mood is None/any)."""
+    out = []
+    if not os.path.isdir(MUSIC_DIR):
+        return out
+    moods = [mood] if (mood and mood != 'any') else sorted(os.listdir(MUSIC_DIR))
+    for m in moods:
+        mdir = os.path.join(MUSIC_DIR, m)
+        if not os.path.isdir(mdir):
+            continue
+        for fn in sorted(os.listdir(mdir)):
+            if fn.lower().endswith(('.mp3', '.wav', '.m4a', '.ogg')):
+                out.append(os.path.join(mdir, fn))
+    return out
+
+
+def pick_music_track(mood='mystery', shuffle=True, seed=None):
+    """Pick a stereo music track from assets/music/<mood>/ avoiding the last 5 used tracks."""
+    tracks = list_music(mood) or list_music(None)
+    if not tracks:
+        return None
+    if not shuffle and seed is not None:
+        return tracks[int(seed) % len(tracks)]
+    recent = set(_load_audio_history().get('recent_music', []))
+    fresh = [t for t in tracks if os.path.relpath(t, MUSIC_DIR) not in recent]
+    pool = fresh or tracks
+    rng = random.Random(seed) if seed is not None else random.Random()
+    pick = rng.choice(pool)
+    _record_music(os.path.relpath(pick, MUSIC_DIR))
+    print(f'  music: picked {os.path.relpath(pick, MUSIC_DIR)} (from {len(tracks)} in {mood})')
+    return pick
+
+
+def stereo_music_bed(dur, mood='mystery', seed=None, shuffle=True, switches=None):
+    """Build a stereo music bed for `dur` seconds, with optional mid-video mood switches + smooth crossfades."""
+    need = int(round(dur * SR))
+
+    def _tile_mood(m_name, s_seed):
+        tr = pick_music_track(m_name, shuffle=shuffle, seed=s_seed)
+        if tr:
+            st = _load_clip(tr, mono=False)
             reps = int(np.ceil(need / max(1, len(st))))
             return np.tile(st, (reps, 1))[:need]
+        # Minimal warm fallback if assets/music is completely empty
+        t = np.arange(need, dtype=np.float32) / SR
+        sig = 0.08 * np.sin(2 * np.pi * 146.83 * t)
+        return np.stack([sig, sig], axis=1).astype(np.float32)
 
-    # Synthesize atmospheric stereo cinema bed tailored to Channel 2 moods
-    mood_chords = {
-        'mystery':  [(146.83, 220.00, 261.63, 329.63), (130.81, 196.00, 246.94, 293.66)],  # Dm9 -> Cmaj9
-        'tension':  [(110.00, 164.81, 196.00, 233.08), (116.54, 174.61, 207.65, 261.63)],  # Am(b9) -> Bbm
-        'wonder':   [(174.61, 220.00, 261.63, 329.63), (196.00, 246.94, 293.66, 392.00)],  # Fmaj7 -> G6
-        'dramatic': [(130.81, 196.00, 233.08, 293.66), (116.54, 174.61, 220.00, 261.63)],  # Cm9 -> Bbmaj7
-        'upbeat':   [(196.00, 246.94, 293.66, 369.99), (220.00, 277.18, 329.63, 440.00)],  # Gmaj7 -> A
-    }
-    chords = mood_chords.get(mood, mood_chords['mystery'])
-    n = int(dur * SR)
-    t = np.arange(n, dtype=np.float32) / SR
-    bar = 4.0
-    left = np.zeros(n, dtype=np.float32)
-    right = np.zeros(n, dtype=np.float32)
+    base = _tile_mood(mood, seed)
+    if not switches:
+        return base
 
-    for b_idx in range(int(np.ceil(dur / bar))):
-        i0 = int(b_idx * bar * SR)
-        i1 = min(n, int((b_idx + 1) * bar * SR))
-        if i1 <= i0:
-            break
-        tb = t[i0:i1] - b_idx * bar
-        env = np.clip(tb / 0.35, 0, 1) * np.clip((bar - tb) / 0.45, 0, 1)
-        chord = chords[b_idx % len(chords)]
-        # Warm stereo detuned pad + gentle rhythmic clock pulse
-        pulse = 0.78 + 0.22 * np.sin(2 * np.pi * 1.0 * tb)
-        for idx_f, freq in enumerate(chord):
-            det = 0.35 * (1 if idx_f % 2 == 0 else -1)
-            left[i0:i1] += np.sin(2 * np.pi * (freq + det) * tb) * env * pulse * (0.22 / len(chord))
-            right[i0:i1] += np.sin(2 * np.pi * (freq - det) * tb) * env * pulse * (0.22 / len(chord))
-
-    return np.stack([left, right], axis=1).astype(np.float32)
+    # Equal-power crossfade (1.4s) into each subsequent mood segment
+    xf_n = int(1.4 * SR)
+    for k, sw in enumerate(sorted(switches, key=lambda x: x[0])):
+        t_sw, new_mood = float(sw[0]), sw[1]
+        i0 = int(round(t_sw * SR))
+        if i0 <= 0 or i0 >= need:
+            continue
+        nxt = _tile_mood(new_mood, (seed + k + 1) if seed is not None else None)
+        xa = max(0, i0 - xf_n // 2)
+        xb = min(need, xa + xf_n)
+        span = xb - xa
+        if span > 1:
+            ang = np.linspace(0.0, np.pi / 2.0, span, dtype=np.float32)[:, None]
+            base[xa:xb] = base[xa:xb] * np.cos(ang) + nxt[xa:xb] * np.sin(ang)
+        if xb < need:
+            base[xb:] = nxt[xb:]
+    return base

@@ -1,3 +1,0 @@
-file '/Users/macbook/work/Video_channel2/episodes/2026-11-28-pilot-demo/scenes/01_s01_study.mp4'
-file '/Users/macbook/work/Video_channel2/episodes/2026-11-28-pilot-demo/scenes/02_s02_stage.mp4'
-file '/Users/macbook/work/Video_channel2/episodes/2026-11-28-pilot-demo/scenes/03_s03_loop.mp4'

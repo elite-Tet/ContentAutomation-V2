@@ -5,3 +5,32 @@
 - Safe zones: keep all 9:16 captions, labels, and hero faces inside x=6%-84%, y=13%-75% so YouTube/TikTok/IG/FB UI never blocks them.
 - Audio: stereo mix with X-panned SFX, voice center, mood-matched music ducked under speech, -14 LUFS / -1 dBTP master.
 - Cleanup: always run `cleanup --apply` after final approval so Blender frame sequences never eat disk space.
+- Multi-state art: NEVER stretch/flatten 1 prop PNG to fake melting/breaking; draw 2-3 sequential prop states + 3-4 character pose states chained via ref, and swap them via `show:` ranges.
+- Token efficiency: Claude jobs read `brand/quick_brief.md` (~40 lines) on Sonnet; deterministic Python handles voice, Blender, QA, thumbnails, publish copy, and cleanup (0 tokens).
+- Visual richness & camera: NEVER leave empty rooms or use only 2 props; match daytime lighting for daylight stories; keep camera near eye-level (z=0.2..2.2) for standing 2D cards (top-down only on tilt:-90 tabletop props); clamp y >= -9.8; use 16 EEVEE samples.
+- Voice & captions: VoiceStudio default speed=1.15, gap=0.08 + internal dead-air compression; align captions with faster-whisper true per-word timestamps.
+- Thumbnails: NEVER slice first 3 title words or add clunky generic subtitle bars; use punchy 2-3 word hooks from `publish/hooks.json` over brightened hero frames with top cinema scrim.
+- Voice (2026-11-28 skyscraper ep): user wants a professional voice-actor read, clear and measured; use slower rate (-3%), wider gap (0.22), and slower per-line speed on deadpan beats.
+- User feedback (2026-11-28): I'll. take hook b everything else seem good
+- User feedback (2026-11-29): The voice sounds too asian can change it up a bit the R and stuff and it go to fast there pause it just goes on and on
+- User feedback (2026-11-29): Use VoiceStudio `Our narrator`; make music & SFX clearly audible (normalized SFX + music_db -9 / duck -6.5); use Channel 1 layered glowing cutout poster thumbnails; model directing & dense 24-36 tile storyboards after Channel 1 `sky-blue-sunset` / `moon-phases` (`spark` -> `mosquito` era) with story-matched character movement only (never random running).
+- User feedback (2026-11-29): Add playful engagement bait in scripts — expressive tone shifts (`WHAAT?!`), dry modern meme lines, subtle intentional miswording/slips that spark comments, and a comment question near the payoff.
+- User feedback (2026-11-29): Prop synergy & curb placement — match camera perspective across all props in an episode (clean side-profile cars parked neatly curbside at y=2.6..3.0, NEVER floating mid-road; avoid flat cartoon starburst cards for light beams — use real 3D Blender `tubes:` + matching palettes).
+- User feedback (2026-11-29): The voice is a bit too fast there no pause or room to breath
+- User feedback (2026-11-29): Change the building prop
+- User feedback (2026-11-29): Use only one voice for every video
+- User feedback (2026-11-29): can you make the youtube description shorter also include # too
+- User feedback (2026-11-29): Use only one voice please
+- User feedback (2026-11-29): Why does the voice all different use only one voice
+- User feedback (2026-11-29): can you video redo the car prop because they are legs coming out of a car
+- Voice lock (2026-11-30): ALWAYS use ONLY ONE locked voice (`voicestudio` `"Storyteller US"`) for every line of every Channel 2 video — never use secondary voices or switch voices mid-video.
+- Character motion & poses (2026-11-30): NEVER bounce characters or props (`bobAmp: 0`, smooth non-bouncy entrances); generate 5-6 expressive Fright-style character poses per episode so acting comes from pose/expression swaps.
+- User feedback (2026-11-30): why don't i see any character
+- User feedback (2026-11-30): there no character i only see the background
+- User feedback (2026-11-30): characters vanishing (background only) — fixed for good: baked ink outline, gap-free `show:` healing, loud bad-time-ref warnings, per-character sight-line culling, and a mask-render gate that auto-reframes or stops before sending an empty storyboard.
+- User feedback (2026-11-30): props must be real-world scale vs the 1.70 m narrator (tree taller than him!) — engine now enforces trees ≥6 m, redwoods ≥9 m, rockets ≥7 m, buildings ≥7 m, humans 1.55–1.85 m.
+- User feedback (2026-11-30): add an ink-like outline around every character/prop after placing them (baked `_ink.png`, matches the 3D world's ink lines).
+- User feedback (2026-11-30): use the Master Blueprint — natural spoken script with `[delivery notes]` + `...`/`|` pauses, 4x2 8-frame narrator sprite kit (`brand/sprite_kit.md`, reused from `assets/cast/host/`), narrator walks to and reacts to everything the narration names.
+- User feedback (2026-11-30): YouTube description must be short (hook, teaser, question, 1 source, 5 hashtags, ~250 chars).
+- User feedback (2026-12-01): voice too fast/flat/perfect, no pauses; music + SFX inaudible; only one background — fixed: VoxCPM2 engine acts on [delivery notes] (OmniVoice ignores them), slower pace with kept pauses, music -4.5/duck -4/sfx +9, multi-location `stations:` (forest, launchpad sets).
+- User feedback (2026-12-01): "voice keeps switching, emotion too excessive" — VoxCPM2 re-clones per take (drifted to other voices) so it is off; ONE steady OmniVoice voice, notes never sent as --instruct, every take pitch-checked (105 Hz ±15%, no whispers) with automatic retakes; subtle emotion only.

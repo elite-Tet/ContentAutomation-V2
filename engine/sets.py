@@ -174,6 +174,28 @@ def _draw_hill_ridge(color_hex, w=1800, h=700, amp=130, freq=2.2, phase=0.0, tre
     return _add_paper_grain(im, 8, seed=seed + 20)
 
 
+def _draw_sidewalk(p, is_day=True, w=2000, h=300):
+    base = (196, 190, 176, 255) if is_day else (88, 94, 124, 255)
+    seam = (170, 164, 150, 255) if is_day else (72, 78, 108, 255)
+    kerb = (224, 218, 204, 255) if is_day else (120, 126, 156, 255)
+    im = Image.new('RGBA', (w, h), base)
+    d = ImageDraw.Draw(im)
+    for x in range(0, w, 64):
+        d.line((x, 0, x, h), fill=seam, width=3)
+    d.rectangle((0, 0, w, 12), fill=kerb)
+    return _add_paper_grain(im, 6, seed=21)
+
+
+def _draw_asphalt_road(p, is_day=True, w=2000, h=240):
+    base = (92, 96, 104, 255) if is_day else (43, 47, 69, 255)
+    dash = (242, 232, 190, 255) if is_day else (214, 200, 150, 255)
+    im = Image.new('RGBA', (w, h), base)
+    d = ImageDraw.Draw(im)
+    for x in range(0, w, 90):
+        d.rectangle((x, h // 2 - 4, x + 48, h // 2 + 4), fill=dash)
+    return _add_paper_grain(im, 7, seed=22)
+
+
 def _draw_building_row(p, w=1800, h=900, seed=4):
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -259,20 +281,64 @@ def build_station(set_name, cache_dir, x=0.0, palette='midnight_gold', time_of_d
         ]
 
     elif set_name == 'street':
-        sky_p = _cached_piece(cache_dir, f'{tag}_sky', lambda: _draw_sky(p, stars=70))
-        b1_p = _cached_piece(cache_dir, f'{tag}_b1', lambda: _draw_building_row(p, seed=4))
-        b2_p = _cached_piece(cache_dir, f'{tag}_b2', lambda: _draw_building_row(p, seed=9))
-        flr_p = _cached_piece(cache_dir, f'{tag}_road', lambda: _draw_floor(p))
+        # Modeled on Channel 1 `moon-follow`: real multi-plane 3D street depth!
+        # Near sidewalk (y=-12..+2.5), road (y=+2.5..+9.5), far sidewalk (y=+9.5..+15.5),
+        # distant city rows (y=22, 30), panoramic sky (y=44) so 20m+ skyscrapers tower cleanly!
+        is_day = (time_of_day == 'day')
+        p_use = dict(p)
+        if is_day:
+            p_use.update(sky_top='#4E97CC', sky_bot='#F6EAD2', wall='#DFD5C0', wall2='#C9BDA6',
+                         hill1='#A8B4BD', hill2='#8796A3', floor='#6E6A63', world='#A8CBE0', light='#FFF7E2')
+        sky_p = _cached_piece(cache_dir, f'{tag}_sky_v2', lambda: _draw_sky(p_use, stars=0 if is_day else 140))
+        b1_p = _cached_piece(cache_dir, f'{tag}_b1_v2', lambda: _draw_building_row(p_use, seed=4))
+        b2_p = _cached_piece(cache_dir, f'{tag}_b2_v2', lambda: _draw_building_row(p_use, seed=9))
+        walk_p = _cached_piece(cache_dir, f'{tag}_walk_v2', lambda: _draw_sidewalk(p_use, is_day=is_day))
+        road_p = _cached_piece(cache_dir, f'{tag}_road_v2', lambda: _draw_asphalt_road(p_use, is_day=is_day))
         cards += [
-            dict(png=sky_p, w=22.0, h=14.0, x=x, y=10.0, z=FLOOR_Z - 0.5, emit=0.35, bump=0.02, shadow=False),
-            dict(png=b2_p, w=17.0, h=8.5, x=x - 0.5, y=7.2, z=FLOOR_Z, bump=0.05),
-            dict(png=b1_p, w=15.0, h=7.5, x=x + 0.4, y=4.0, z=FLOOR_Z, bump=0.06),
-            dict(png=flr_p, w=16.0, h=14.0, x=x, y=-5.0, z=FLOOR_Z, tilt=-90, bump=0.07),
+            # Deep panoramic sky wall (huge so tilting up at 22m+ skyscrapers never runs out of sky)
+            dict(png=sky_p, w=140.0, h=80.0, x=x, y=44.0, z=FLOOR_Z - 4.0, emit=0.82 if is_day else 0.45, bump=0.01, shadow=False),
+            # Distant background city skyline layers (behind the hero across-the-street plane y=11..15)
+            dict(png=b2_p, w=95.0, h=22.0, x=x - 2.0, y=30.0, z=FLOOR_Z, bump=0.04, shadow=False),
+            dict(png=b1_p, w=80.0, h=15.0, x=x + 1.5, y=22.0, z=FLOOR_Z, bump=0.05),
+            # Ground planes: near sidewalk (y=-12..+2.5), dashed road (y=+2.5..+9.5), far sidewalk (y=+9.5..+18)
+            dict(png=walk_p, w=110.0, h=14.5, x=x, y=-12.0, z=FLOOR_Z, tilt=-90, bump=0.05),
+            dict(png=road_p, w=110.0, h=7.0, x=x, y=2.5, z=FLOOR_Z + 0.01, tilt=-90, bump=0.06),
+            dict(png=walk_p, w=110.0, h=14.0, x=x, y=9.5, z=FLOOR_Z, tilt=-90, bump=0.04),
         ]
+        # Real 3D Blender miniature street geometry (raised 3D kerbs, 3D extruded buildings, lampposts, trees & drifting clouds!)
+        meshes = [
+            # Raised near sidewalk + crisp beveled kerb lip along y=2.45
+            dict(kind='box', x=x, y=-4.8, z=FLOOR_Z - 0.14, w=110.0, d=14.4, h=0.18, color='#CEC6B4' if is_day else '#525874', bevel=0.03),
+            dict(kind='box', x=x, y=2.45, z=FLOOR_Z - 0.10, w=110.0, d=0.28, h=0.16, color='#E4DDD0' if is_day else '#727A9A', bevel=0.025),
+            # Raised far sidewalk + far kerb along y=9.55
+            dict(kind='box', x=x, y=13.8, z=FLOOR_Z - 0.14, w=110.0, d=8.4, h=0.18, color='#CEC6B4' if is_day else '#525874', bevel=0.03),
+            dict(kind='box', x=x, y=9.55, z=FLOOR_Z - 0.10, w=110.0, d=0.28, h=0.16, color='#E4DDD0' if is_day else '#727A9A', bevel=0.025),
+            # Real 3D miniature paper buildings flanking both sides of the hero street slot (casts real 3D shadows!)
+            dict(kind='building', x=x - 16.5, y=15.0, z=FLOOR_Z, w=5.6, d=4.8, h=9.5,  color='#D9CBB4' if is_day else '#313B5C', roof_color='#6E584D', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x - 10.2, y=16.0, z=FLOOR_Z, w=5.2, d=4.6, h=11.5, color='#C6B79E' if is_day else '#262F4D', roof_color='#5A4C46', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x - 4.6,  y=15.2, z=FLOOR_Z, w=4.6, d=4.4, h=8.2,  color='#DDD2BD' if is_day else '#374266', roof_color='#7C5A4A', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x + 8.6,  y=15.2, z=FLOOR_Z, w=5.0, d=4.6, h=10.2, color='#CFC1AA' if is_day else '#2E3756', roof_color='#63534A', window_emit=0.18 if is_day else 1.4),
+            dict(kind='building', x=x + 14.4, y=16.2, z=FLOOR_Z, w=5.4, d=4.8, h=8.6,  color='#DED3BF' if is_day else '#394469', roof_color='#74584C', window_emit=0.18 if is_day else 1.4),
+            # 3D street lampposts lining the near kerb (authentic foreground depth & shadows)
+            dict(kind='lamp', x=x - 6.8, y=2.15, z=FLOOR_Z, h=4.4, emit=0.6 if is_day else 2.4),
+            dict(kind='lamp', x=x + 5.8, y=2.15, z=FLOOR_Z, h=4.4, emit=0.6 if is_day else 2.4),
+            dict(kind='lamp', x=x + 12.2, y=2.15, z=FLOOR_Z, h=4.4, emit=0.6 if is_day else 2.4),
+            # 3D layered paper-cut street trees (far sidewalk & foreground wing)
+            dict(kind='tree', x=x - 13.4, y=10.6, z=FLOOR_Z, h=4.8, color='#5B8C5A' if is_day else '#28473F'),
+            dict(kind='tree', x=x + 11.4, y=10.6, z=FLOOR_Z, h=4.6, color='#669862' if is_day else '#2E5248'),
+        ]
+        if is_day:
+            meshes += [
+                # Drifting 3D matte cardstock clouds across the bright sky (environmental animation!)
+                dict(kind='cloud', x=x - 10.0, y=30.0, z=15.0, scale=1.7, drift_x=0.35),
+                dict(kind='cloud', x=x + 4.0,  y=34.0, z=18.5, scale=2.1, drift_x=0.25),
+                dict(kind='cloud', x=x + 18.0, y=32.0, z=14.0, scale=1.6, drift_x=0.30),
+            ]
         lights += [
-            dict(type='AREA', at=[x, -3.5, 4.5], aim=[x, 1.5, 0.0], energy=360 * light_scale, color=p['light'], size=5.0),
-            dict(type='POINT', at=[x - 2.5, 1.8, 2.2], energy=220 * light_scale, color=p['accent']),
+            dict(type='AREA', at=[x + 4.0, -6.0, 14.0], aim=[x, 8.0, 2.0], energy=(2400 if is_day else 900) * light_scale, color=p_use['light'], size=14.0),
+            dict(type='AREA', at=[x - 8.0, -4.0, 6.0], aim=[x, 4.0, 0.5], energy=(900 if is_day else 380) * light_scale, color='#FFFFFF' if is_day else p['accent'], size=9.0),
         ]
+        return dict(cards=cards, lights=lights, meshes=meshes, world=p_use['world'], world_strength=1.15 if is_day else 0.65)
 
     elif set_name == 'hills':
         sky_p = _cached_piece(cache_dir, f'{tag}_sky', lambda: _draw_sky(p, stars=80 if time_of_day == 'night' else 0))

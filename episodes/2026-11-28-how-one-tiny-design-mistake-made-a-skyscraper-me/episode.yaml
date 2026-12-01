@@ -1,0 +1,107 @@
+# Channel 2 — Short-Form Episode Spec (9:16 1080x1920, 30 fps, Seamless Loop)
+# Gate 3 draft: script.md Part 1 (clean narration) mapped to 10 Blender scenes (S1–S10).
+title: "How One Tiny Design Mistake Made a Skyscraper Melt Cars"
+format: short
+loop: true
+push: 0.0
+
+# Voice direction (user feedback): professional voice-actor delivery, clear and measured.
+# rate -3% -> speed 0.97 (unhurried, articulate). instruct is passed to VoiceStudio --instruct;
+# if the clone rejects it, engine/voice.py retries without it, so the pace/gap settings carry the tone.
+voice:
+  provider: voicestudio
+  name: "fright"
+  instruct: "clear, professional voice-over narrator, articulate, warm, steady"
+  rate: "-3%"
+  pitch: "+0Hz"
+  lead: 0.20
+  tail: 0.20
+  gap: 0.22
+
+music:
+  mood: mystery       # mystery | tension | wonder | dramatic | upbeat
+  db: -15.0
+  duck_db: -10.5
+
+# Inline markup: [*word=SHOWN] stamp · [^word=SHOWN] badge · [!phrase] banner. Used sparingly (3 total).
+lines:
+  - 'Across a London street, a parked car began to scorch.'
+  - 'The building above it looked perfectly fine.'
+  - 'It was 20 Fenchurch Street, nicknamed the Walkie-Talkie.'
+  - 'Its south face curves inward, like the inside of a spoon.'
+  - 'A curve like that can work as a mirror.'
+  - 'Sunlight bounced off the glass and gathered into one hot [*patch=HOT PATCH] on the pavement.'
+  - 'In 2013, that patch found a parked Jaguar. Its trim scorched.'
+  - 'A barber shop''s doormat scorched too, and the press called it the Walkie Scorchie.'
+  - {text: 'The shape had looked elegant on paper. The sun simply hadn''t been consulted.', gap: 0.35, speed: 0.92}
+  - 'The architect, Rafael Viñoly, later admitted: "We made a lot of mistakes with this building."'
+  - 'The fix was unglamorous: metal fins, about [^38=38 CM] centimeters long, fixed across the curved face to shade the glare.'
+  - 'The lesson: a beautiful shape can [!aim the sun] before a single brick is laid.'
+  - 'Would you have caught it on the drawings?'
+  - {text: 'It all began with one elegant curve.', speed: 0.94}
+
+# Scenes map 1:1 to the script's visual shot sheet (S1–S10) and to world.yaml shots.
+# SFX pools are deck-shuffled per draw (pool:<name>); pan is -0.65 (left) .. +0.65 (right).
+scenes:
+  - name: cold_open            # S1 · OTS on the car
+    lines: [1, 2]
+    bg: {kind: blender, shot: s01_cold_open, clock: shot, fps: 15}
+    sounds:
+      - {at: "1$", name: "pool:tick", gain: -20.0, pan: -0.2}
+
+  - name: tower_reveal         # S2 · Wide scale reveal
+    lines: [3, 4]
+    bg: {kind: blender, shot: s02_tower_reveal, clock: shot, fps: 15}
+    sounds:
+      - {at: "3", name: "pool:whoosh", gain: -12.0, pan: 0.4}
+      - {at: "4$", name: "pool:tick", gain: -18.0, pan: 0.2}
+
+  - name: mirror_ray           # S3 · Cross-section / cutaway
+    lines: [5]
+    bg: {kind: blender, shot: s03_mirror_ray, clock: shot, fps: 15}
+    sounds:
+      - {at: "5", name: "pool:click", gain: -15.0, pan: 0.0}
+
+  - name: hot_patch            # S4 · Bird's-eye top-down
+    lines: [6]
+    bg: {kind: blender, shot: s04_hot_patch, clock: shot, fps: 15}
+    sounds:
+      - {at: "6", name: "pool:riser", gain: -14.0, pan: 0.0}
+
+  - name: trim_spotlight       # S5 · Spotlight close-up, hard cut to doormat
+    lines: [7, 8]
+    bg: {kind: blender, shot: s05_trim_spotlight, clock: shot, fps: 15}
+    sounds:
+      - {at: "7$", name: "pool:impact", gain: -12.0, pan: -0.3}
+      - {at: "8", name: "pool:impact", gain: -17.0, pan: 0.35}
+
+  - name: drawing_desk         # S6 · Desk set change, deadpan hold
+    lines: [9]
+    bg: {kind: blender, shot: s06_drawing_desk, clock: shot, fps: 15}
+    sounds:
+      - {at: "9", name: "pool:paper", gain: -16.0, pan: 0.0}
+
+  - name: quote_card           # S7 · Framed quote card (study set, see world.yaml)
+    lines: [10]
+    bg: {kind: blender, shot: s07_quote_card, clock: shot, fps: 15}
+    sounds:
+      - {at: "10", name: "pool:pop", gain: -15.0, pan: 0.25}
+
+  - name: fins_reveal          # S8 · Wide pull-back, fins read on the glass
+    lines: [11, 12]
+    bg: {kind: blender, shot: s08_fins_reveal, clock: shot, fps: 15}
+    sounds:
+      - {at: "11", name: "pool:reveal", gain: -12.0, pan: -0.2}
+
+  - name: question_ots         # S9 · Over-the-shoulder question beat
+    lines: [13]
+    bg: {kind: blender, shot: s09_question_ots, clock: shot, fps: 15}
+    sounds:
+      - {at: "13", name: "pool:tick", gain: -20.0, pan: -0.25}
+
+  - name: payoff_loop          # S10 · Loop: reuses s01 framing so last frame == frame 0
+    lines: [14]
+    loop: true
+    bg: {kind: blender, shot: s01_cold_open, clock: shot, fps: 15}
+    sounds:
+      - {at: "14", name: "pool:whoosh", gain: -20.0, pan: -0.3}

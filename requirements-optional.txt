@@ -7,3 +7,5 @@ rembg>=2.0.60
 elevenlabs>=1.15.0
 google-genai>=1.0.0
 openai>=1.60.0
+# Voice QA: per-take pitch / whisper check (engine/voice.py) and prosody analysis:
+librosa>=0.10.0

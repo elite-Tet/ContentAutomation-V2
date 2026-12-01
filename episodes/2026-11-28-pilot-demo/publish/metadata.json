@@ -1,0 +1,39 @@
+{
+  "slug": "2026-11-28-pilot-demo",
+  "format": "long",
+  "thumbnails": {
+    "orientation": "horizontal_16x9",
+    "variant_A": "episodes/2026-11-28-pilot-demo/publish/thumb_A_16x9.jpg",
+    "variant_B": "episodes/2026-11-28-pilot-demo/publish/thumb_B_16x9.jpg"
+  },
+  "youtube": {
+    "title_A": "How Miniature Paper Cinema Works",
+    "title_B": "The Secret Mechanism Inside Every Story",
+    "description": "Every story hides a tiny mechanism behind the curtain.\n\nA miniature paper-cut breakdown exploring the real science and history behind Pilot Demo — Miniature Paper Cinema.\n\nChapters:\n0:00 S01 Study\n0:03 S02 Stage\n0:06 S03 Loop\n\n#Science #History #WhatIf",
+    "hashtags": [
+      "#Science",
+      "#History",
+      "#WhatIf"
+    ],
+    "tags": [
+      "what if",
+      "science explained",
+      "history facts",
+      "paper cut animation",
+      "mini documentary",
+      "thought experiment"
+    ],
+    "pinned_comment": "What would you have guessed before the twist? Drop your answer below!"
+  },
+  "tiktok": {
+    "short_title": "Pilot Demo — Miniature Paper Cinema",
+    "caption": "Pilot Demo — Miniature Paper Cinema #whatif #scienceexplained #papercut #mindblown #historyfacts"
+  },
+  "facebook": {
+    "short_title": "Pilot Demo — Miniature Paper Cinema",
+    "caption": "Pilot Demo — Miniature Paper Cinema\nWhat would you have guessed before the twist? Drop your answer below!\n#WhatIf #Science #History #Explained"
+  },
+  "instagram": {
+    "caption": "Pilot Demo — Miniature Paper Cinema\n\nWhat would you have guessed before the twist? Drop your answer below!\n#whatif #scienceexplained #papercut #mindblown #historyfacts"
+  }
+}

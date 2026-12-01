@@ -1,0 +1,163 @@
+# Channel 2 — Short-Form Episode Spec (9:16 1080x1920, 30 fps, Seamless Loop)
+# Hook B (Visual Countdown) — user-approved. L13 trails back into L1.
+# Voice updated per user feedback: switched to VoiceStudio `kurgesagt` (crisp Western
+# documentary pronunciation/R's), natural 1.0x speed, 0.34s inter-line gap + `|` clause pauses.
+title: "What If the Internet Went Dark for Exactly 24 Hours?"
+format: short
+loop: true
+push: 0.0
+world: world.yaml
+
+voice:                      # provider from brand/channel.yaml
+  provider: voicestudio
+  name: fright2
+  instruct: ""
+  fallback_provider: edge
+  fallback_name: en-US-BrianNeural
+  speed: 1.15
+  rate: "+15%"
+  pitch: "+0Hz"
+  lead: 0.15
+  tail: 0.12
+  gap: 0.10
+
+music:
+  mood: mystery
+  db: -15.0
+  duck_db: -10.5
+
+captions:                   # minimal: 2-word bursts, universal safe-zone band
+  max_words: 2
+  size: 58
+  y_vertical: 0.69
+  upper: true
+  linger: 0.12
+
+lines:
+  - {text: "At midnight, every router on Earth goes quiet | for exactly twenty-four hours.", chunk_pause: 0.28, gap: 0.20}
+  - {text: "And here's the twist: | [the lights stay on=GRID: STILL ON]. | Power grids mostly run on their own private control networks.", chunk_pause: 0.26, gap: 0.10}
+  - {text: "Hour one. | Card readers freeze. | Visa alone handles about [six hundred forty million=640M / DAY] payments a day. | [*Cash] is king again.", chunk_pause: 0.26, gap: 0.10}
+  - {text: "Hour three. | Your phone still knows where you are — GPS comes from satellites. | But the map? | Blank grey squares.", chunk_pause: 0.28, gap: 0.14}
+  - {text: "Hour six. | Offices lock out their own staff. | In 2021, [Facebook vanished=FACEBOOK 2021 - 6 HRS] for six hours, | and employee badges stopped opening doors.", chunk_pause: 0.26, gap: 0.10}
+  - {text: "Hour nine. | Airports go back to whiteboards. | In 2024, one bad update froze [eight and a half million=8.5M PCs] computers | and grounded flights.", chunk_pause: 0.26, gap: 0.14}
+  - {text: "Hour twelve. | Hospitals pull out paper charts | [healthcare took=HARDEST HIT] the biggest hit in that same crash.", chunk_pause: 0.28, gap: 0.18}
+  - {text: "Hour eighteen. | Supermarket restock orders live online… | so the trucks just wait.", chunk_pause: 0.30, gap: 0.14}
+  - {text: "Meanwhile, [three hundred sixty billion=360B EMAILS] emails quietly don't get sent. | Neighbours actually talk.", chunk_pause: 0.32, gap: 0.28}
+  - {text: "Hour twenty-four. | Everything [^reconnects] at once | and that's the risky part.", chunk_pause: 0.30, gap: 0.14}
+  - {text: "When Facebook came back, restarting every server together could jolt the power grid, | so engineers [switched them on slowly=SLOW RESTART].", chunk_pause: 0.26, gap: 0.22}
+  - {text: "One dark day won't end civilization. | It just shows how much of it hangs on one invisible thread.", chunk_pause: 0.30, gap: 0.18}
+  - {text: "So check the clock. | It's [almost midnight=23:59]…", chunk_pause: 0.30}
+
+scenes:
+  - name: s01_midnight_quiet
+    lines: [1]
+    music_mood: mystery
+    bg: {kind: blender, shot: s01_hook, clock: shot, fps: 15}
+    sounds:
+      - {at: "1", name: tick, gain: -18, pan: -0.3, repeat: 3, every: 0.5}
+      - {at: "1:quiet", name: whoosh, gain: -14, pan: 0.4}
+      - {at: "1:exactly", name: tension, gain: -20, pan: 0.0}
+
+  - name: s02_lights_stay_on
+    lines: [2]
+    music_mood: mystery
+    bg: {kind: blender, shot: s02_twist, clock: shot, fps: 15}
+    sounds:
+      - {at: "2:lights", name: reveal, gain: -14, pan: -0.25}
+      - {at: "2:power", name: paper, gain: -17, pan: 0.3}
+
+  - name: s03_cash_is_king
+    lines: [3]
+    music_mood: playful
+    bg: {kind: blender, shot: s03_cash, clock: shot, fps: 15}
+    sounds:
+      - {at: "3:freeze", name: click, gain: -15, pan: 0.35}
+      - {at: "3:visa", name: pop, gain: -17, pan: -0.2}
+      - {at: "3:cash-0.1", name: paper, gain: -14, pan: -0.4}
+
+  - name: s04_gps_blank_map
+    lines: [4]
+    music_mood: wonder
+    bg: {kind: blender, shot: s04_gps, clock: shot, fps: 15}
+    sounds:
+      - {at: "4:satellites-0.3", name: riser, gain: -18, pan: 0.45}
+      - {at: "4:but", name: whoosh, gain: -14, pan: -0.3}
+      - {at: "4:blank", name: paper, gain: -15, pan: 0.2}
+
+  - name: s05_badges_fail
+    lines: [5]
+    music_mood: playful
+    bg: {kind: blender, shot: s05_badge, clock: shot, fps: 15}
+    sounds:
+      - {at: "5:lock", name: click, gain: -15, pan: 0.4}
+      - {at: "5:badges", name: comedy, gain: -17, pan: -0.35}
+      - {at: "5:doors", name: click, gain: -16, pan: 0.3}
+
+  - name: s06_airport_whiteboards
+    lines: [6]
+    music_mood: tension
+    bg: {kind: blender, shot: s06_airport, clock: shot, fps: 15}
+    sounds:
+      - {at: "6:whiteboards", name: writing, gain: -15, pan: 0.35}
+      - {at: "6:froze", name: tension, gain: -19, pan: 0.0}
+      - {at: "6:grounded", name: impact, gain: -13, pan: -0.3}
+
+  - name: s07_paper_charts
+    lines: [7]
+    music_mood: tension
+    bg: {kind: blender, shot: s07_hospital, clock: shot, fps: 15}
+    sounds:
+      - {at: "7:paper", name: writing, gain: -16, pan: -0.25}
+      - {at: "7:healthcare", name: paper, gain: -17, pan: 0.3}
+
+  - name: s08_trucks_wait
+    lines: [8]
+    music_mood: ambient
+    bg: {kind: blender, shot: s08_trucks, clock: shot, fps: 15}
+    sounds:
+      - {at: "8:online", name: tick, gain: -18, pan: 0.4, repeat: 2, every: 0.45}
+      - {at: "8:trucks", name: ambience, gain: -20, pan: -0.4}
+
+  - name: s09_neighbours_talk
+    lines: [9]
+    music_mood: playful
+    bg: {kind: blender, shot: s09_neighbours, clock: shot, fps: 15}
+    sounds:
+      - {at: "9:emails", name: paper, gain: -15, pan: 0.35}
+      - {at: "9:neighbours", name: pop, gain: -17, pan: -0.3}
+
+  - name: s10_reconnect
+    lines: [10]
+    music_mood: dramatic
+    bg: {kind: blender, shot: s10_reconnect, clock: shot, fps: 15}
+    sounds:
+      - {at: "10", name: riser, gain: -16, pan: 0.0}
+      - {at: "10:reconnects", name: reveal, gain: -13, pan: 0.35}
+      - {at: "10:risky", name: impact, gain: -15, pan: -0.25}
+
+  - name: s11_slow_restart
+    lines: [11]
+    music_mood: dramatic
+    bg: {kind: blender, shot: s11_restart, clock: shot, fps: 15}
+    sounds:
+      - {at: "11:jolt", name: impact, gain: -16, pan: 0.4}
+      - {at: "11:engineers", name: click, gain: -17, pan: -0.3}
+      - {at: "11:switched", name: click, gain: -17, pan: -0.1}
+      - {at: "11:them", name: click, gain: -17, pan: 0.1}
+      - {at: "11:slowly", name: click, gain: -17, pan: 0.3}
+
+  - name: s12_invisible_thread
+    lines: [12]
+    music_mood: wonder
+    bg: {kind: blender, shot: s12_thread, clock: shot, fps: 15}
+    sounds:
+      - {at: "12", name: whoosh, gain: -16, pan: -0.35}
+      - {at: "12:thread", name: reveal, gain: -14, pan: 0.25}
+
+  - name: s13_almost_midnight
+    lines: [13]
+    loop: true
+    music_mood: mystery
+    bg: {kind: blender, shot: s13_loop, clock: shot, fps: 15}
+    sounds:
+      - {at: "13:clock", name: tick, gain: -17, pan: -0.3, repeat: 3, every: 0.5}

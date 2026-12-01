@@ -1,60 +1,48 @@
 ---
 name: build-3d-world
-description: Design and render declarative Blender 2.5D/3D paper-cut miniature worlds (world.yaml) synced to voice word timestamps, with cardstock rims, depth fog, DOF, camera paths, shot-level caching, and dual 16:9 / 9:16 framing.
+description: Design and render Channel 2's hybrid Three.js + Remotion 3D worlds with procedural hand-painted textures, world ink outlines, thin-lens DOF, HDR bloom, and Gemini paper-cut characters (NOINK billboards with scene lighting) + safe-zone kinetic captions.
 ---
 
-# build-3d-world (Declarative Blender Paper Dioramas)
+# build-3d-world (Three.js + Remotion + Gemini Paper-Cut Characters)
 
-Channel 2 never hardcodes raw frame math in giant Python scripts. Every 3D world is declared in `episodes/<slug>/world.yaml` and automatically synced to `voice/timings.json`.
+Channel 2 renders native **30 fps** hybrid 3D/2D animations inside `studio3d/` using **Three.js + `@remotion/three`** (GPU-accelerated via macOS Chrome ANGLE/Metal) — replacing slow Blender headless renders and eliminating background-prop scale mismatches.
 
-## Coordinate System (Blender Metres)
-- `X`: left (`-`) / right (`+`). Stations sit **14 m** apart (`x = 0, 14, 28...`).
-- `Y`: depth (`-` toward camera, `+` deeper into background). Typical camera `y = -8.5..-4.0`, hero cards `y = 0.2..1.5`, backdrop wall `y = 4.5..6.0`, foreground wipe cards `y = -2.2..-1.2`.
-- `Z`: height (`floor = -2.6`, eye level `z = 0.6..1.2`).
+## Core Architecture (`studio3d/src/core/`)
+1. **100% Code-Generated 3D Worlds (Zero Gemini Background Props!):**
+   - Never generate buildings, streets, cars, trees, or backgrounds with Gemini.
+   - Build all 3D geometry procedurally in `world_kit.ts` (streets, sidewalks, kerbs, brick/plaster buildings, skyscrapers, vehicles, rooms, machines) using `twoToneMat()` + procedural hand-painted Canvas2D textures from `paint.ts` (`asphalt`, `sidewalk`, `brickFacade`, `plasterFacade`, `glassTower`, `roofTiles`, `grass`, `cobble`).
+   - Always register background buildings in `cullSightLine()` so the camera never clips through a wall.
+2. **Gemini Paper-Cut Characters Only (`character.ts`):**
+   - Generate **only characters & hero story sprites** with Gemini, cut cleanly with local `/Users/macbook/.local/bin/rmbg`, and stage in `studio3d/public/ep/<slug>/`.
+   - Load them with `PaperCharacter` (automatically placed on the **`NOINK`** layer so world ink never outlines their quad, lit by **`cardShade()`** so they inherit the 3D scene sun tint & shadow gradient, grounded by **`blobMaterial`** soft contact shadows, with `unfold` / `pop` / `slide_up` paper entrances and walk bob).
+3. **Calibrated Post-Processing Stack (Order Matters!):**
+   - `InkPass` (world-only black ink outlines 5.1→3.3 px) → `LensBlur.pre` → `LensBlur.main` (thin-lens DOF focused on the character's eyes; `cInf: 0` for wides, `11–15` for CUs) → `BloomEffect` (HDR emissives > 1.0 only) → `ToneMappingEffect(NEUTRAL)` → `GradeEffect` (`day` / `golden` / `night`).
+4. **Measured Camera Grammar (`camera.ts`):**
+   - Zero dead static holds (automatic 0.22%/f creeping push-in on holds).
+   - Hard cuts on big jumps; `smootherstep` glides (18–40 f) within a set.
+   - 7-frame sign-flipping impact kicks (`KICKS`), 4–5° Dutch rolls on tension, 4-frame white flash after the hook (`FLASH_AT`).
+   - Land visual reactions **0–3 frames before** the spoken word in `words.json`.
+5. **Safe-Zone Kinetic Captions (`Captions.tsx`):**
+   - **ON by default** (`captions !== false`), positioned cleanly inside the Universal 9:16 Safe Zone (`x: 7%–83%`, `y: 65%–74%`).
 
-## Core `world.yaml` Structure
-```yaml
-fps: 15                       # Rendered at 15 fps for tactile paper stop-motion (2x faster!)
-engine: EEVEE                 # Fast GPU/Metal EEVEE with soft shadows + raytracing
-samples: 32                   # Draft mode automatically drops to 8 samples @ 360p
-paper_rim: 3                  # Auto white torn-cardstock rim (px) on cutout PNGs
-fog: {color: "#161B2E", start: 9.0, end: 26.0, density: 0.04}
+## Fast Commands (from `studio3d/`)
+- **Typecheck:** `npm run typecheck`
+- **Fast Storyboard Stills (Gate 3):**
+  ```bash
+  node scripts/stills.mjs <CompositionId> out/<slug>_stills/f_ 15,120,210,295,395,495 0.5
+  ```
+- **Final 30 fps MP4 Render (Gate 4):**
+  ```bash
+  node scripts/render.mjs <CompositionId> out/<slug>.mp4 1.0 17
+  ```
+- **Frame-by-Frame QA (`engine/short_qa.py`):**
+  ```bash
+  .venv/bin/python engine/short_qa.py studio3d/out/<slug>.mp4 episodes/<slug>/qa
+  ```
+  Checks every frame for black frames, unplanned white flashes, frozen spans (≥12 f), unplanned pop spikes (>3× median), per-shot luma/saturation, and EBU R128 loudness.
 
-stations:
-  - id: study
-    set: study                # Built-in modular sets: study, desk, gallery, street, hills, cosmos, stage
-    x: 0
-    palette: midnight_gold    # midnight_gold | parchment_sage | crimson_archive | twilight_teal
-
-cards:
-  - id: narrator_prop
-    png: art/clock_nobg.png
-    x: 0.0
-    y: 0.8
-    z: -2.6
-    h: 3.4
-    face: 0.35                # Subtle turn toward camera (capped at 25 deg)
-    sway: 1.0                 # Subtle paper breath
-    show: ["1", "3$"]         # Voice time-refs!
-
-shots:
-  - id: s01_hook
-    during: ["1", "2$"]
-    cam:
-      from: [0.0, -7.8, 0.8]
-      to:   [0.0, -5.2, 1.0]
-      look: [0.0,  0.8, 0.4]
-      lens: [32, 42]
-      dof: {focus: [0.0, 0.8, 0.4], fstop: 2.8}
-    # Optional vertical reframing when repurposing 16:9 -> 9:16:
-    cam_9x16:
-      from: [0.0, -9.2, 0.8]
-      to:   [0.0, -6.5, 1.0]
-```
-
-## Directing Rules for Miniature 3D Cinema
-1. **Always have ≥ 3 depth planes:** foreground framing element (`y ≈ -1.8`), hero midground (`y ≈ 0.5–1.2`), textured diorama backdrop (`y ≈ 4.5+`).
-2. **Never static slideshows:** Every shot moves intentionally (push-in for curiosity, pull-back for reveal, gentle orbit ≤ 25°, or tracking follow).
-3. **Hard cut across stations, glide within a set:** Unless following a physical object (a glowing line, coin, or flying letter) across a foreground wipe card, use a crisp cut between stations rather than gliding across empty void.
-4. **Always run `--draft --stills` first:** Check framing, lighting, and `previews/storyboard.png` in seconds before committing to a full 1080p render.
-5. **Loop shots:** For 9:16 shorts, ensure the last shot's final camera & prop state matches shot 1's opening frame (`loop_to_start: true`).
+## Three.js Narrator, Scale & Visibility (current default engine)
+- Narrator: one `char_narrator` card, `h: 1.70`, `show: ["start","end"]`, driven by `path:` keyframes (`at:` time-ref, `pos: [x, 0.0, z]`, `action: walk|idle_talk|reactions|turn|<extra>`, optional `pose_idx`). The 8-frame kit in `assets/cast/host/` (see `brand/sprite_kit.md`) is auto-wired; extra poses via `sprite_sets: {name: [png]}`. Walk = 8 fps stride-locked (no foot sliding), idle/talk 6 fps, run 10 fps; direction picks front/back/side sets, side auto-flips.
+- Scale is enforced at compile (`engine/three_runner._real_world_height`): humans 1.55–1.85 m, trees ≥ 6 m, redwoods ≥ 9 m, rockets ≥ 7 m, buildings ≥ 7 m, cars 1.35–1.7 m; props in one category keep their relative sizes. Opt out per card with `scale_lock: true`.
+- Ink outline is baked into every staged cutout (`_ink.png`); `outline: false` disables it.
+- Visibility gate (`ensure_characters_visible`): renders 1/4-res mask stills (character white, world + props black, occlusion kept) for 3 frames per shot; any shot with < 0.2 % character pixels is auto-reframed up to 3× and the render stops with `previews/visibility_report.txt` if it still fails. Cached by scene hash in `previews/visibility_cache.json`.

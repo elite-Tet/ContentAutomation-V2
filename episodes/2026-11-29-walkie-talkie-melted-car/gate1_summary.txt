@@ -1,0 +1,30 @@
+Episode: 2026-11-29-walkie-talkie-melted-car (Short, 9:16, loop, ~64 s)
+Hook: curiosity_gap · Structure: problem_to_resolution · Palette: sunrise_gold (bright noon, time_of_day: day) · Opening set: bright_sunny_london (all new vs pilot).
+
+⚠️ Overlap: 2026-11-28-how-one-tiny-design-mistake-made-a-skyscraper-me covers the same story (storyboard gate). Pick one to ship.
+
+Hooks (thumb):
+A: London’s Death Ray: How a Skyscraper Melted a Jaguar (DEATH RAY)
+B: The Skyscraper That Melted Cars (BUILDING MELTED CAR)
+C: This Building Fried a Jaguar (117°C SUNBEAM)
+
+Fact fixes: ~2 hrs not seconds; only plastic trim warped (no collapse/metal melt); UP TO 117°C.
+
+Script (12 lines, loops 12→1; excerpt):
+1. In 2013, a London skyscraper melted a parked Jaguar.
+2. Not with fire. With sunlight.
+3. The Walkie-Talkie's south face curves inward, like a giant glass bowl.
+4. And a curved mirror doesn't scatter sunlight. It funnels it.
+5. Every pane aims at one patch of Eastcheap — a focal point.
+6. Martin Lindsay parked his Jaguar XJ right in that spot.
+7. Two hours later: mirror drooped, badge softened, panels warped.
+8. Reporters measured up to 117°C — hot enough to fry an egg on the pavement. So they did.
+9. A barbershop's carpet got scorched. The press renamed it the Walkie-Scorchie.
+10. The fix? A permanent sunshade of horizontal fins.
+11. The developer even paid for the Jaguar's repairs.
+12. So next time you park in the sunshine, look up — and check which building is aiming at you, because… (→1)
+
+Shots: low macro, worm's-eye façade, beam-follow dolly, OTS, low pull-back; no top-down; daylight.
+Cast: Sample B businessman ×4 poses; car normal→smoking(2x2)→melted; tower bare→sunshade; egg (2x2), barbershop, sunbeam.
+
+Reply "approve" to proceed to voice + cast sheet.

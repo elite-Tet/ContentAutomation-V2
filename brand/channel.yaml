@@ -26,17 +26,22 @@ formats:
     loop: false
 
 voice:
-  provider: "voicestudio"            # voicestudio (local voice clone) | edge | elevenlabs | openai
-  name: "fright"                     # Your VoiceStudio saved clone name/ID (replace once you record a dedicated ch2 clone)
-  instruct: ""                       # Leave empty for natural voice clones (OmniVoice uses ref audio tone)
+  provider: "voicestudio"            # voicestudio (local voice clone/design) | edge | elevenlabs | openai
+  name: "Storyteller US"             # Original VoiceStudio young adult US storyteller voice
+  engine_id: "omnivoice"             # ONE steady narrator voice. VoxCPM2 is installed but re-clones per take: it
+                                     # drifted 96->376 Hz and whispered some lines ("voice keeps switching"), so it is off.
+  ref_f0: 105                        # narrator's normal pitch (Hz) for the zero-shot engine pitch check
+  instruct: ""                       # Leave empty so VoiceStudio uses the saved voice profile directly
   fallback_provider: "edge"
   fallback_name: "en-US-BrianNeural"
-  secondary_voice: "en-US-AvaNeural" # Optional second voice for quotes/dialogues
-  rate: "+4%"
+  secondary_voice: ""                # Disabled: ALWAYS use only ONE locked voice (Storyteller US)
+  speed: 0.96                        # 2026-12-01: OmniVoice honours speed; unhurried, never rushed
+  rate: "+0%"
   pitch: "+0Hz"
-  lead: 0.20
-  tail: 0.20
-  gap: 0.16
+  lead: 0.15
+  tail: 0.15
+  gap: 0.28                          # real breath between lines (user: "no pause")
+  chunk_pause: 0.24                  # pause at `|` beats
 
 palette:
   parchment: "#F4ECD8"
@@ -81,8 +86,9 @@ captions:
 audio:
   lufs: -14.0
   true_peak: -1.0
-  music_db: -15.0
-  duck_db: -10.5
+  music_db: -4.5        # user feedback 2026-12-01: music must be clearly audible on phone speakers
+  duck_db: -4.0         # gentle dip under the voice (music ~7 dB below speech)
+  sfx_db: 9.0           # sound effects peak near voice level
   stereo_width: 0.85
 
 safe_zones:
