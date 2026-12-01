@@ -1,0 +1,40 @@
+# Channel 2 — Short-Form Episode Spec (9:16 1080x1920, 30 fps, Seamless Loop)
+title: "1. The Heist / Con Artist Story: The Man Who Sold the Eiffel Tower (Twice)"
+format: short
+loop: true
+push: 0.0
+
+voice:
+  provider: edge
+  name: en-US-BrianNeural
+  rate: "+4%"
+  pitch: "+0Hz"
+  lead: 0.20
+  tail: 0.20
+  gap: 0.16
+
+music:
+  mood: mystery       # mystery | tension | wonder | dramatic | upbeat
+  db: -15.0
+  duck_db: -10.5
+
+lines:
+  - "Line 1 — Drop straight into the paradox or mystery."
+  - "Line 2 — Show the [common illusion] everyone believes."
+  - {text: "Line 3 — Now flip it with the [*real mechanism].", gap: 0.35}
+  - "Line 4 — Leave one memorable question — and that's why..."
+
+scenes:
+  - name: hook
+    lines: [1]
+    bg: {kind: blender, shot: s01_hook, clock: shot, fps: 15}
+  - name: illusion
+    lines: [2]
+    bg: {kind: blender, shot: s02_reveal, clock: shot, fps: 15}
+  - name: twist
+    lines: [3]
+    bg: {kind: blender, shot: s03_twist, clock: shot, fps: 15}
+  - name: payoff_loop
+    lines: [4]
+    loop: true
+    bg: {kind: blender, shot: s01_hook, clock: shot, fps: 15}

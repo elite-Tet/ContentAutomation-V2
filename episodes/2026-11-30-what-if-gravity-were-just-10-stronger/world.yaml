@@ -1,0 +1,871 @@
+fps: 15
+engine: EEVEE
+samples: 16
+paper_rim: 3
+dust: true
+world_color: '#A8CBE0'
+world_strength: 1.18
+stations:
+- id: town
+  set: hills
+  x: 0.0
+  palette: parchment_sage
+  time_of_day: day
+- id: forest
+  set: forest
+  x: 0.0
+  time_of_day: day
+- id: launchpad
+  set: launchpad
+  x: 0.0
+  time_of_day: golden
+meshes:
+- id: coastal_terracotta_shop
+  kind: building
+  x: -6.2
+  y: 15.5
+  z: -2.6
+  y_three: 0.0
+  z_three: -15.5
+  w: 5.2
+  d: 4.4
+  h: 7.4
+  color: '#D98A6C'
+  roof_color: '#7B4A3A'
+  window_color: '#CBE4F2'
+  window_emit: 0.16
+  station: town
+- id: coastal_cream_shop
+  kind: building
+  x: 6.4
+  y: 16.5
+  z: -2.6
+  y_three: 0.0
+  z_three: -16.5
+  w: 5.0
+  d: 4.4
+  h: 6.8
+  color: '#E4D6BE'
+  roof_color: '#6A5448'
+  window_color: '#CBE4F2'
+  window_emit: 0.16
+  station: town
+- id: coastal_curved_tower
+  kind: curved_tower
+  x: 2.8
+  y: 27.5
+  z: -2.6
+  y_three: 0.0
+  z_three: -27.5
+  w: 5.0
+  d: 4.5
+  h: 15.0
+  color: '#E6DBC5'
+  glass_color: '#8EC3DF'
+  station: town
+- id: promenade_parked_car
+  kind: car
+  x: -4.2
+  y: 11.2
+  z: -2.6
+  y_three: 0.0
+  z_three: -11.2
+  rot_y: 0.25
+  station: town
+- id: coastal_pine_left
+  kind: tree
+  x: -4.4
+  y: 19.0
+  z: -2.6
+  y_three: 0.0
+  z_three: -19.0
+  w: 3.4
+  d: 3.4
+  h: 6.4
+  color: '#4F7B4E'
+  station: town
+- id: coastal_pine_right
+  kind: tree
+  x: 4.5
+  y: 13.0
+  z: -2.6
+  y_three: 0.0
+  z_three: -13.0
+  w: 3.0
+  d: 3.0
+  h: 5.6
+  color: '#5D8B58'
+  station: town
+- id: gravity_pressure_beam
+  kind: sunbeam
+  x: 0.2
+  y: 2.0
+  z: 6.0
+  y_three: 14.0
+  z_three: -2.0
+  to:
+  - 0.0
+  - 0.2
+  - -0.4
+  show:
+  - '5'
+  - 5$
+  station: town
+- id: rocket_launch_beam
+  kind: sunbeam
+  x: 1.8
+  y: 3.5
+  z: 6.5
+  y_three: 15.0
+  z_three: -3.5
+  to:
+  - 0.65
+  - 0.2
+  - -1.2
+  show:
+  - '11'
+  - 12$
+  station: launchpad
+- id: sky_cloud_left
+  kind: cloud
+  x: -2.2
+  y: 14.0
+  z: 7.4
+  scale: 1.6
+  drift_x: 0.6
+- id: sky_cloud_right
+  kind: cloud
+  x: 3.0
+  y: 16.0
+  z: 8.0
+  scale: 1.8
+  drift_x: 0.5
+cards:
+- id: char_narrator
+  png: art/char_curious_nobg.png
+  h: 1.7
+  show:
+  - start
+  - end
+  enter: none
+  sprite_sets:
+    curious:
+    - art/char_curious_nobg.png
+    backpack:
+    - art/char_heavy_slump_nobg.png
+    ears:
+    - art/char_shocked_ears_nobg.png
+    point_up:
+    - art/char_pointing_up_nobg.png
+    explain:
+    - art/char_explaining_hands_nobg.png
+    facepalm:
+    - art/char_deadpan_facepalm_nobg.png
+  path:
+  - at: start
+    pos: &id001
+    - 0.0
+    - 0.08
+    - 0.0
+    action: curious
+  - at: 1:right
+    pos: *id001
+    action: idle_talk
+  - at: 2:wearing
+    pos: *id001
+    action: backpack
+  - at: '4'
+    pos: *id001
+    action: ears
+  - at: '5'
+    pos: *id001
+    action: point_up
+  - at: 5:like
+    pos: *id001
+    action: idle_talk
+  - at: 5:land
+    pos: *id001
+    action: walk
+  - at: 5$-0.03
+    pos:
+    - 2.2
+    - 0.08
+    - 0.3
+    action: walk
+  - at: 5$
+    pos:
+    - -2.0
+    - 0.08
+    - 0.6
+    action: walk
+  - at: 6:ridge
+    pos: &id002
+    - -0.85
+    - 0.08
+    - 0.35
+    action: point_up
+  - at: '7'
+    pos: *id002
+    action: idle_talk
+  - at: 8:shrink
+    pos: *id002
+    action: explain
+  - at: '9'
+    pos: *id002
+    action: idle_talk
+  - at: 9:until-0.03
+    pos:
+    - -0.85
+    - 0.08
+    - 0.35
+    action: idle_talk
+  - at: 9:until
+    pos:
+    - -2.8
+    - 0.08
+    - 0.7
+    action: walk
+  - at: '10'
+    pos: &id003
+    - -0.9
+    - 0.08
+    - -0.2
+    action: idle_talk
+  - at: 11:exponential
+    pos: *id003
+    action: point_up
+  - at: 12:microwave
+    pos: *id003
+    action: facepalm
+  - at: 12$
+    pos: *id003
+    action: walk
+  - at: 13:leg
+    pos: *id001
+    action: idle_talk
+  - at: 13:paper
+    pos: *id001
+    action: curious
+- id: prop_redwood_tall
+  png: art/prop_redwood_tall_nobg.png
+  x: 0.85
+  y: 2.0
+  z: -2.6
+  y_three: 0.08
+  z_three: -0.65
+  h: 3.2
+  face: 0.2
+  sway: 0.35
+  bob: 0.0
+  thickness: 0.03
+  enter: unfold
+  enter_frames: 8
+  show:
+  - 5$
+  - 7$
+- id: prop_redwood_stubby
+  png: art/prop_redwood_stubby_nobg.png
+  x: 0.52
+  y: 2.0
+  z: -2.6
+  y_three: 0.08
+  z_three: -0.55
+  h: 2.45
+  face: 0.2
+  sway: 0.3
+  bob: 0.0
+  thickness: 0.03
+  enter: pop
+  enter_frames: 7
+  show:
+  - 7$
+  - 9:until
+- id: prop_rocket_1g
+  png: art/prop_rocket_1g_nobg.png
+  x: 0.65
+  y: 2.4
+  z: -2.6
+  y_three: 0.08
+  z_three: -1.2
+  h: 3.1
+  face: 0.15
+  sway: 0.2
+  bob: 0.0
+  thickness: 0.03
+  enter: slide_up
+  enter_frames: 8
+  show:
+  - 9:until
+  - '11'
+- id: prop_rocket_11g
+  png: art/prop_rocket_11g_nobg.png
+  x: 0.65
+  y: 2.4
+  z: -2.6
+  y_three: 0.08
+  z_three: -1.2
+  h: 3.2
+  face: 0.15
+  sway: 0.25
+  bob: 0.0
+  thickness: 0.03
+  enter: pop
+  enter_frames: 7
+  show:
+  - '11'
+  - 11$
+- id: prop_microwave_sat
+  png: art/prop_microwave_sat_nobg.png
+  x: 0.75
+  y: 1.2
+  z: -1.2
+  y_three: 1.05
+  z_three: 0.25
+  h: 1.55
+  face: 0.35
+  sway: 1.2
+  bob: 0.06
+  thickness: 0.02
+  enter: unfold
+  enter_frames: 8
+  show:
+  - 11$
+  - 12$
+- id: prop_rocket_11g_bg
+  png: art/prop_rocket_11g_nobg.png
+  x: -0.05
+  y: 4.0
+  z: -2.6
+  y_three: 0.08
+  z_three: -3.2
+  h: 3.2
+  face: 0.12
+  sway: 0.18
+  bob: 0.0
+  thickness: 0.03
+  enter: none
+  show:
+  - 11$
+  - 12$
+tubes:
+- a:
+  - -0.45
+  - 0.7
+  - 0.35
+  b:
+  - -0.45
+  - 0.7
+  - -0.35
+  r: 0.045
+  r2: 0.012
+  color: '#E9A825'
+  emit: 2.0
+  show:
+  - 1$
+  - 3$
+- a:
+  - 0.0
+  - 0.7
+  - 0.45
+  b:
+  - 0.0
+  - 0.7
+  - -0.25
+  r: 0.05
+  r2: 0.014
+  color: '#E9A825'
+  emit: 2.2
+  show:
+  - 1$
+  - 3$
+- a:
+  - 0.45
+  - 0.7
+  - 0.35
+  b:
+  - 0.45
+  - 0.7
+  - -0.35
+  r: 0.045
+  r2: 0.012
+  color: '#E9A825'
+  emit: 2.0
+  show:
+  - 1$
+  - 3$
+- a:
+  - -0.62
+  - 0.55
+  - -1.6
+  b:
+  - -0.62
+  - 0.55
+  - -1.12
+  r: 0.042
+  r2: 0.042
+  color: '#E04844'
+  emit: 2.5
+  show:
+  - '3'
+  - 3$
+- a:
+  - -4.0
+  - 5.5
+  - 2.8
+  b:
+  - 4.0
+  - 5.5
+  - 2.8
+  r: 0.06
+  r2: 0.06
+  color: '#F7C948'
+  emit: 1.9
+  show:
+  - 4$
+  - 5$
+- a:
+  - 0.25
+  - 2.0
+  - -2.5
+  b:
+  - 0.25
+  - 2.0
+  - 0.6
+  r: 0.065
+  r2: 0.04
+  color: '#38D4F5'
+  emit: 2.4
+  show:
+  - 5$
+  - 7$
+- a:
+  - 1.35
+  - 2.4
+  - -2.5
+  b:
+  - 1.35
+  - 2.4
+  - 0.7
+  r: 0.075
+  r2: 0.1
+  color: '#F5A623'
+  emit: 2.6
+  show:
+  - '11'
+  - 12$
+tags:
+- id: gravity_hook
+  text: • 1.0G → 1.1G
+  x: 0.0
+  y: 0.6
+  z: -0.15
+  h: 0.34
+  enter: unfold
+  enter_frames: 6
+  show:
+  - '1'
+  - 1$
+- id: backpack_weight
+  text: • +15 LBS NONSTOP
+  x: 0.15
+  y: 0.6
+  z: -0.15
+  h: 0.32
+  enter: pop
+  enter_frames: 6
+  show:
+  - '2'
+  - 3$
+- id: air_pressure
+  text: • AIR PRESSURE +10%
+  x: 0.0
+  y: 1.8
+  z: 0.4
+  h: 0.42
+  enter: unfold
+  enter_frames: 7
+  show:
+  - '5'
+  - 5$
+- id: redwood_limit
+  text: '• MAX LIMIT: 130M'
+  x: 0.85
+  y: 2.0
+  z: 0.75
+  h: 0.4
+  enter: pop
+  enter_frames: 6
+  show:
+  - '7'
+  - 7$
+- id: redwood_ceiling
+  text: • -10M CEILING
+  x: 0.55
+  y: 2.0
+  z: 0.3
+  h: 0.38
+  enter: pop
+  enter_frames: 6
+  show:
+  - '8'
+  - 8$
+- id: rocket_fuel
+  text: • ~90% FUEL
+  x: 0.9
+  y: 2.4
+  z: -0.8
+  h: 0.38
+  enter: pop
+  enter_frames: 6
+  show:
+  - '10'
+  - 10$
+- id: rocket_math
+  text: • EXPONENTIAL MATH
+  x: 0.65
+  y: 2.4
+  z: 0.75
+  h: 0.4
+  enter: unfold
+  enter_frames: 7
+  show:
+  - '11'
+  - 11$
+- id: payload_cut
+  text: • PAYLOAD -50%
+  x: 0.75
+  y: 1.2
+  z: 0.55
+  h: 0.36
+  enter: pop
+  enter_frames: 6
+  show:
+  - '12'
+  - 12$
+- id: gravity_loop
+  text: • 1.0G → 1.1G
+  x: 0.0
+  y: 0.6
+  z: -0.15
+  h: 0.34
+  enter: ''
+  show:
+  - '13'
+  - 13$
+shots:
+- id: s01_hook
+  during:
+  - '1'
+  - 1$
+  light: day
+  note: Exact Frame 0 loop anchor — centered eye-level sunlit coastal promenade shot
+  cam:
+    from:
+    - 0.0
+    - -5.2
+    - -1.25
+    to:
+    - 0.0
+    - -4.3
+    - -1.25
+    look:
+    - 0.0
+    - 0.6
+    - -1.15
+    look_to:
+    - 0.0
+    - 0.6
+    - -1.15
+    lens:
+    - 36
+    - 40
+    ease: smooth
+    arc_deg: 0.0
+    handheld: 0.0
+    dof:
+      focus:
+      - 0.0
+      - 0.6
+      - -1.15
+      fstop: 2.8
+  station: town
+- id: s02_weight
+  during:
+  - '2'
+  - 3$
+  light: day
+  note: Close-medium 3/4 push-in on narrator carrying permanent 15-lb backpack
+  cam:
+    from:
+    - 1.6
+    - -4.4
+    - -1.3
+    to:
+    - 1.2
+    - -3.6
+    - -1.4
+    look:
+    - 0.0
+    - 0.6
+    - -1.2
+    look_to:
+    - 0.0
+    - 0.6
+    - -1.25
+    lens:
+    - 40
+    - 46
+    ease: snap
+    arc_deg: -14.0
+    handheld: 0.03
+    dof:
+      focus:
+      - 0.0
+      - 0.6
+      - -1.25
+      fstop: 2.6
+  station: town
+- id: s03_ear_pop
+  during:
+  - '4'
+  - 4$
+  light: day
+  note: Punchy left 3/4 reaction cut on ear-pop surprise beat
+  cam:
+    from:
+    - -1.8
+    - -4.6
+    - -1.25
+    to:
+    - -1.3
+    - -3.9
+    - -1.2
+    look:
+    - -0.15
+    - 0.6
+    - -1.1
+    look_to:
+    - -0.15
+    - 0.6
+    - -1.1
+    lens:
+    - 42
+    - 46
+    ease: snap
+    arc_deg: 14.0
+    handheld: 0.03
+    dof:
+      focus:
+      - -0.15
+      - 0.6
+      - -1.1
+      fstop: 2.8
+  station: town
+- id: s04_heavy_sky
+  during:
+  - '5'
+  - 5$
+  light: golden
+  note: Pressing crane-down shot as heavier atmosphere squeezes sea-level air 10%
+    denser
+  cam:
+    from:
+    - 0.0
+    - -5.8
+    - -0.6
+    to:
+    - 0.0
+    - -4.8
+    - -1.15
+    look:
+    - 0.0
+    - 0.8
+    - -1.1
+    look_to:
+    - 0.0
+    - 0.8
+    - -1.15
+    lens:
+    - 32
+    - 36
+    ease: smooth
+    arc_deg: 12.0
+    handheld: 0.03
+    dof:
+      focus:
+      - 0.0
+      - 0.6
+      - -1.1
+      fstop: 3.2
+  station: town
+- id: s05_redwoods
+  during:
+  - '6'
+  - 7$
+  light: day
+  note: Wide hero front push-in framing narrator left + towering 1.0g redwood right
+  cam_from:
+  - -0.3
+  - 0.45
+  - 7.2
+  cam_to:
+  - -0.2
+  - 0.45
+  - 6.6
+  look_from:
+  - 0.0
+  - 1.4
+  - -0.4
+  look_to:
+  - 0.0
+  - 1.6
+  - -0.4
+  fov: 52
+  station: forest
+- id: s06_redwood_shrink
+  during:
+  - '8'
+  - 9:until
+  light: day
+  note: Crisp 3/4 medium cut showing narrator beside shrunk stubby 1.1g redwood
+  cam:
+    from:
+    - 1.7
+    - -4.6
+    - -1.25
+    to:
+    - 1.2
+    - -3.9
+    - -1.25
+    look:
+    - 0.0
+    - 1.0
+    - -1.0
+    look_to:
+    - 0.0
+    - 1.0
+    - -1.0
+    lens:
+    - 38
+    - 42
+    ease: snap
+    arc_deg: -14.0
+    handheld: 0.03
+    dof:
+      focus:
+      - 0.1
+      - 1.0
+      - -1.0
+      fstop: 2.8
+  station: forest
+- id: s07_rockets
+  during:
+  - 9:until
+  - 11$
+  light: golden
+  note: Dramatic golden-hour 3/4 push-in framing narrator left + cutaway rocket swapping
+    1.0g -> 1.1g right
+  cam:
+    from:
+    - -2.0
+    - -5.0
+    - -1.2
+    to:
+    - -1.3
+    - -4.2
+    - -1.15
+    look:
+    - 0.0
+    - 1.4
+    - -0.75
+    look_to:
+    - 0.0
+    - 1.4
+    - -0.75
+    lens:
+    - 34
+    - 38
+    ease: snap
+    arc_deg: 16.0
+    handheld: 0.03
+    dof:
+      focus:
+      - 0.2
+      - 1.6
+      - -0.75
+      fstop: 3.2
+  station: launchpad
+- id: s08_microwave
+  during:
+  - '12'
+  - 12$
+  light: day
+  note: Deadpan punchline hero wide-medium framing facepalm narrator left, microwave-sat
+    right, strained rocket behind
+  cam:
+    from:
+    - 0.0
+    - -5.8
+    - -0.9
+    to:
+    - 0.0
+    - -4.8
+    - -1.2
+    look:
+    - 0.0
+    - 1.0
+    - -0.95
+    look_to:
+    - 0.0
+    - 1.0
+    - -0.95
+    lens:
+    - 32
+    - 38
+    ease: snap
+    arc_deg: -12.0
+    handheld: 0.025
+    dof:
+      focus:
+      - 0.0
+      - 1.0
+      - -0.95
+      fstop: 2.8
+  station: launchpad
+- id: s09_loop
+  during:
+  - '13'
+  - 13$
+  light: day
+  note: Clean return to exact Frame 0 framing & lighting on sunlit promenade for seamless
+    loop
+  cam:
+    from:
+    - 0.0
+    - -5.2
+    - -1.25
+    to:
+    - 0.0
+    - -4.3
+    - -1.25
+    look:
+    - 0.0
+    - 0.6
+    - -1.15
+    look_to:
+    - 0.0
+    - 0.6
+    - -1.15
+    lens:
+    - 36
+    - 40
+    ease: smooth
+    arc_deg: 0.0
+    handheld: 0.0
+    dof:
+      focus:
+      - 0.0
+      - 0.6
+      - -1.15
+      fstop: 2.8
+  station: town

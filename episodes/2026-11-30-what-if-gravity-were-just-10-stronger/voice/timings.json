@@ -1,0 +1,1063 @@
+{
+ "provider": "voicestudio",
+ "voice": "Storyteller US",
+ "rate": "+0%",
+ "total": 65.29,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Ten percent stronger gravity... sounds harmless. Right?",
+   "file": "line01.wav",
+   "start": 0.12,
+   "end": 3.304,
+   "dur": 3.184,
+   "words": [
+    {
+     "w": "Ten",
+     "start": 0.12,
+     "end": 0.24
+    },
+    {
+     "w": "percent",
+     "start": 0.24,
+     "end": 0.5
+    },
+    {
+     "w": "stronger",
+     "start": 0.5,
+     "end": 0.78
+    },
+    {
+     "w": "gravity...",
+     "start": 0.78,
+     "end": 1.22
+    },
+    {
+     "w": "sounds",
+     "start": 1.874,
+     "end": 2.094
+    },
+    {
+     "w": "harmless.",
+     "start": 2.094,
+     "end": 2.494
+    },
+    {
+     "w": "Right?",
+     "start": 3.014,
+     "end": 3.134
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "You wouldn't get crushed. You'd just be wearing a fifteen-pound backpack... that never comes off.",
+   "file": "line02.wav",
+   "start": 3.864,
+   "end": 8.613,
+   "dur": 4.749,
+   "words": [
+    {
+     "w": "You",
+     "start": 3.864,
+     "end": 3.924
+    },
+    {
+     "w": "wouldn't",
+     "start": 3.924,
+     "end": 4.104
+    },
+    {
+     "w": "get",
+     "start": 4.104,
+     "end": 4.204
+    },
+    {
+     "w": "crushed.",
+     "start": 4.204,
+     "end": 4.484
+    },
+    {
+     "w": "You'd",
+     "start": 5.054,
+     "end": 5.114
+    },
+    {
+     "w": "just",
+     "start": 5.114,
+     "end": 5.234
+    },
+    {
+     "w": "be",
+     "start": 5.234,
+     "end": 5.414
+    },
+    {
+     "w": "wearing",
+     "start": 5.414,
+     "end": 5.614
+    },
+    {
+     "w": "a",
+     "start": 5.614,
+     "end": 5.794
+    },
+    {
+     "w": "fifteen-pound",
+     "start": 5.794,
+     "end": 6.594
+    },
+    {
+     "w": "backpack...",
+     "start": 6.594,
+     "end": 6.934
+    },
+    {
+     "w": "that",
+     "start": 7.663,
+     "end": 7.743
+    },
+    {
+     "w": "never",
+     "start": 7.743,
+     "end": 7.863
+    },
+    {
+     "w": "comes",
+     "start": 7.863,
+     "end": 8.143
+    },
+    {
+     "w": "off.",
+     "start": 8.143,
+     "end": 8.383
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Your heart pumps harder, just to feed your brain. Congrats. Earth just booked you permanent leg day.",
+   "file": "line03.wav",
+   "start": 9.163,
+   "end": 13.882,
+   "dur": 4.719,
+   "words": [
+    {
+     "w": "Your",
+     "start": 9.163,
+     "end": 9.223
+    },
+    {
+     "w": "heart",
+     "start": 9.223,
+     "end": 9.443
+    },
+    {
+     "w": "pumps",
+     "start": 9.443,
+     "end": 9.663
+    },
+    {
+     "w": "harder,",
+     "start": 9.663,
+     "end": 10.023
+    },
+    {
+     "w": "just",
+     "start": 10.023,
+     "end": 10.403
+    },
+    {
+     "w": "to",
+     "start": 10.403,
+     "end": 10.563
+    },
+    {
+     "w": "feed",
+     "start": 10.563,
+     "end": 10.723
+    },
+    {
+     "w": "your",
+     "start": 10.723,
+     "end": 10.923
+    },
+    {
+     "w": "brain.",
+     "start": 10.923,
+     "end": 11.143
+    },
+    {
+     "w": "Congrats.",
+     "start": 11.596,
+     "end": 11.936
+    },
+    {
+     "w": "Earth",
+     "start": 12.216,
+     "end": 12.276
+    },
+    {
+     "w": "just",
+     "start": 12.276,
+     "end": 12.476
+    },
+    {
+     "w": "booked",
+     "start": 12.476,
+     "end": 12.716
+    },
+    {
+     "w": "you",
+     "start": 12.716,
+     "end": 12.896
+    },
+    {
+     "w": "permanent",
+     "start": 12.896,
+     "end": 13.176
+    },
+    {
+     "w": "leg",
+     "start": 13.176,
+     "end": 13.456
+    },
+    {
+     "w": "day.",
+     "start": 13.456,
+     "end": 13.696
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Wait... feel that pop in your ears?",
+   "file": "line04.wav",
+   "start": 14.512,
+   "end": 16.249,
+   "dur": 1.737,
+   "words": [
+    {
+     "w": "Wait...",
+     "start": 14.512,
+     "end": 14.652
+    },
+    {
+     "w": "feel",
+     "start": 15.001,
+     "end": 15.101
+    },
+    {
+     "w": "that",
+     "start": 15.101,
+     "end": 15.201
+    },
+    {
+     "w": "pop",
+     "start": 15.201,
+     "end": 15.361
+    },
+    {
+     "w": "in",
+     "start": 15.361,
+     "end": 15.541
+    },
+    {
+     "w": "your",
+     "start": 15.541,
+     "end": 15.641
+    },
+    {
+     "w": "ears?",
+     "start": 15.641,
+     "end": 15.841
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Gravity drags the whole sky down. Sea-level air gets ten percent denser... like standing a meter underwater. On dry land.",
+   "file": "line05.wav",
+   "start": 16.819,
+   "end": 23.323,
+   "dur": 6.504,
+   "words": [
+    {
+     "w": "Gravity",
+     "start": 16.819,
+     "end": 17.059
+    },
+    {
+     "w": "drags",
+     "start": 17.059,
+     "end": 17.399
+    },
+    {
+     "w": "the",
+     "start": 17.399,
+     "end": 17.519
+    },
+    {
+     "w": "whole",
+     "start": 17.519,
+     "end": 17.679
+    },
+    {
+     "w": "sky",
+     "start": 17.679,
+     "end": 17.959
+    },
+    {
+     "w": "down.",
+     "start": 17.959,
+     "end": 18.259
+    },
+    {
+     "w": "Sea-level",
+     "start": 18.655,
+     "end": 18.995
+    },
+    {
+     "w": "air",
+     "start": 18.995,
+     "end": 19.235
+    },
+    {
+     "w": "gets",
+     "start": 19.235,
+     "end": 19.515
+    },
+    {
+     "w": "ten",
+     "start": 19.515,
+     "end": 19.645
+    },
+    {
+     "w": "percent",
+     "start": 19.645,
+     "end": 19.948
+    },
+    {
+     "w": "denser...",
+     "start": 19.948,
+     "end": 20.295
+    },
+    {
+     "w": "like",
+     "start": 20.883,
+     "end": 20.983
+    },
+    {
+     "w": "standing",
+     "start": 20.983,
+     "end": 21.243
+    },
+    {
+     "w": "a",
+     "start": 21.243,
+     "end": 21.423
+    },
+    {
+     "w": "meter",
+     "start": 21.423,
+     "end": 21.583
+    },
+    {
+     "w": "underwater.",
+     "start": 21.583,
+     "end": 21.823
+    },
+    {
+     "w": "On",
+     "start": 22.491,
+     "end": 22.611
+    },
+    {
+     "w": "dry",
+     "start": 22.611,
+     "end": 22.771
+    },
+    {
+     "w": "land.",
+     "start": 22.771,
+     "end": 23.051
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Now look up the ridge. Even giant redwoods get humbled.",
+   "file": "line06.wav",
+   "start": 23.993,
+   "end": 26.88,
+   "dur": 2.887,
+   "words": [
+    {
+     "w": "Now",
+     "start": 23.993,
+     "end": 24.133
+    },
+    {
+     "w": "look",
+     "start": 24.133,
+     "end": 24.293
+    },
+    {
+     "w": "up",
+     "start": 24.293,
+     "end": 24.413
+    },
+    {
+     "w": "the",
+     "start": 24.413,
+     "end": 24.553
+    },
+    {
+     "w": "ridge.",
+     "start": 24.553,
+     "end": 24.733
+    },
+    {
+     "w": "Even",
+     "start": 25.3,
+     "end": 25.48
+    },
+    {
+     "w": "giant",
+     "start": 25.48,
+     "end": 25.66
+    },
+    {
+     "w": "redwoods",
+     "start": 25.66,
+     "end": 26.16
+    },
+    {
+     "w": "get",
+     "start": 26.16,
+     "end": 26.38
+    },
+    {
+     "w": "humbled.",
+     "start": 26.38,
+     "end": 26.7
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "They already max out near one hundred thirty meters... fighting gravity just to sip water.",
+   "file": "line07.wav",
+   "start": 27.44,
+   "end": 31.68,
+   "dur": 4.24,
+   "words": [
+    {
+     "w": "They",
+     "start": 27.44,
+     "end": 27.5
+    },
+    {
+     "w": "already",
+     "start": 27.5,
+     "end": 27.62
+    },
+    {
+     "w": "max",
+     "start": 27.62,
+     "end": 27.9
+    },
+    {
+     "w": "out",
+     "start": 27.9,
+     "end": 28.18
+    },
+    {
+     "w": "near",
+     "start": 28.18,
+     "end": 28.36
+    },
+    {
+     "w": "one",
+     "start": 28.36,
+     "end": 28.443
+    },
+    {
+     "w": "hundred",
+     "start": 28.443,
+     "end": 28.635
+    },
+    {
+     "w": "thirty",
+     "start": 28.635,
+     "end": 28.8
+    },
+    {
+     "w": "meters...",
+     "start": 28.8,
+     "end": 29.32
+    },
+    {
+     "w": "fighting",
+     "start": 30.116,
+     "end": 30.296
+    },
+    {
+     "w": "gravity",
+     "start": 30.296,
+     "end": 30.536
+    },
+    {
+     "w": "just",
+     "start": 30.536,
+     "end": 30.916
+    },
+    {
+     "w": "to",
+     "start": 30.916,
+     "end": 31.056
+    },
+    {
+     "w": "sip",
+     "start": 31.056,
+     "end": 31.196
+    },
+    {
+     "w": "water.",
+     "start": 31.196,
+     "end": 31.496
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Add ten percent more pull, and the tallest forests shrink by over ten meters. Shorter. Thicker. Weirdly stubby.",
+   "file": "line08.wav",
+   "start": 32.28,
+   "end": 38.388,
+   "dur": 6.108,
+   "words": [
+    {
+     "w": "Add",
+     "start": 32.28,
+     "end": 32.4
+    },
+    {
+     "w": "ten",
+     "start": 32.4,
+     "end": 32.58
+    },
+    {
+     "w": "percent",
+     "start": 32.58,
+     "end": 32.86
+    },
+    {
+     "w": "more",
+     "start": 32.86,
+     "end": 33.06
+    },
+    {
+     "w": "pull,",
+     "start": 33.06,
+     "end": 33.34
+    },
+    {
+     "w": "and",
+     "start": 33.34,
+     "end": 33.64
+    },
+    {
+     "w": "the",
+     "start": 33.64,
+     "end": 33.72
+    },
+    {
+     "w": "tallest",
+     "start": 33.72,
+     "end": 33.94
+    },
+    {
+     "w": "forests",
+     "start": 33.94,
+     "end": 34.36
+    },
+    {
+     "w": "shrink",
+     "start": 34.36,
+     "end": 34.74
+    },
+    {
+     "w": "by",
+     "start": 34.74,
+     "end": 35.02
+    },
+    {
+     "w": "over",
+     "start": 35.02,
+     "end": 35.2
+    },
+    {
+     "w": "ten",
+     "start": 35.2,
+     "end": 35.42
+    },
+    {
+     "w": "meters.",
+     "start": 35.42,
+     "end": 35.64
+    },
+    {
+     "w": "Shorter.",
+     "start": 36.23,
+     "end": 36.49
+    },
+    {
+     "w": "Thicker.",
+     "start": 36.83,
+     "end": 37.01
+    },
+    {
+     "w": "Weirdly",
+     "start": 37.523,
+     "end": 37.823
+    },
+    {
+     "w": "stubby.",
+     "start": 37.823,
+     "end": 38.263
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Manageable, right? ... Until you try to leave the planet.",
+   "file": "line09.wav",
+   "start": 39.058,
+   "end": 41.675,
+   "dur": 2.617,
+   "words": [
+    {
+     "w": "Manageable,",
+     "start": 39.058,
+     "end": 39.398
+    },
+    {
+     "w": "right?",
+     "start": 39.678,
+     "end": 39.778
+    },
+    {
+     "w": "...",
+     "start": 39.778,
+     "end": 39.858
+    },
+    {
+     "w": "Until",
+     "start": 40.301,
+     "end": 40.501
+    },
+    {
+     "w": "you",
+     "start": 40.501,
+     "end": 40.621
+    },
+    {
+     "w": "try",
+     "start": 40.621,
+     "end": 40.801
+    },
+    {
+     "w": "to",
+     "start": 40.801,
+     "end": 40.941
+    },
+    {
+     "w": "leave",
+     "start": 40.941,
+     "end": 41.101
+    },
+    {
+     "w": "the",
+     "start": 41.101,
+     "end": 41.261
+    },
+    {
+     "w": "planet.",
+     "start": 41.261,
+     "end": 41.401
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "Rockets already live on a knife-edge. Nearly ninety percent fuel. Barely three percent cargo.",
+   "file": "line10.wav",
+   "start": 42.305,
+   "end": 47.096,
+   "dur": 4.79,
+   "words": [
+    {
+     "w": "Rockets",
+     "start": 42.305,
+     "end": 42.525
+    },
+    {
+     "w": "already",
+     "start": 42.525,
+     "end": 42.725
+    },
+    {
+     "w": "live",
+     "start": 42.725,
+     "end": 43.045
+    },
+    {
+     "w": "on",
+     "start": 43.045,
+     "end": 43.225
+    },
+    {
+     "w": "a",
+     "start": 43.225,
+     "end": 43.305
+    },
+    {
+     "w": "knife-edge.",
+     "start": 43.305,
+     "end": 43.685
+    },
+    {
+     "w": "Nearly",
+     "start": 44.187,
+     "end": 44.387
+    },
+    {
+     "w": "ninety",
+     "start": 44.387,
+     "end": 44.587
+    },
+    {
+     "w": "percent",
+     "start": 44.587,
+     "end": 44.987
+    },
+    {
+     "w": "fuel.",
+     "start": 44.987,
+     "end": 45.227
+    },
+    {
+     "w": "Barely",
+     "start": 45.736,
+     "end": 45.976
+    },
+    {
+     "w": "three",
+     "start": 45.976,
+     "end": 46.196
+    },
+    {
+     "w": "percent",
+     "start": 46.196,
+     "end": 46.536
+    },
+    {
+     "w": "cargo.",
+     "start": 46.536,
+     "end": 46.756
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "And rocket math is exponential. You burn extra fuel... just to lift the extra fuel!",
+   "file": "line11.wav",
+   "start": 47.656,
+   "end": 52.121,
+   "dur": 4.465,
+   "words": [
+    {
+     "w": "And",
+     "start": 47.656,
+     "end": 47.716
+    },
+    {
+     "w": "rocket",
+     "start": 47.716,
+     "end": 47.896
+    },
+    {
+     "w": "math",
+     "start": 47.896,
+     "end": 48.196
+    },
+    {
+     "w": "is",
+     "start": 48.196,
+     "end": 48.396
+    },
+    {
+     "w": "exponential.",
+     "start": 48.396,
+     "end": 48.756
+    },
+    {
+     "w": "You",
+     "start": 49.352,
+     "end": 49.452
+    },
+    {
+     "w": "burn",
+     "start": 49.452,
+     "end": 49.592
+    },
+    {
+     "w": "extra",
+     "start": 49.592,
+     "end": 49.832
+    },
+    {
+     "w": "fuel...",
+     "start": 49.832,
+     "end": 50.252
+    },
+    {
+     "w": "just",
+     "start": 50.853,
+     "end": 50.973
+    },
+    {
+     "w": "to",
+     "start": 50.973,
+     "end": 51.073
+    },
+    {
+     "w": "lift",
+     "start": 51.073,
+     "end": 51.193
+    },
+    {
+     "w": "the",
+     "start": 51.193,
+     "end": 51.393
+    },
+    {
+     "w": "extra",
+     "start": 51.393,
+     "end": 51.513
+    },
+    {
+     "w": "fuel!",
+     "start": 51.513,
+     "end": 51.853
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "Ten percent more gravity cuts that cargo nearly in half. You'd burn a skyscraper of fuel... to launch a glorified microwave.",
+   "file": "line12.wav",
+   "start": 52.721,
+   "end": 59.052,
+   "dur": 6.331,
+   "words": [
+    {
+     "w": "Ten",
+     "start": 52.721,
+     "end": 52.841
+    },
+    {
+     "w": "percent",
+     "start": 52.841,
+     "end": 53.101
+    },
+    {
+     "w": "more",
+     "start": 53.101,
+     "end": 53.301
+    },
+    {
+     "w": "gravity",
+     "start": 53.301,
+     "end": 53.601
+    },
+    {
+     "w": "cuts",
+     "start": 53.601,
+     "end": 53.901
+    },
+    {
+     "w": "that",
+     "start": 53.901,
+     "end": 54.061
+    },
+    {
+     "w": "cargo",
+     "start": 54.061,
+     "end": 54.241
+    },
+    {
+     "w": "nearly",
+     "start": 54.241,
+     "end": 54.601
+    },
+    {
+     "w": "in",
+     "start": 54.601,
+     "end": 54.821
+    },
+    {
+     "w": "half.",
+     "start": 54.821,
+     "end": 55.021
+    },
+    {
+     "w": "You'd",
+     "start": 55.482,
+     "end": 55.622
+    },
+    {
+     "w": "burn",
+     "start": 55.622,
+     "end": 55.742
+    },
+    {
+     "w": "a",
+     "start": 55.742,
+     "end": 55.882
+    },
+    {
+     "w": "skyscraper",
+     "start": 55.882,
+     "end": 56.502
+    },
+    {
+     "w": "of",
+     "start": 56.502,
+     "end": 56.642
+    },
+    {
+     "w": "fuel...",
+     "start": 56.642,
+     "end": 56.822
+    },
+    {
+     "w": "to",
+     "start": 57.361,
+     "end": 57.441
+    },
+    {
+     "w": "launch",
+     "start": 57.441,
+     "end": 57.601
+    },
+    {
+     "w": "a",
+     "start": 57.601,
+     "end": 57.781
+    },
+    {
+     "w": "glorified",
+     "start": 57.781,
+     "end": 58.301
+    },
+    {
+     "w": "microwave.",
+     "start": 58.301,
+     "end": 58.641
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "So which bugs you more? Permanent leg day... or being grounded on Earth? Because on paper...",
+   "file": "line13.wav",
+   "start": 59.722,
+   "end": 64.86,
+   "dur": 5.138,
+   "words": [
+    {
+     "w": "So",
+     "start": 59.722,
+     "end": 59.842
+    },
+    {
+     "w": "which",
+     "start": 59.842,
+     "end": 59.942
+    },
+    {
+     "w": "bugs",
+     "start": 59.942,
+     "end": 60.142
+    },
+    {
+     "w": "you",
+     "start": 60.142,
+     "end": 60.382
+    },
+    {
+     "w": "more?",
+     "start": 60.382,
+     "end": 60.602
+    },
+    {
+     "w": "Permanent",
+     "start": 61.101,
+     "end": 61.321
+    },
+    {
+     "w": "leg",
+     "start": 61.321,
+     "end": 61.561
+    },
+    {
+     "w": "day...",
+     "start": 61.561,
+     "end": 61.841
+    },
+    {
+     "w": "or",
+     "start": 62.483,
+     "end": 62.563
+    },
+    {
+     "w": "being",
+     "start": 62.563,
+     "end": 62.703
+    },
+    {
+     "w": "grounded",
+     "start": 62.703,
+     "end": 63.003
+    },
+    {
+     "w": "on",
+     "start": 63.003,
+     "end": 63.263
+    },
+    {
+     "w": "Earth?",
+     "start": 63.263,
+     "end": 63.463
+    },
+    {
+     "w": "Because",
+     "start": 63.95,
+     "end": 64.13
+    },
+    {
+     "w": "on",
+     "start": 64.13,
+     "end": 64.27
+    },
+    {
+     "w": "paper...",
+     "start": 64.27,
+     "end": 64.83
+    }
+   ]
+  }
+ ]
+}

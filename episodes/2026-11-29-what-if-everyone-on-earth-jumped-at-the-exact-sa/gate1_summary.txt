@@ -1,0 +1,31 @@
+GATE 1: Everyone Jumps at Once (Short ~62s)
+contradiction_twist | myth_vs_escalation | sunlit_terracotta_teal | hills
+
+HOOKS:
+A*: Wait—if all eight billion of us jumped at the exact same second... would Earth move?
+B: All eight billion humans fit inside Rhode Island—so what happens if we all jump on three?
+C: Eight billion people jumping at once unleashes six hundred tons of TNT—and Earth barely flinches.
+
+SCRIPT (loops 16->1):
+1. Wait—if all eight billion of us jumped at the exact same second... would Earth move?
+2. Where you're standing right now? Nope.
+3. People on opposite sides of the globe push opposite ways—the forces cancel right out.
+4. Okay, fine—let's rig it.
+5. Pack all eight point three billion humans shoulder-to-shoulder inside one tiny state... Rhode Island.
+6. Three... two... one—JUMP!
+7. That has to shake the planet, right?
+8. Not even close—Earth outweighs all of humanity by over TEN TRILLION times.
+9. Mid-air, Earth nudges backward less than a hundredth the width of a single atom!
+10. We slam down like six hundred tons of TNT—and Earth snaps back without a scratch.
+11. Wait—so everyone's totally fine?
+12. Oh, definitely not.
+13. Minutes later, every cell tower fries—zero signal, zero exits, and eight billion strangers stranded in Rhode Island with no snacks.
+14. Earth doesn't even blink... we just speed-ran the end of civilization.
+15. Be honest—trapped in that crowd with zero bars, what's your first move?
+16. Remember—the real chaos isn't the jump, it starts the second you ask...
+
+CAST (12 Sample B):
+Host(4): host_curious > host_jumping_2x2[2x2], host_magnifying, host_deadpan_phone
+Earth(3): earth_scattered > earth_crowded > earth_recoil
+Tower(3): cell_tower_normal > cell_tower_overload_2x2[2x2] > cell_tower_fried
+Crowd(2): rhode_island_crowd > rhode_island_crowd_stranded

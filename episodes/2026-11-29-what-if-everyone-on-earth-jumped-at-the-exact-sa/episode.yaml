@@ -1,0 +1,148 @@
+# Channel 2 — Short-Form Episode Spec (9:16 1080x1920, 30 fps, Seamless Loop)
+title: "What If Everyone on Earth Jumped at the Exact Same Time?"
+format: short
+loop: true
+push: 0.0
+world: world.yaml
+
+voice:
+  provider: voicestudio
+  name: "Storyteller US"
+  instruct: ""
+  seed: 42
+  fallback_provider: edge
+  fallback_name: en-US-BrianNeural
+  speed: 1.05
+  lead: 0.12
+  tail: 0.08
+  gap: 0.10
+
+captions:
+  max_words: 2
+  size: 62
+  color: paper
+  hi: amber
+  stroke: ink
+  stroke_w: 7
+  y_vertical: 0.69
+  upper: true
+  linger: 0.14
+  anim: true
+
+music:
+  mood: playful
+  db: -9.0
+  duck_db: -6.5
+  sfx_db: 4.0
+  shuffle: true
+
+lines:
+  - {text: "Wait — if all eight billion of us jumped at the exact same second... would Earth move?", speed: 1.06, gap: 0.18}
+  - {text: "Where you're standing right now? Nope.", speed: 1.04, gap: 0.14}
+  - {text: "People on opposite sides of the globe push opposite ways — the forces cancel right out.", speed: 1.07, gap: 0.16}
+  - {text: "Okay, fine — let's rig it.", speed: 1.03, gap: 0.18}
+  - {text: "Pack all eight point three billion humans shoulder-to-shoulder inside one tiny state... Rhode Island.", speed: 1.04, gap: 0.26}
+  - {text: "Three... two... one — JUMP!", speed: 0.98, gap: 0.30}
+  - {text: "That has to shake the planet, right?", speed: 1.06, gap: 0.24}
+  - {text: "Not even close — Earth outweighs all of humanity by over TEN TRILLION times.", speed: 1.04, gap: 0.14}
+  - {text: "Mid-air, Earth nudges backward less than a hundredth the width of a single atom!", speed: 1.05, gap: 0.16}
+  - {text: "We slam down like six hundred tons of TNT — and Earth snaps back without a scratch.", speed: 1.06, gap: 0.32}
+  - {text: "Wait — so everyone's totally fine?", speed: 1.04, gap: 0.24}
+  - {text: "Oh, definitely not.", speed: 0.97, gap: 0.22}
+  - {text: "Minutes later, every cell tower fries — zero signal, zero exits, and eight billion strangers stranded in Rhode Island with no snacks.", speed: 1.07, gap: 0.18}
+  - {text: "Earth doesn't even blink... we just speed-ran the end of civilization.", speed: 1.00, gap: 0.22}
+  - {text: "Be honest — trapped in that crowd with zero bars, what's your first move?", speed: 1.03, gap: 0.20}
+  - {text: "Remember — the real chaos isn't the jump, it starts the second you ask...", speed: 1.05, gap: 0.06}
+
+scenes:
+  - name: hook
+    lines: [1]
+    music_mood: playful
+    auto_sfx: false
+    bg: {kind: blender, shot: s01_hook, clock: shot, fps: 15}
+    sounds:
+      - {at: "1:all",   name: paper,  gain: -10.5, pan: 0.20}
+      - {at: "1:eight", name: pop,    gain: -10.0, pan: 0.25}
+      - {at: "1:move",  name: whoosh, gain: -11.0, pan: 0.0}
+
+  - name: cancel
+    lines: [2, 3]
+    music_mood: playful
+    auto_sfx: false
+    transition: fade
+    tdur: 0.12
+    bg: {kind: blender, shot: s02_cancel, clock: shot, fps: 15}
+    sounds:
+      - {at: "2:Nope",     name: comedy, gain: -9.5,  pan: -0.15}
+      - {at: "3:opposite", name: whoosh, gain: -10.5, pan: -0.35}
+      - {at: "3:push",     name: whoosh, gain: -10.5, pan: 0.35}
+      - {at: "3:forces",   name: pop,    gain: -10.0, pan: 0.10}
+      - {at: "3:cancel",   name: click,  gain: -9.0,  pan: 0.0}
+
+  - name: jump
+    lines: [4, 5, 6]
+    music_mood: tension
+    auto_sfx: false
+    transition: fade
+    tdur: 0.12
+    bg: {kind: blender, shot: s03_jump, clock: shot, fps: 15}
+    sounds:
+      - {at: "4:rig",   name: paper,  gain: -10.0, pan: -0.20}
+      - {at: "5:Pack",  name: paper,  gain: -10.5, pan: 0.25}
+      - {at: "5:Rhode", name: riser,  gain: -11.0, pan: 0.0}
+      - {at: "5:Rhode", name: pop,    gain: -9.5,  pan: 0.20}
+      - {at: "6:Three", name: tick,   gain: -9.5,  pan: -0.30}
+      - {at: "6:two",   name: tick,   gain: -9.0,  pan: 0.0}
+      - {at: "6:one",   name: tick,   gain: -8.5,  pan: 0.30}
+      - {at: "6:JUMP",  name: whoosh, gain: -8.5,  pan: 0.0}
+      - {at: "6:JUMP",  name: pop,    gain: -9.0,  pan: 0.15}
+
+  - name: recoil
+    lines: [7, 8, 9, 10]
+    music_mood: wonder
+    auto_sfx: false
+    transition: fade
+    tdur: 0.14
+    bg: {kind: blender, shot: s04_recoil, clock: shot, fps: 15}
+    sounds:
+      - {at: "7:shake",     name: whoosh, gain: -11.0, pan: -0.20}
+      - {at: "8:TEN",       name: reveal, gain: -9.5,  pan: 0.0}
+      - {at: "8:TRILLION",  name: pop,    gain: -10.0, pan: 0.20}
+      - {at: "9:Earth",     name: paper,  gain: -10.5, pan: -0.30}
+      - {at: "9:hundredth", name: pop,    gain: -10.0, pan: -0.20}
+      - {at: "9:atom",      name: click,  gain: -9.5,  pan: 0.15}
+      - {at: "10:slam",     name: riser,  gain: -11.0, pan: 0.0}
+      - {at: "10:TNT",      name: impact, gain: -8.0,  pan: 0.0}
+      - {at: "10:six",      name: pop,    gain: -10.0, pan: 0.20}
+      - {at: "10:scratch",  name: click,  gain: -10.5, pan: -0.15}
+
+  - name: disaster
+    lines: [11, 12, 13, 14]
+    music_mood: dramatic
+    auto_sfx: false
+    transition: fade
+    tdur: 0.14
+    bg: {kind: blender, shot: s05_disaster, clock: shot, fps: 15}
+    sounds:
+      - {at: "11:Wait",         name: tension, gain: -10.5, pan: 0.0}
+      - {at: "12:definitely",   name: comedy,  gain: -9.0,  pan: -0.25}
+      - {at: "13:fries",        name: impact,  gain: -8.5,  pan: 0.30}
+      - {at: "13:fries+0.12",   name: click,   gain: -10.0, pan: 0.30, repeat: 3, every: 0.18}
+      - {at: "13:zero",         name: pop,     gain: -9.5,  pan: 0.25}
+      - {at: "13:exits",        name: pop,     gain: -10.0, pan: -0.15}
+      - {at: "13:stranded",     name: paper,   gain: -10.5, pan: -0.30}
+      - {at: "13:snacks",       name: comedy,  gain: -9.5,  pan: 0.15}
+      - {at: "14:civilization", name: reveal,  gain: -10.5, pan: 0.0}
+
+  - name: payoff_loop
+    lines: [15, 16]
+    music_mood: playful
+    auto_sfx: false
+    loop: true
+    transition: fade
+    tdur: 0.14
+    bg: {kind: blender, shot: s06_loop, clock: shot, fps: 15}
+    sounds:
+      - {at: "15:honest",   name: pop,        gain: -10.0, pan: 0.0}
+      - {at: "16:Remember", name: paper,      gain: -10.5, pan: -0.25}
+      - {at: "16:second",   name: transition, gain: -10.5, pan: 0.0}

@@ -1,0 +1,28 @@
+GATE 1: What If Gravity Were Just 10% Stronger? (Short, ~61s)
+New tags: counterintuitive_challenge | ripple_chain_escalation | sunlit_sky_terracotta | street
+
+HOOKS:
+A*: Ten percent stronger gravity sounds harmless—right?
+B: If Earth got just ten percent heavier tonight, your ears would pop before you even stood up.
+C: A tiny ten percent bump in gravity wouldn't crush you—it would quietly wreck our ticket to space.
+
+SCRIPT (13 lines, voice: "Storyteller US", seamless loop):
+1. Ten percent stronger gravity sounds harmless—right?
+2. You wouldn't get crushed—just stuck wearing a fifteen-pound backpack you can never take off.
+3. Your heart pumps harder just to feed your brain. Congrats—Earth just booked permanent leg day.
+4. Wait—feel that pop in your ears?
+5. Gravity drags the whole sky down, squeezing sea-level air ten percent denser—like standing a meter underwater, on dry land!
+6. Now look up the ridge—even giant redwoods get humbled.
+7. They already cap out near one hundred thirty meters, fighting gravity to sip water.
+8. Add ten percent more pull, and Earth's tallest forests shrink over ten meters—shorter, thicker, and weirdly stubby.
+9. Manageable, right... until you try to leave the planet.
+10. Rockets already sit on a knife-edge: nearly ninety percent fuel, barely three percent cargo.
+11. And rocket math is exponential—you burn extra fuel just to lift the extra fuel!
+12. Just ten percent more gravity slashes that cargo nearly in half—burning a skyscraper of fuel to launch a glorified microwave.
+13. So which bothers you more—permanent leg day, or getting grounded on Earth? Because on paper... [->1]
+
+ART (11 items; 3D sunlit diorama set in Three.js):
+- Narrator (6 chained Sample B poses): curious, heavy_slump, shocked_ears, pointing_up, explaining_hands, deadpan_facepalm
+- Multi-State Props (5 Sample B items): prop_redwood_tall -> prop_redwood_stubby, prop_rocket_1g -> prop_rocket_11g, prop_microwave_sat
+
+Approve Gate 1 or send tweaks!

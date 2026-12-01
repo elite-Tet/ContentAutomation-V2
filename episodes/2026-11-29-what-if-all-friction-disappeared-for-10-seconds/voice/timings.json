@@ -1,0 +1,1043 @@
+{
+ "provider": "voicestudio",
+ "voice": "Storyteller US",
+ "rate": "+5%",
+ "total": 57.077,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Think losing friction for ten seconds just means slipping like you're on ice?",
+   "file": "line01.wav",
+   "start": 0.15,
+   "end": 3.522,
+   "dur": 3.372,
+   "words": [
+    {
+     "w": "Think",
+     "start": 0.15,
+     "end": 0.31
+    },
+    {
+     "w": "losing",
+     "start": 0.31,
+     "end": 0.53
+    },
+    {
+     "w": "friction",
+     "start": 0.53,
+     "end": 0.79
+    },
+    {
+     "w": "for",
+     "start": 0.79,
+     "end": 1.09
+    },
+    {
+     "w": "ten",
+     "start": 1.09,
+     "end": 1.27
+    },
+    {
+     "w": "seconds",
+     "start": 1.27,
+     "end": 1.61
+    },
+    {
+     "w": "just",
+     "start": 1.61,
+     "end": 1.89
+    },
+    {
+     "w": "means",
+     "start": 1.89,
+     "end": 2.09
+    },
+    {
+     "w": "slipping",
+     "start": 2.09,
+     "end": 2.41
+    },
+    {
+     "w": "like",
+     "start": 2.41,
+     "end": 2.67
+    },
+    {
+     "w": "you're",
+     "start": 2.67,
+     "end": 2.87
+    },
+    {
+     "w": "on",
+     "start": 2.87,
+     "end": 2.95
+    },
+    {
+     "w": "ice?",
+     "start": 2.95,
+     "end": 3.13
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Wait—no! Ice still has grip. Zero friction is way weirder.",
+   "file": "line02.wav",
+   "start": 3.802,
+   "end": 6.435,
+   "dur": 2.633,
+   "words": [
+    {
+     "w": "Wait—no!",
+     "start": 3.802,
+     "end": 4.267
+    },
+    {
+     "w": "Ice",
+     "start": 4.267,
+     "end": 4.442
+    },
+    {
+     "w": "still",
+     "start": 4.442,
+     "end": 4.662
+    },
+    {
+     "w": "has",
+     "start": 4.662,
+     "end": 4.862
+    },
+    {
+     "w": "grip.",
+     "start": 4.862,
+     "end": 5.082
+    },
+    {
+     "w": "Zero",
+     "start": 5.262,
+     "end": 5.342
+    },
+    {
+     "w": "friction",
+     "start": 5.342,
+     "end": 5.642
+    },
+    {
+     "w": "is",
+     "start": 5.642,
+     "end": 5.902
+    },
+    {
+     "w": "way",
+     "start": 5.902,
+     "end": 6.042
+    },
+    {
+     "w": "weirder.",
+     "start": 6.042,
+     "end": 6.342
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Second one: you step forward—your feet shoot out, and your coffee slides straight through your fingers.",
+   "file": "line03.wav",
+   "start": 6.795,
+   "end": 11.497,
+   "dur": 4.702,
+   "words": [
+    {
+     "w": "Second",
+     "start": 6.795,
+     "end": 7.155
+    },
+    {
+     "w": "one:",
+     "start": 7.155,
+     "end": 7.375
+    },
+    {
+     "w": "you",
+     "start": 7.615,
+     "end": 7.755
+    },
+    {
+     "w": "step",
+     "start": 7.755,
+     "end": 7.955
+    },
+    {
+     "w": "forward—your",
+     "start": 7.955,
+     "end": 8.695
+    },
+    {
+     "w": "feet",
+     "start": 8.695,
+     "end": 8.875
+    },
+    {
+     "w": "shoot",
+     "start": 8.875,
+     "end": 9.075
+    },
+    {
+     "w": "out,",
+     "start": 9.075,
+     "end": 9.275
+    },
+    {
+     "w": "and",
+     "start": 9.535,
+     "end": 9.555
+    },
+    {
+     "w": "your",
+     "start": 9.555,
+     "end": 9.675
+    },
+    {
+     "w": "coffee",
+     "start": 9.675,
+     "end": 9.895
+    },
+    {
+     "w": "slides",
+     "start": 9.895,
+     "end": 10.155
+    },
+    {
+     "w": "straight",
+     "start": 10.155,
+     "end": 10.495
+    },
+    {
+     "w": "through",
+     "start": 10.495,
+     "end": 10.735
+    },
+    {
+     "w": "your",
+     "start": 10.735,
+     "end": 10.855
+    },
+    {
+     "w": "fingers.",
+     "start": 10.855,
+     "end": 11.135
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Second two—your shoelaces untie themselves, and your woven shirt starts unraveling into loose thread!",
+   "file": "line04.wav",
+   "start": 11.757,
+   "end": 16.539,
+   "dur": 4.783,
+   "words": [
+    {
+     "w": "Second",
+     "start": 11.757,
+     "end": 12.217
+    },
+    {
+     "w": "two—your",
+     "start": 12.217,
+     "end": 12.797
+    },
+    {
+     "w": "shoelaces",
+     "start": 12.797,
+     "end": 13.177
+    },
+    {
+     "w": "untie",
+     "start": 13.177,
+     "end": 13.597
+    },
+    {
+     "w": "themselves,",
+     "start": 13.597,
+     "end": 13.817
+    },
+    {
+     "w": "and",
+     "start": 13.817,
+     "end": 14.197
+    },
+    {
+     "w": "your",
+     "start": 14.197,
+     "end": 14.277
+    },
+    {
+     "w": "woven",
+     "start": 14.277,
+     "end": 14.497
+    },
+    {
+     "w": "shirt",
+     "start": 14.497,
+     "end": 14.777
+    },
+    {
+     "w": "starts",
+     "start": 14.777,
+     "end": 15.097
+    },
+    {
+     "w": "unraveling",
+     "start": 15.097,
+     "end": 15.697
+    },
+    {
+     "w": "into",
+     "start": 15.697,
+     "end": 15.797
+    },
+    {
+     "w": "loose",
+     "start": 15.797,
+     "end": 15.997
+    },
+    {
+     "w": "thread!",
+     "start": 15.997,
+     "end": 16.277
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Fabric isn't glued—it's twisted fibers locked by friction. Bro really thought a belt would save him.",
+   "file": "line05.wav",
+   "start": 16.779,
+   "end": 21.166,
+   "dur": 4.386,
+   "words": [
+    {
+     "w": "Fabric",
+     "start": 16.779,
+     "end": 17.039
+    },
+    {
+     "w": "isn't",
+     "start": 17.039,
+     "end": 17.399
+    },
+    {
+     "w": "glued—it's",
+     "start": 17.399,
+     "end": 18.039
+    },
+    {
+     "w": "twisted",
+     "start": 18.039,
+     "end": 18.239
+    },
+    {
+     "w": "fibers",
+     "start": 18.239,
+     "end": 18.619
+    },
+    {
+     "w": "locked",
+     "start": 18.619,
+     "end": 18.919
+    },
+    {
+     "w": "by",
+     "start": 18.919,
+     "end": 19.139
+    },
+    {
+     "w": "friction.",
+     "start": 19.139,
+     "end": 19.399
+    },
+    {
+     "w": "Bro",
+     "start": 19.719,
+     "end": 19.819
+    },
+    {
+     "w": "really",
+     "start": 19.819,
+     "end": 20.079
+    },
+    {
+     "w": "thought",
+     "start": 20.079,
+     "end": 20.359
+    },
+    {
+     "w": "a",
+     "start": 20.359,
+     "end": 20.439
+    },
+    {
+     "w": "belt",
+     "start": 20.439,
+     "end": 20.639
+    },
+    {
+     "w": "would",
+     "start": 20.639,
+     "end": 20.819
+    },
+    {
+     "w": "save",
+     "start": 20.819,
+     "end": 20.89
+    },
+    {
+     "w": "him.",
+     "start": 20.89,
+     "end": 20.979
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Second four: a car at sixty slams the brakes—zero grip. In ten seconds, it glides nearly three football fields like a curling stone!",
+   "file": "line06.wav",
+   "start": 21.506,
+   "end": 27.89,
+   "dur": 6.384,
+   "words": [
+    {
+     "w": "Second",
+     "start": 21.506,
+     "end": 21.746
+    },
+    {
+     "w": "four:",
+     "start": 21.746,
+     "end": 22.046
+    },
+    {
+     "w": "a",
+     "start": 22.266,
+     "end": 22.306
+    },
+    {
+     "w": "car",
+     "start": 22.306,
+     "end": 22.486
+    },
+    {
+     "w": "at",
+     "start": 22.486,
+     "end": 22.626
+    },
+    {
+     "w": "sixty",
+     "start": 22.626,
+     "end": 22.866
+    },
+    {
+     "w": "slams",
+     "start": 22.866,
+     "end": 23.206
+    },
+    {
+     "w": "the",
+     "start": 23.206,
+     "end": 23.406
+    },
+    {
+     "w": "brakes—zero",
+     "start": 23.406,
+     "end": 24.066
+    },
+    {
+     "w": "grip.",
+     "start": 24.066,
+     "end": 24.366
+    },
+    {
+     "w": "In",
+     "start": 24.666,
+     "end": 24.754
+    },
+    {
+     "w": "ten",
+     "start": 24.754,
+     "end": 24.886
+    },
+    {
+     "w": "seconds,",
+     "start": 24.886,
+     "end": 25.226
+    },
+    {
+     "w": "it",
+     "start": 25.226,
+     "end": 25.386
+    },
+    {
+     "w": "glides",
+     "start": 25.386,
+     "end": 25.626
+    },
+    {
+     "w": "nearly",
+     "start": 25.626,
+     "end": 25.826
+    },
+    {
+     "w": "three",
+     "start": 25.826,
+     "end": 26.126
+    },
+    {
+     "w": "football",
+     "start": 26.126,
+     "end": 26.386
+    },
+    {
+     "w": "fields",
+     "start": 26.386,
+     "end": 26.746
+    },
+    {
+     "w": "like",
+     "start": 26.746,
+     "end": 26.966
+    },
+    {
+     "w": "a",
+     "start": 26.966,
+     "end": 27.066
+    },
+    {
+     "w": "curling",
+     "start": 27.066,
+     "end": 27.366
+    },
+    {
+     "w": "stone!",
+     "start": 27.366,
+     "end": 27.606
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "Wait—look up at the steel bolts holding bridges and towers together!",
+   "file": "line07.wav",
+   "start": 28.21,
+   "end": 31.238,
+   "dur": 3.029,
+   "words": [
+    {
+     "w": "Wait—look",
+     "start": 28.21,
+     "end": 28.65
+    },
+    {
+     "w": "up",
+     "start": 28.65,
+     "end": 28.79
+    },
+    {
+     "w": "at",
+     "start": 28.79,
+     "end": 28.87
+    },
+    {
+     "w": "the",
+     "start": 28.87,
+     "end": 28.97
+    },
+    {
+     "w": "steel",
+     "start": 28.97,
+     "end": 29.17
+    },
+    {
+     "w": "bolts",
+     "start": 29.17,
+     "end": 29.47
+    },
+    {
+     "w": "holding",
+     "start": 29.47,
+     "end": 29.75
+    },
+    {
+     "w": "bridges",
+     "start": 29.75,
+     "end": 30.07
+    },
+    {
+     "w": "and",
+     "start": 30.07,
+     "end": 30.33
+    },
+    {
+     "w": "towers",
+     "start": 30.33,
+     "end": 30.51
+    },
+    {
+     "w": "together!",
+     "start": 30.51,
+     "end": 30.97
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Tight bolts act like coiled springs—only thread friction stops them from spinning right back out.",
+   "file": "line08.wav",
+   "start": 31.518,
+   "end": 36.062,
+   "dur": 4.543,
+   "words": [
+    {
+     "w": "Tight",
+     "start": 31.518,
+     "end": 31.638
+    },
+    {
+     "w": "bolts",
+     "start": 31.638,
+     "end": 31.858
+    },
+    {
+     "w": "act",
+     "start": 31.858,
+     "end": 32.158
+    },
+    {
+     "w": "like",
+     "start": 32.158,
+     "end": 32.378
+    },
+    {
+     "w": "coiled",
+     "start": 32.378,
+     "end": 32.738
+    },
+    {
+     "w": "springs—only",
+     "start": 32.738,
+     "end": 33.658
+    },
+    {
+     "w": "thread",
+     "start": 33.658,
+     "end": 33.898
+    },
+    {
+     "w": "friction",
+     "start": 33.898,
+     "end": 34.178
+    },
+    {
+     "w": "stops",
+     "start": 34.178,
+     "end": 34.538
+    },
+    {
+     "w": "them",
+     "start": 34.538,
+     "end": 34.798
+    },
+    {
+     "w": "from",
+     "start": 34.798,
+     "end": 34.958
+    },
+    {
+     "w": "spinning",
+     "start": 34.958,
+     "end": 35.218
+    },
+    {
+     "w": "right",
+     "start": 35.218,
+     "end": 35.498
+    },
+    {
+     "w": "back",
+     "start": 35.498,
+     "end": 35.718
+    },
+    {
+     "w": "out.",
+     "start": 35.718,
+     "end": 35.938
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Second seven: bolts spin loose... and miles underground, Earth's locked tectonic faults finally let go.",
+   "file": "line09.wav",
+   "start": 36.422,
+   "end": 41.347,
+   "dur": 4.925,
+   "words": [
+    {
+     "w": "Second",
+     "start": 36.422,
+     "end": 36.722
+    },
+    {
+     "w": "seven:",
+     "start": 36.722,
+     "end": 36.962
+    },
+    {
+     "w": "bolts",
+     "start": 37.222,
+     "end": 37.302
+    },
+    {
+     "w": "spin",
+     "start": 37.302,
+     "end": 37.602
+    },
+    {
+     "w": "loose...",
+     "start": 37.602,
+     "end": 37.982
+    },
+    {
+     "w": "and",
+     "start": 37.982,
+     "end": 38.162
+    },
+    {
+     "w": "miles",
+     "start": 38.162,
+     "end": 38.462
+    },
+    {
+     "w": "underground,",
+     "start": 38.462,
+     "end": 38.782
+    },
+    {
+     "w": "Earth's",
+     "start": 39.262,
+     "end": 39.482
+    },
+    {
+     "w": "locked",
+     "start": 39.482,
+     "end": 39.622
+    },
+    {
+     "w": "tectonic",
+     "start": 39.622,
+     "end": 40.042
+    },
+    {
+     "w": "faults",
+     "start": 40.042,
+     "end": 40.282
+    },
+    {
+     "w": "finally",
+     "start": 40.282,
+     "end": 40.702
+    },
+    {
+     "w": "let",
+     "start": 40.702,
+     "end": 40.982
+    },
+    {
+     "w": "go.",
+     "start": 40.982,
+     "end": 41.142
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "Grinding rock holding back centuries of earthquake strain suddenly slips—all at once!",
+   "file": "line10.wav",
+   "start": 41.647,
+   "end": 45.806,
+   "dur": 4.159,
+   "words": [
+    {
+     "w": "Grinding",
+     "start": 41.647,
+     "end": 41.867
+    },
+    {
+     "w": "rock",
+     "start": 41.867,
+     "end": 42.187
+    },
+    {
+     "w": "holding",
+     "start": 42.187,
+     "end": 42.447
+    },
+    {
+     "w": "back",
+     "start": 42.447,
+     "end": 42.727
+    },
+    {
+     "w": "centuries",
+     "start": 42.727,
+     "end": 43.107
+    },
+    {
+     "w": "of",
+     "start": 43.107,
+     "end": 43.367
+    },
+    {
+     "w": "earthquake",
+     "start": 43.367,
+     "end": 43.547
+    },
+    {
+     "w": "strain",
+     "start": 43.547,
+     "end": 44.007
+    },
+    {
+     "w": "suddenly",
+     "start": 44.007,
+     "end": 44.407
+    },
+    {
+     "w": "slips—all",
+     "start": 44.407,
+     "end": 45.127
+    },
+    {
+     "w": "at",
+     "start": 45.127,
+     "end": 45.287
+    },
+    {
+     "w": "once!",
+     "start": 45.287,
+     "end": 45.487
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Then—second ten. Friction snaps back on.",
+   "file": "line11.wav",
+   "start": 46.266,
+   "end": 48.065,
+   "dur": 1.798,
+   "words": [
+    {
+     "w": "Then—second",
+     "start": 46.266,
+     "end": 46.679
+    },
+    {
+     "w": "ten.",
+     "start": 46.679,
+     "end": 46.886
+    },
+    {
+     "w": "Friction",
+     "start": 46.886,
+     "end": 47.126
+    },
+    {
+     "w": "snaps",
+     "start": 47.126,
+     "end": 47.506
+    },
+    {
+     "w": "back",
+     "start": 47.506,
+     "end": 47.766
+    },
+    {
+     "w": "on.",
+     "start": 47.766,
+     "end": 47.946
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "Every gliding car and skidding person slams into instant traction in a screech of smoke and sparks!",
+   "file": "line12.wav",
+   "start": 48.445,
+   "end": 53.069,
+   "dur": 4.624,
+   "words": [
+    {
+     "w": "Every",
+     "start": 48.445,
+     "end": 48.705
+    },
+    {
+     "w": "gliding",
+     "start": 48.705,
+     "end": 48.985
+    },
+    {
+     "w": "car",
+     "start": 48.985,
+     "end": 49.245
+    },
+    {
+     "w": "and",
+     "start": 49.245,
+     "end": 49.405
+    },
+    {
+     "w": "skidding",
+     "start": 49.405,
+     "end": 49.685
+    },
+    {
+     "w": "person",
+     "start": 49.685,
+     "end": 49.905
+    },
+    {
+     "w": "slams",
+     "start": 49.905,
+     "end": 50.285
+    },
+    {
+     "w": "into",
+     "start": 50.285,
+     "end": 50.585
+    },
+    {
+     "w": "instant",
+     "start": 50.585,
+     "end": 50.885
+    },
+    {
+     "w": "traction",
+     "start": 50.885,
+     "end": 51.245
+    },
+    {
+     "w": "in",
+     "start": 51.245,
+     "end": 51.525
+    },
+    {
+     "w": "a",
+     "start": 51.525,
+     "end": 51.585
+    },
+    {
+     "w": "screech",
+     "start": 51.585,
+     "end": 51.965
+    },
+    {
+     "w": "of",
+     "start": 51.965,
+     "end": 52.005
+    },
+    {
+     "w": "smoke",
+     "start": 52.005,
+     "end": 52.205
+    },
+    {
+     "w": "and",
+     "start": 52.205,
+     "end": 52.425
+    },
+    {
+     "w": "sparks!",
+     "start": 52.425,
+     "end": 52.645
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "Quick—where are you right now: bed, stairs, or driving? Because if you still...",
+   "file": "line13.wav",
+   "start": 53.389,
+   "end": 56.767,
+   "dur": 3.378,
+   "words": [
+    {
+     "w": "Quick—where",
+     "start": 53.389,
+     "end": 53.743
+    },
+    {
+     "w": "are",
+     "start": 53.743,
+     "end": 53.849
+    },
+    {
+     "w": "you",
+     "start": 53.849,
+     "end": 54.009
+    },
+    {
+     "w": "right",
+     "start": 54.009,
+     "end": 54.189
+    },
+    {
+     "w": "now:",
+     "start": 54.189,
+     "end": 54.429
+    },
+    {
+     "w": "bed,",
+     "start": 54.629,
+     "end": 54.749
+    },
+    {
+     "w": "stairs,",
+     "start": 54.929,
+     "end": 55.089
+    },
+    {
+     "w": "or",
+     "start": 55.269,
+     "end": 55.309
+    },
+    {
+     "w": "driving?",
+     "start": 55.309,
+     "end": 55.589
+    },
+    {
+     "w": "Because",
+     "start": 55.889,
+     "end": 56.069
+    },
+    {
+     "w": "if",
+     "start": 56.069,
+     "end": 56.229
+    },
+    {
+     "w": "you",
+     "start": 56.229,
+     "end": 56.369
+    },
+    {
+     "w": "still...",
+     "start": 56.369,
+     "end": 56.589
+    }
+   ]
+  }
+ ]
+}

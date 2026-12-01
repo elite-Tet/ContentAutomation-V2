@@ -1,0 +1,49 @@
+[
+  {
+    "file": "art/host_curious.png",
+    "prompt": "Sample B theatrical miniature diorama handmade paper-cut full-body human character standing on invisible ground, straight-on eye-level three-quarter front elevation, organic human proportions (about 6.5 heads tall, zero blocky or chibi geometry). Expressive young adult science storyteller wearing a matte slate-teal casual overshirt with rolled sleeves over a warm cream t-shirt, charcoal trousers, and clean dark shoes. Leaning slightly forward in an intrigued curious pose, holding their right hand up near chest height to inspect their own thumbprint closely with raised eyebrows and a subtle half-smile. Crafted from stacked matte cardstock paper layers with delicate crisp cut edges and subtle paper-layer depth shadows, NO black outlines, NO ink lines, NO floor shadow, NO props behind them, isolated centered on a completely flat solid #808080 mid-grey background.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/host_shocked.png",
+    "prompt": "Sample B theatrical miniature diorama handmade paper-cut full-body human character matching the exact same character identity, face, hair, and outfit (matte slate-teal overshirt with rolled sleeves, warm cream tee, charcoal trousers, dark shoes) as the reference image, straight-on eye-level elevation, organic 6.5-head proportions. Caught in a comical wide-eyed shocked disbelief pose leaning slightly back, left hand clutching a small sleek smartphone whose tiny screen glows coral-red with a bold X icon, right hand raised palm-forward showing their thumb in surprise. Crafted from stacked matte cardstock paper layers with delicate cut edges, NO black outlines, NO ink lines, NO floor shadow, isolated centered on a completely flat solid #808080 mid-grey background.",
+    "ref": [
+      "assets/cast/style_ref.png",
+      "art/host_curious.png"
+    ]
+  },
+  {
+    "file": "art/host_explaining.png",
+    "prompt": "Sample B theatrical miniature diorama handmade paper-cut full-body human character matching the exact same character identity, face, hair, and outfit (matte slate-teal overshirt with rolled sleeves, warm cream tee, charcoal trousers, dark shoes) as the reference image, straight-on eye-level elevation, organic 6.5-head proportions. Confident documentary storyteller stance angled slightly toward the right, left hand holding a small matte brass magnifying glass up near chest height, right hand gesturing openly toward the right side as if explaining a miniature science exhibit, warm knowing smile. Crafted from stacked matte cardstock paper layers with crisp cut edges, NO black outlines, NO ink lines, NO floor shadow, isolated centered on a completely flat solid #808080 mid-grey background.",
+    "ref": [
+      "assets/cast/style_ref.png",
+      "art/host_curious.png"
+    ]
+  },
+  {
+    "file": "art/host_pointing_up.png",
+    "prompt": "Sample B theatrical miniature diorama handmade paper-cut full-body human character matching the exact same character identity, face, hair, and outfit (matte slate-teal overshirt with rolled sleeves, warm cream tee, charcoal trousers, dark shoes) as the reference image, straight-on eye-level elevation, organic 6.5-head proportions. Playful knowing smirk facing the viewer while pointing one index finger decisively upward above their head toward floating labels, other hand relaxed at hip. Crafted from stacked matte cardstock paper layers with crisp cut edges, NO black outlines, NO ink lines, NO floor shadow, isolated centered on a completely flat solid #808080 mid-grey background.",
+    "ref": [
+      "assets/cast/style_ref.png",
+      "art/host_curious.png"
+    ]
+  },
+  {
+    "file": "art/scanner_states_2x2.png",
+    "grid": "2x2",
+    "prompt": "Clean 2x2 sprite sheet grid (4 equal evenly spaced quadrants, NO grid lines, NO borders, NO text labels, NO letters) of a single straight-on front-facing eye-level Sample B stacked matte cardstock paper-cut circular biometric scanner screen medallion mounted flat for an upright display, showing 4 sequential security states in matching clinical-mint, warm-cream, slate-teal, and coral-red cardstock. Top-left: calm idle state with a soft seafoam-mint layered thumbprint target silhouette on warm cream cardstock. Top-right: Face ID verified state with a crisp seafoam-mint checkmark badge inside a glowing mint cardstock ring. Bottom-left: active thumb scan state with concentric warm-gold and mint ripple rings radiating over a fingertip pad. Bottom-right: access denied state with a bold stacked coral-red X emblem over fractured slate-teal fingerprint ridges. Tactile matte paper texture, subtle paper-layer depth shadows, NO black outlines, NO ink lines, NO floor shadow, completely flat solid #808080 mid-grey background across all 4 cells.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/fingerprint_compare_2x2.png",
+    "grid": "2x2",
+    "prompt": "Clean 2x2 sprite sheet grid (4 equal evenly spaced quadrants, NO grid lines, NO borders, NO text labels, NO letters) of a single straight-on front-facing eye-level Sample B stacked matte cardstock paper-cut circular scientific medallion (matching upright exhibit perspective) showing 4 sequential stages of human fingerprint formation on a warm cream oval fingertip pad. Top-left: smooth swollen cream paper volar pad dome with no ridges. Top-right: three soft seafoam-mint, warm-gold, and coral-red cardstock chemical wave ripples starting to spread from three edges. Bottom-left: colliding layered teal, gold, and cream wave ripples intersecting across the pad. Bottom-right: crisp fully formed spiral whorl fingerprint made of fine stacked cream and slate-teal cardstock ridges. Tactile matte paper texture, subtle paper-layer depth shadows, NO black outlines, NO ink lines, NO floor shadow, completely flat solid #808080 mid-grey background across all 4 cells.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  }
+]

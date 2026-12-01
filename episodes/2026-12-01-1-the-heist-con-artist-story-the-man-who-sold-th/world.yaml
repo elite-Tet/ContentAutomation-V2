@@ -1,0 +1,59 @@
+# Channel 2 — Declarative Blender 3D Paper World (voice time-ref synced)
+fps: 15
+engine: EEVEE
+samples: 32
+paper_rim: 3
+dust: true
+
+stations:
+  - id: study
+    set: study                  # study | desk | gallery | street | hills | cosmos | stage
+    x: 0.0
+    palette: midnight_gold      # midnight_gold | parchment_sage | crimson_archive | twilight_teal
+    time_of_day: night
+
+  - id: stage_b
+    set: stage
+    x: 14.0
+    palette: crimson_archive
+
+cards: []
+# Example card:
+#   - id: hero_prop
+#     png: art/clock_nobg.png
+#     x: 0.0
+#     y: 0.8
+#     z: -2.6
+#     h: 3.4
+#     face: 0.35
+#     sway: 1.0
+
+shots:
+  - id: s01_hook
+    during: ["1", "1$"]
+    note: "Opening macro push-in inside the midnight study"
+    cam:
+      from: [0.0, -7.8, 0.8]
+      to:   [0.0, -5.6, 0.9]
+      look: [0.0,  0.8, 0.3]
+      lens: [32, 38]
+      dof: {focus: [0.0, 0.8, 0.3], fstop: 2.8}
+
+  - id: s02_reveal
+    during: ["2", "2$"]
+    note: "Wide pull-back across the study diorama"
+    cam:
+      from: [-0.8, -6.2, 0.9]
+      to:   [ 0.8, -7.6, 1.1]
+      look: [ 0.0,  1.0, 0.2]
+      lens: [34, 30]
+
+  - id: s03_twist
+    during: ["3", "3$"]
+    note: "Cut to dramatic crimson theater stage"
+    cam:
+      from: [14.0, -7.5, 0.9]
+      to:   [14.0, -5.2, 0.7]
+      look: [14.0,  0.8, 0.2]
+      lens: [30, 40]
+      dof: {focus: [14.0, 0.8, 0.2], fstop: 2.6}

@@ -1,0 +1,21 @@
+Three.js Engine OK · 12 stills · Universal Safe Zone verified (x 6-84%, y 13-75%).
+Character Visibility QA:
+  OK shot s01_hook [host_curious_open]: OK
+  OK shot s02_clone_denied [host_s2_watch,clone_2_unfold]: OK
+  OK shot s03_twin_dna [host_explaining_s3,twin_clone_s3]: OK
+  OK shot s04_turing_waves [host_pointing_s4]: OK
+  OK shot s05_womb_chaos [host_s5_chaos]: OK
+  OK shot s06_loop_return [host_s6_twist]: OK
+  SCALE host_curious_open: character h 2.35 -> 1.85 m (real human scale)
+  SCALE host_shocked_hook: character h 2.35 -> 1.85 m (real human scale)
+  SCALE host_s2_watch: character h 2.30 -> 1.85 m (real human scale)
+  SCALE host_s2_denied: character h 2.30 -> 1.85 m (real human scale)
+  SCALE clone_2_unfold: character h 2.30 -> 1.85 m (real human scale)
+  SCALE host_explaining_s3: character h 2.35 -> 1.85 m (real human scale)
+  SCALE twin_clone_s3: character h 2.25 -> 1.85 m (real human scale)
+  SCALE host_pointing_s4: character h 2.30 -> 1.85 m (real human scale)
+  SCALE host_s5_chaos: character h 2.35 -> 1.85 m (real human scale)
+  SCALE host_s5_joke: character h 2.35 -> 1.85 m (real human scale)
+  SCALE host_s6_twist: character h 2.35 -> 1.85 m (real human scale)
+  SCALE host_curious_loop_close: character h 2.35 -> 1.85 m (real human scale)
+  MASK all shots: characters visible

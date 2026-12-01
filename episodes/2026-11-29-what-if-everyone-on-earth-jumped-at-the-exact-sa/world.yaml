@@ -1,0 +1,715 @@
+# Channel 2 — Declarative Blender 3D Paper Diorama World (voice time-ref synced)
+# Sunlit Rhode Island miniature street + hillside park diorama (Channel 1 moon-follow / sky-blue craft)
+fps: 15
+engine: EEVEE
+samples: 16
+paper_rim: 3
+dust: true
+
+stations:
+  - id: rhode_island_street
+    set: street
+    x: 0.0
+    palette: parchment_sage
+    time_of_day: day
+    light_scale: 1.10
+
+# Real 3D Blender architecture, wide hillside park terrace, skyline towers, trees, clouds & scientific gauge
+# All custom buildings sit cleanly inside the `street` set's open hero slot (x = -2.3..+6.1, y = 13.7..21.8)
+# with zero Z-fighting/intersections against built-in flanking buildings (x=-4.6, +8.6) or far kerb (y=9.55).
+meshes:
+  # Wide sage-green Rhode Island hillside park pad behind the far kerb (y = 9.70..12.50, wide 36m span, clear of all buildings y>=12.6)
+  - id: ri_park_terrace
+    kind: box
+    x: 0.0
+    y: 11.10
+    z: -2.56
+    w: 36.0
+    d: 2.80
+    h: 0.28
+    color: "#76A468"
+    bevel: 0.05
+
+  - id: ri_hill_knoll
+    kind: box
+    x: 1.00
+    y: 11.95
+    z: -2.28
+    w: 6.40
+    d: 1.10
+    h: 0.36
+    color: "#5D8E5A"
+    bevel: 0.07
+
+  # Hero miniature Rhode Island skyline architecture (non-overlapping inside street hero slot, flush on raised far sidewalk z=-2.56)
+  - id: ri_courthouse
+    kind: building
+    x: -0.20
+    y: 15.60
+    z: -2.56
+    w: 3.80
+    d: 3.80
+    h: 10.6
+    color: "#E8DAC0"
+    roof_color: "#7E4E3F"
+    window_color: "#8DC2DF"
+    window_emit: 0.22
+
+  - id: ri_brick_hall
+    kind: building
+    x: 4.00
+    y: 15.80
+    z: -2.56
+    w: 3.80
+    d: 3.60
+    h: 9.4
+    color: "#DBBA9E"
+    roof_color: "#5E463B"
+    window_color: "#92C8E4"
+    window_emit: 0.20
+
+  - id: ri_glass_tower
+    kind: curved_tower
+    x: 2.00
+    y: 19.40
+    z: -2.56
+    w_bot: 4.20
+    w_top: 5.20
+    d: 2.60
+    h: 19.8
+    curve_depth: 0.75
+    color: "#EAE2CE"
+    glass_color: "#74B6D9"
+    glass_emit: 0.28
+    fins: true
+    fin_count: 14
+    fin_color: "#F3ECDC"
+
+  # 3D park trees resting cleanly on top of ri_park_terrace (z = -2.28), clear of hill knoll & buildings
+  - id: ri_tree_left
+    kind: tree
+    x: -4.40
+    y: 10.45
+    z: -2.28
+    h: 4.5
+    color: "#588B59"
+
+  - id: ri_tree_right
+    kind: tree
+    x: 5.40
+    y: 10.50
+    z: -2.28
+    h: 4.8
+    color: "#689B62"
+
+  # Foreground kerb lamp clear of camera sightlines + drifting cardstock clouds
+  - id: kerb_lamp_left
+    kind: lamp
+    x: -3.50
+    y: 2.15
+    z: -2.56
+    h: 4.2
+    emit: 0.65
+
+  - id: cloud_mid_a
+    kind: cloud
+    x: -3.5
+    y: 26.0
+    z: 10.5
+    scale: 1.4
+    drift_x: 0.40
+
+  - id: cloud_high_b
+    kind: cloud
+    x: 8.0
+    y: 28.0
+    z: 13.0
+    scale: 1.6
+    drift_x: 0.28
+
+  # Shot 4: Real 3D cardstock vernier measurement gauge right beside Earth's left rim (non-intersecting ticks)
+  - id: atom_gauge_pillar
+    kind: box
+    x: -1.42
+    y: 5.80
+    z: -0.25
+    w: 0.20
+    d: 0.16
+    h: 2.85
+    color: "#F4ECD8"
+    bevel: 0.02
+    show: ["9", "10$"]
+
+  - id: atom_gauge_zero
+    kind: box
+    x: -1.04
+    y: 5.80
+    z: 1.12
+    w: 0.48
+    d: 0.12
+    h: 0.10
+    color: "#E9A825"
+    emit: 0.40
+    bevel: 0.01
+    show: ["9", "10$"]
+
+  - id: atom_gauge_recoil
+    kind: box
+    x: -1.09
+    y: 5.80
+    z: 0.88
+    w: 0.38
+    d: 0.12
+    h: 0.08
+    color: "#C83E3B"
+    emit: 0.45
+    bevel: 0.01
+    show: ["9", "10$"]
+
+  # Shot 5: Raised concrete cardstock plinth perched cleanly on the Rhode Island hillside park terrace
+  - id: tower_plinth
+    kind: box
+    x: 1.65
+    y: 10.45
+    z: -2.28
+    w: 2.00
+    d: 1.30
+    h: 0.36
+    color: "#CFC6B4"
+    bevel: 0.04
+    show: ["11", "16:Remember-0.07"]
+
+# 2D paper-cut rmbg cast & multi-state props at TRUE 1:1 scale (raised near sidewalk z=-2.52, h=1.85m)
+cards:
+  # --- HOST CHARACTER (Near raised sidewalk y=0.60, z=-2.52, h=1.85m) ---
+  - id: host_curious
+    png: art/host_curious_nobg.png
+    x: -0.78
+    y: 0.60
+    z: -2.52
+    h: 1.85
+    face: 0.35
+    sway: 1.1
+    show: ["1", "6:Three-0.07"]
+
+  # 4-frame 2x2 crouch-launch-peak-land cycle synced strictly to countdown ("Three... two... one — JUMP!")
+  - id: host_jumping
+    frames:
+      - art/host_jumping_2x2_f1_nobg.png
+      - art/host_jumping_2x2_f2_nobg.png
+      - art/host_jumping_2x2_f3_nobg.png
+      - art/host_jumping_2x2_f4_nobg.png
+    cycle_fps: 6.5
+    x: -0.78
+    y: 0.60
+    z: -2.52
+    h: 2.45
+    face: 0.35
+    sway: 0.5
+    enter: pop
+    enter_frames: 4
+    show: ["6:Three", "6$"]
+    move:
+      - ["6:Three", [-0.78, 0.60, -2.52]]
+      - ["6:one",   [-0.78, 0.60, -2.55]]
+      - ["6:JUMP",  [-0.78, 0.60, -1.85]]
+      - ["6$",      [-0.78, 0.60, -2.52]]
+
+  # Shot 4: Host inspecting Earth's sub-atomic recoil across lines 7-10
+  - id: host_magnifying
+    png: art/host_magnifying_nobg.png
+    x: -0.82
+    y: 0.75
+    z: -2.52
+    h: 1.85
+    face: 0.35
+    sway: 0.9
+    enter: slide_up
+    enter_frames: 8
+    show: ["7", "10$"]
+
+  # Shot 5 beat 11: Hopeful curious beat ("Wait — so everyone's totally fine?") right before deadpan drop
+  - id: host_curious_twist
+    png: art/host_curious_nobg.png
+    x: -0.78
+    y: 0.60
+    z: -2.52
+    h: 1.85
+    face: 0.35
+    sway: 0.9
+    enter: pop
+    enter_frames: 5
+    show: ["11", "12-0.07"]
+
+  # Shot 5-6: Deadpan phone reaction ("Oh, definitely not." -> viewer prompt)
+  - id: host_deadpan_phone
+    png: art/host_deadpan_phone_nobg.png
+    x: -0.78
+    y: 0.60
+    z: -2.52
+    h: 1.85
+    face: 0.35
+    sway: 0.7
+    enter: pop
+    enter_frames: 5
+    show: ["12", "16:Remember-0.07"]
+
+  # Seamless Loop Return: exact Frame 0 coordinates & pose
+  - id: host_curious_loop
+    png: art/host_curious_nobg.png
+    x: -0.78
+    y: 0.60
+    z: -2.52
+    h: 1.85
+    face: 0.35
+    sway: 1.1
+    enter: pop
+    enter_frames: 6
+    show: ["16:Remember", "16$"]
+
+  # --- MULTI-STATE MINIATURE EARTH (Floating cleanly in sunlit sky y=6.20) ---
+  - id: earth_scattered
+    png: art/earth_scattered_nobg.png
+    x: 0.48
+    y: 6.20
+    z: 0.40
+    h: 3.10
+    face: 0.40
+    sway: 1.4
+    bob: 0.08
+    enter: unfold
+    enter_frames: 9
+    show: ["1:all", "3$"]
+
+  - id: earth_crowded
+    png: art/earth_crowded_nobg.png
+    x: 0.48
+    y: 6.20
+    z: 0.45
+    h: 3.15
+    face: 0.40
+    sway: 1.2
+    bob: 0.06
+    enter: pop
+    enter_frames: 7
+    show: ["4", "6$"]
+
+  - id: earth_recoil
+    png: art/earth_recoil_nobg.png
+    x: 0.42
+    y: 6.20
+    z: -0.25
+    h: 3.15
+    face: 0.35
+    sway: 0.8
+    enter: pop
+    enter_frames: 7
+    show: ["7", "10$"]
+    move:
+      - ["7",        [0.42, 6.20, -0.25]]
+      - ["9:nudges", [0.42, 6.20, -0.44]]
+      - ["10:slam",  [0.42, 6.20, -0.56]]
+      - ["10:back",  [0.42, 6.20, -0.25]]
+
+  # --- LAYERED PARALLAX RHODE ISLAND CROWD STRIPS (Excited Pre-Jump -> Stranded) ---
+  - id: crowd_excited_front
+    png: art/rhode_island_crowd_nobg.png
+    x: 0.65
+    y: 3.60
+    z: -2.59
+    h: 1.95
+    face: 0.20
+    sway: 0.6
+    enter: slide_up
+    enter_frames: 8
+    show: ["5:Pack", "6$"]
+    move:
+      - ["6:Three", [0.65, 3.60, -2.59]]
+      - ["6:one",   [0.65, 3.60, -2.62]]
+      - ["6:JUMP",  [0.65, 3.60, -1.92]]
+      - ["6$",      [0.65, 3.60, -2.55]]
+
+  - id: crowd_excited_mid
+    png: art/rhode_island_crowd_nobg.png
+    x: -0.55
+    y: 7.40
+    z: -2.59
+    h: 2.15
+    face: 0.15
+    sway: 0.5
+    flip_x: true
+    enter: slide_up
+    enter_frames: 9
+    show: ["5:humans", "6$"]
+    move:
+      - ["6:Three", [-0.55, 7.40, -2.59]]
+      - ["6:one",   [-0.55, 7.40, -2.62]]
+      - ["6:JUMP",  [-0.55, 7.40, -1.88]]
+      - ["6$",      [-0.55, 7.40, -2.55]]
+
+  - id: crowd_stranded_front
+    png: art/rhode_island_crowd_stranded_nobg.png
+    x: 0.45
+    y: 3.60
+    z: -2.59
+    h: 1.95
+    face: 0.22
+    sway: 0.6
+    enter: slide_up
+    enter_frames: 8
+    show: ["11", "16:Remember-0.07"]
+
+  - id: crowd_stranded_mid
+    png: art/rhode_island_crowd_stranded_nobg.png
+    x: -0.85
+    y: 7.40
+    z: -2.59
+    h: 2.10
+    face: 0.18
+    sway: 0.5
+    flip_x: true
+    enter: slide_up
+    enter_frames: 9
+    show: ["11", "16:Remember-0.07"]
+
+  # --- MULTI-STATE CELL TOWER ON HILLSIDE PARK CREST (Normal -> 2x2 Sparking Overload -> Fried Collapse) ---
+  - id: cell_tower_normal
+    png: art/cell_tower_normal_nobg.png
+    x: 1.65
+    y: 10.45
+    z: -1.92
+    h: 5.00
+    face: 0.18
+    sway: 0.3
+    enter: unfold
+    enter_frames: 9
+    show: ["11", "13:fries-0.07"]
+
+  - id: cell_tower_overload
+    frames:
+      - art/cell_tower_overload_2x2_f1_nobg.png
+      - art/cell_tower_overload_2x2_f2_nobg.png
+      - art/cell_tower_overload_2x2_f3_nobg.png
+      - art/cell_tower_overload_2x2_f4_nobg.png
+    cycle_fps: 8.0
+    x: 1.65
+    y: 10.45
+    z: -1.92
+    h: 5.15
+    face: 0.18
+    sway: 0.8
+    enter: pop
+    enter_frames: 4
+    show: ["13:fries", "13:stranded-0.07"]
+
+  - id: cell_tower_fried
+    png: art/cell_tower_fried_nobg.png
+    x: 1.65
+    y: 10.45
+    z: -1.92
+    h: 5.00
+    face: 0.18
+    sway: 0.3
+    enter: pop
+    enter_frames: 5
+    show: ["13:stranded", "16:Remember-0.07"]
+
+# Floating 3D in-world paper tags (auto-pop, mathematically verified inside universal 9:16 safe zone)
+tags:
+  - id: tag_8b
+    text: "• 8 BILLION PEOPLE"
+    x: 0.45
+    y: 5.50
+    z: 3.65
+    h: 0.46
+    enter: pop
+    show: ["1:eight", "1$"]
+
+  - id: tag_cancel
+    text: "• FORCES CANCEL"
+    x: 0.48
+    y: 5.50
+    z: 3.70
+    h: 0.44
+    enter: slide_up
+    show: ["3:forces", "3$"]
+
+  - id: tag_ri
+    text: "• 8.3B IN RHODE ISLAND"
+    x: 0.05
+    y: 3.20
+    z: 0.65
+    h: 0.44
+    enter: pop
+    show: ["5:Rhode", "6:one"]
+
+  - id: tag_jump
+    text: "• JUMP!"
+    x: 0.00
+    y: 3.00
+    z: 0.90
+    h: 0.54
+    enter: pop
+    show: ["6:JUMP", "6$"]
+
+  - id: tag_10t
+    text: "• 10 TRILLION× HEAVIER"
+    x: 0.35
+    y: 5.50
+    z: 3.05
+    h: 0.46
+    enter: pop
+    show: ["8:TEN", "8$"]
+
+  - id: tag_atom
+    text: "• < 1/100 ATOM"
+    x: -0.52
+    y: 5.30
+    z: 1.95
+    h: 0.34
+    enter: slide_up
+    show: ["9:hundredth", "9$"]
+
+  - id: tag_tnt
+    text: "• ~600 TONS TNT"
+    x: 0.35
+    y: 5.40
+    z: 2.95
+    h: 0.44
+    enter: pop
+    show: ["10:six", "10$"]
+
+  - id: tag_signal
+    text: "• ZERO SIGNAL"
+    x: 1.50
+    y: 9.20
+    z: 3.35
+    h: 0.52
+    enter: pop
+    show: ["13:zero", "14:Earth"]
+
+  - id: tag_exits
+    text: "• ZERO EXITS"
+    x: 0.30
+    y: 3.40
+    z: 0.55
+    h: 0.42
+    enter: slide_up
+    show: ["13:exits", "14$"]
+
+  - id: tag_cta
+    text: "• YOUR FIRST MOVE?"
+    x: 0.00
+    y: 3.80
+    z: 1.35
+    h: 0.48
+    enter: pop
+    show: ["15:honest", "16:Remember-0.07"]
+
+# Glowing 3D Blender tubes for force vectors, caliper rays, shockwaves & electric overload arcs
+tubes:
+  # Shot 2: Opposing force arrows colliding into opposite sides of Earth (framed cleanly inside 9:16 width)
+  - a: [-1.50, 6.00, 1.95]
+    b: [-0.90, 6.00, 1.95]
+    r: 0.075
+    r2: 0.075
+    color: "#E9A825"
+    emit: 2.6
+    show: ["3:opposite", "3$"]
+
+  - a: [-0.90, 6.00, 1.95]
+    b: [-0.55, 6.00, 1.95]
+    r: 0.20
+    r2: 0.01
+    color: "#E9A825"
+    emit: 3.2
+    show: ["3:opposite", "3$"]
+
+  - a: [2.46, 6.00, 1.95]
+    b: [1.86, 6.00, 1.95]
+    r: 0.075
+    r2: 0.075
+    color: "#C83E3B"
+    emit: 2.6
+    show: ["3:opposite", "3$"]
+
+  - a: [1.86, 6.00, 1.95]
+    b: [1.51, 6.00, 1.95]
+    r: 0.20
+    r2: 0.01
+    color: "#C83E3B"
+    emit: 3.2
+    show: ["3:opposite", "3$"]
+
+  # Shot 4: Sub-atomic laser caliper ray from 3D gauge to Earth rim
+  - a: [-0.90, 5.80, 1.00]
+    b: [-0.40, 6.00, 1.00]
+    r: 0.035
+    r2: 0.015
+    color: "#F7C948"
+    emit: 3.5
+    show: ["9:nudges", "10:We"]
+
+  # Shot 4: 600 tons TNT landing shockwave energy rays
+  - a: [-0.20, 5.90, -0.10]
+    b: [-1.55, 5.90, -0.45]
+    r: 0.09
+    r2: 0.02
+    color: "#E9A825"
+    emit: 3.8
+    show: ["10:slam", "10:snaps"]
+
+  - a: [1.05, 5.90, -0.10]
+    b: [2.35, 5.90, -0.45]
+    r: 0.09
+    r2: 0.02
+    color: "#E9A825"
+    emit: 3.8
+    show: ["10:slam", "10:snaps"]
+
+  - a: [0.42, 5.90, -0.25]
+    b: [0.42, 5.90, -1.45]
+    r: 0.11
+    r2: 0.02
+    color: "#C83E3B"
+    emit: 3.8
+    show: ["10:slam", "10:snaps"]
+
+  # Shot 5: Electric overload arcs snapping from the frying hillside cell tower
+  - a: [1.55, 10.20, 2.75]
+    b: [0.20,  9.90, 3.35]
+    r: 0.065
+    r2: 0.015
+    color: "#F7C948"
+    emit: 4.0
+    show: ["13:fries", "13:stranded"]
+
+  - a: [1.75, 10.20, 2.75]
+    b: [3.05, 10.00, 3.20]
+    r: 0.065
+    r2: 0.015
+    color: "#E9A825"
+    emit: 4.0
+    show: ["13:fries", "13:stranded"]
+
+  - a: [1.65, 10.20, 2.90]
+    b: [1.90, 10.10, 4.15]
+    r: 0.075
+    r2: 0.015
+    color: "#FFDA66"
+    emit: 4.2
+    show: ["13:fries", "13:stranded"]
+
+# 6 Varied, Motivated 3D Camera Angles (low-angle hero, sky-level orbit, wide flank crane,
+# foreground/midground 2-shot -> macro vernier push, deadpan punch-in + Dutch roll whip-tilt, seamless loop)
+shots:
+  - id: s01_hook
+    during: ["1", "1$"]
+    note: "Low-angle sunlit sidewalk opening: host looks up as miniature Earth unfolds in the bright sky"
+    cam:
+      from: [ 0.00, -5.20, -1.35]
+      to:   [-0.05, -4.65, -1.15]
+      look: [ 0.00,  2.50, -0.45]
+      lens: [34, 36]
+      ease: smooth
+      handheld: 0.025
+      path:
+        - ["1",       [ 0.00, -5.20, -1.35], [0.00, 2.50, -0.45], 34]
+        - ["1:eight", [-0.02, -4.95, -1.25], [0.05, 3.20, -0.10], 35]
+        - ["1$",      [-0.05, -4.65, -1.15], [0.10, 4.00,  0.30], 36]
+      dof: {focus: [0.0, 2.0, -0.5], fstop: 3.4}
+
+  - id: s02_cancel
+    during: ["2", "3$"]
+    note: "Elevated sky-level orbital push-in around miniature Earth as opposing 3D force tubes collide & cancel"
+    cam:
+      from: [1.45, -3.70,  1.25]
+      to:   [0.70, -2.95,  1.75]
+      look: [0.48,  6.20,  1.95]
+      lens: [34, 37]
+      arc_deg: 16.0
+      ease: snap
+      handheld: 0.03
+      path:
+        - ["2",          [1.45, -3.70, 1.25], [0.48, 6.20, 1.85], 34]
+        - ["3:opposite", [0.95, -3.30, 1.60], [0.48, 6.20, 1.95], 36]
+        - ["3$",         [0.70, -2.95, 1.75], [0.48, 6.20, 1.98], 37]
+      dof: {focus: [0.48, 6.20, 1.95], fstop: 3.2}
+
+  - id: s03_jump
+    during: ["4", "6$"]
+    note: "Crisp horizontal crane-down from packed Earth into wide low-angle flank across jumping crowd & host"
+    cam:
+      from: [ 0.75, -2.60,  0.65]
+      to:   [-0.75, -5.60, -1.45]
+      look: [ 0.05,  3.60, -0.80]
+      lens: [38, 29]
+      arc_deg: -14.0
+      ease: snap
+      handheld: 0.035
+      path:
+        - ["4",      [ 0.75, -2.60,  0.65], [0.48, 6.20,  1.80], 38]
+        - ["5:Pack", [-0.75, -5.60, -1.55], [0.10, 3.60, -0.95], 29]
+        - ["6:one",  [-0.90, -5.80, -1.60], [0.05, 3.60, -1.05], 28]
+        - ["6:JUMP", [-0.80, -5.45, -1.35], [0.05, 3.60, -0.45], 30]
+        - ["6$",     [-0.75, -5.55, -1.45], [0.10, 3.80, -0.65], 29]
+      dof: {focus: [0.0, 3.60, -1.20], fstop: 3.4}
+
+  - id: s04_recoil
+    during: ["7", "10$"]
+    note: "Eye-level 2-shot (host_magnifying + Earth) -> macro push-in on 3D atom gauge -> TNT shockwave reveal"
+    cam:
+      from: [-0.45, -6.60, -0.75]
+      to:   [ 0.10, -5.40, -0.60]
+      look: [ 0.10,  4.80,  0.25]
+      lens: [28, 32]
+      arc_deg: -10.0
+      ease: smooth
+      handheld: 0.04
+      path:
+        - ["7",         [-0.45, -6.60, -0.75], [ 0.10, 4.80, 0.25], 28]
+        - ["8:TEN",     [-0.55, -6.10, -0.65], [ 0.15, 5.20, 0.40], 30]
+        - ["8$",        [-0.55, -5.95, -0.62], [ 0.15, 5.25, 0.42], 30]
+        - ["9:Earth",   [-1.05, -2.40,  0.55], [-0.45, 5.80, 0.90], 44]
+        - ["9$",        [-1.02, -2.30,  0.58], [-0.45, 5.80, 0.92], 45]
+        - ["10:slam",   [ 0.15, -5.60, -0.60], [ 0.25, 5.60, 0.40], 31]
+        - ["10$",       [ 0.10, -5.40, -0.60], [ 0.25, 5.60, 0.45], 32]
+      dof: {focus: [0.0, 5.80, 0.85], fstop: 3.6}
+
+  - id: s05_disaster
+    during: ["11", "14$"]
+    note: "Medium 2-shot -> tight deadpan punch-in -> whip-tilt up to sparking hillside cell tower -> wide chaos pull-back"
+    cam:
+      from: [-1.15, -4.60, -1.10]
+      to:   [ 0.30, -5.60, -1.25]
+      look: [ 0.10,  4.40, -0.45]
+      lens: [35, 32]
+      arc_deg: 14.0
+      roll: [-1.8, 1.2]
+      ease: snap
+      handheld: 0.035
+      path:
+        - ["11",          [-1.15, -4.60, -1.10], [ 0.10,  4.40, -0.45], 35]
+        - ["12",          [-1.05, -3.10, -1.05], [-0.55,  1.20, -1.15], 44]
+        - ["13:fries",    [ 0.70, -3.40, -0.60], [ 1.60, 10.40,  1.15], 40]
+        - ["13:stranded", [ 0.25, -5.40, -1.25], [ 0.15,  4.60, -0.45], 32]
+        - ["14$",         [ 0.30, -5.60, -1.25], [ 0.15,  4.40, -0.45], 32]
+      dof: {focus: [0.40, 5.50, -0.30], fstop: 3.8}
+
+  - id: s06_loop
+    during: ["15", "16$"]
+    note: "Viewer prompt & smooth level glide straight back into exact Frame 0 camera & host pose"
+    cam:
+      from: [0.30, -5.60, -1.25]
+      to:   [0.00, -5.20, -1.35]
+      look: [0.00,  2.50, -0.45]
+      lens: [32, 34]
+      arc_deg: 0.0
+      roll: 0.0
+      ease: smooth
+      handheld: 0.025
+      path:
+        - ["15",          [0.30, -5.60, -1.25], [0.15, 4.40, -0.45], 32]
+        - ["16:Remember", [0.10, -5.35, -1.32], [0.05, 3.00, -0.48], 33]
+        - ["16$",         [0.00, -5.20, -1.35], [0.00, 2.50, -0.45], 34]
+      dof: {focus: [0.0, 2.0, -0.5], fstop: 3.4}

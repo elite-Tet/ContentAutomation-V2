@@ -1,0 +1,28 @@
+GATE 1 — SHORT (~60s) | Clone Fingerprints
+Tags: biometric_contradiction | myth_to_mechanism | clinical_mint_coral | stage (day)
+
+HOOKS:
+A (Rec): Your own clone couldn't unlock your phone! Wait—what?! Even with identical DNA?!
+B: If your clone robbed a bank tonight, could they pin it on you? Surprisingly—not with fingerprints!
+C: Nature already runs human cloning experiments—identical twins. Yet not ONE pair on Earth shares fingerprints!
+
+SCRIPT (15 lines, 168 words, seamless loop):
+1. Your own clone couldn't unlock your phone!
+2. Wait—what?! Even with identical DNA?!
+3. Yep! They'd match your hair, your laugh, maybe even fool Face ID...
+4. ...yet press one thumb to the glass—ACCESS DENIED!
+5. Nature already proved it: identical twins share the same DNA, yet zero pairs share fingerprints.
+6. Because DNA doesn't draw your prints—it only sets the starting canvas.
+7. Around week ten in the womb, tiny cushions called volar pads swell on each fingertip.
+8. Then, a 2023 study cracked the secret...
+9. Three chemical signals race across the skin in mathematical Turing waves—like ripples colliding in a pond!
+10. Where those waves collide, your unique ridges take shape.
+11. Now add chaos: your clone feels different blood pressure, amniotic currents, and tiny kicks against the womb wall.
+12. Bro really got new fingerprints just for bumping left instead of right!
+13. By week twenty-four, the pattern locks for life—and bonus twist, even their irises wouldn't match yours!
+14. So tell me—what's the first chore you'd hand off to your clone?
+15. Drop it below—just remember... [-> Line 1]
+
+ART CAST (6 items; Three.js = procedural 3D daytime stage):
+Host (Sample B, 4 poses): curious, shocked, explaining, pointing_up
+Hero 2x2 Props (2): scanner_states_2x2 (idle->face_id->scan->denied), fingerprint_compare_2x2 (pad->waves->collide->whorl)

@@ -1,0 +1,57 @@
+[
+  {
+    "file": "art/char_curious.png",
+    "prompt": "Sample B theatrical miniature diorama paper-cut character, full-body standing figure with organic human proportions (~6.5 heads tall), curious young adult science storyteller wearing a warm terracotta matte-cardstock jacket over a cream knit-textured cardstock sweater, slate-navy paper trousers, brown paper boots, tidy tousled dark-brown layered paper hair, and delicate round tortoiseshell-brown paper glasses. Straight-on slight three-quarter front view, relaxed inquisitive stance, one hand resting thoughtfully near chin, slight curious eyebrow lift and warm subtle smile. Constructed strictly from stacked matte cardstock paper layers with visible cut-paper edges, soft tactile fiber grain, and subtle micro drop-shadows between overlapping paper pieces. NO black ink outlines, NO comic lines, NO 3D plastic gloss, NO text, NO floor shadow, centered full body with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png"]
+  },
+  {
+    "file": "art/char_heavy_slump.png",
+    "prompt": "Exact same Sample B stacked matte-cardstock paper-cut character from reference (same face, dark-brown layered paper hair, round tortoiseshell paper glasses, warm terracotta cardstock jacket, cream sweater, slate-navy trousers, brown boots), now wearing a bulky stuffed olive-green matte-cardstock backpack with straps over both shoulders. Full-body straight-on three-quarter view, shoulders slightly slumped and knees gently bent as if weighed down by heavy gravity, both hands gripping the backpack straps, dry tired deadpan squinting expression. Visible stacked matte cardstock edges and subtle tactile paper grain, NO black ink outlines, NO text, NO floor shadow, centered full body with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png", "art/char_curious.png"]
+  },
+  {
+    "file": "art/char_shocked_ears.png",
+    "prompt": "Exact same Sample B stacked matte-cardstock paper-cut character from reference (same face, dark-brown layered paper hair, round tortoiseshell paper glasses, warm terracotta cardstock jacket, cream sweater, slate-navy trousers, brown boots, NO backpack). Full-body straight-on three-quarter view, sudden surprised reaction: wide startled eyes, mouth open in an astonished small jaw-drop, right hand raised right next to ear as if reacting to a sudden ear-pop, left hand splayed out in surprise. Visible stacked matte cardstock layers and tactile paper grain, NO black ink outlines, NO text, NO floor shadow, centered full body with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png", "art/char_curious.png"]
+  },
+  {
+    "file": "art/char_pointing_up.png",
+    "prompt": "Exact same Sample B stacked matte-cardstock paper-cut character from reference (same face, dark-brown layered paper hair, round tortoiseshell paper glasses, warm terracotta cardstock jacket, cream sweater, slate-navy trousers, brown boots, NO backpack). Full-body straight-on three-quarter view, standing alert and animated, chin tilted slightly upward, right arm raised pointing decisively skyward with index finger while left hand gestures openly at waist level, engaged enthusiastic storytelling expression. Visible stacked matte cardstock layers and tactile paper grain, NO black ink outlines, NO text, NO floor shadow, centered full body with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png", "art/char_curious.png"]
+  },
+  {
+    "file": "art/char_explaining_hands.png",
+    "prompt": "Exact same Sample B stacked matte-cardstock paper-cut character from reference (same face, dark-brown layered paper hair, round tortoiseshell paper glasses, warm terracotta cardstock jacket, cream sweater, slate-navy trousers, brown boots, NO backpack). Full-body straight-on three-quarter view, engaged documentary explainer posture leaning very slightly forward, both hands held up chest-high with palms facing each other as if measuring and explaining scale, expressive raised eyebrows and focused friendly talking expression. Visible stacked matte cardstock layers and tactile paper grain, NO black ink outlines, NO text, NO floor shadow, centered full body with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png", "art/char_curious.png"]
+  },
+  {
+    "file": "art/char_deadpan_facepalm.png",
+    "prompt": "Exact same Sample B stacked matte-cardstock paper-cut character from reference (same face, dark-brown layered paper hair, round tortoiseshell paper glasses, warm terracotta cardstock jacket, cream sweater, slate-navy trousers, brown boots, NO backpack). Full-body straight-on three-quarter view, dry unimpressed comedic posture: right hand raised in a subtle weary palm-to-forehead facepalm just above the glasses, left hand resting on hip, deadpan sideways squint and flat wry mouth. Visible stacked matte cardstock layers and tactile paper grain, NO black ink outlines, NO text, NO floor shadow, centered full body with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png", "art/char_curious.png"]
+  },
+  {
+    "file": "art/prop_redwood_tall.png",
+    "prompt": "Sample B theatrical miniature diorama paper-cut hero prop (State 1 — normal 1.0g): a towering, slender coastal giant redwood tree constructed strictly from stacked matte cardstock paper layers, rich cinnamon-red ribbed paper bark trunk rising tall and straight with tiered lush forest-green and sage layered paper pine boughs reaching high into a pointed spire crown, subtle layered cardstock edges and tactile paper grain. Straight-on miniature elevation matching the character perspective, NO black ink outlines, NO text, NO numbers, NO floor shadow, centered full tree with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png"]
+  },
+  {
+    "file": "art/prop_redwood_stubby.png",
+    "prompt": "Exact same Sample B stacked matte-cardstock paper-cut giant redwood tree from reference (same cinnamon-red layered paper bark and forest-green / sage tiered cardstock foliage), now transformed under 10% stronger gravity (State 2 — compressed 1.1g): noticeably shorter overall height, visibly thicker flared stout cinnamon-bark trunk, and a denser, wider, stubby umbrella-shaped layered paper canopy pressed downward. Straight-on miniature elevation matching reference perspective, visible stacked matte cardstock edges and tactile paper grain, NO black ink outlines, NO text, NO numbers, NO floor shadow, centered full tree with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png", "art/prop_redwood_tall.png"]
+  },
+  {
+    "file": "art/prop_rocket_1g.png",
+    "prompt": "Sample B theatrical miniature diorama paper-cut hero prop (State 1 — normal 1.0g orbital rocket): a sleek vertical multi-stage cream-and-terracotta-red orbital space rocket crafted strictly from stacked matte cardstock paper layers, featuring a clean architectural cutaway panel down the front revealing a large warm-amber layered cardstock fuel tank filling most of the rocket body and a modest bright-teal cardstock cargo capsule inside the pointed nosecone fairing, standing upright with matte slate-navy paper engine bells at the base. Straight-on miniature elevation matching the character perspective, visible cut-paper edges and tactile fiber grain, NO black ink outlines, NO text, NO numbers, NO letters, NO floor shadow, centered full rocket with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png"]
+  },
+  {
+    "file": "art/prop_rocket_11g.png",
+    "prompt": "Exact same Sample B stacked matte-cardstock paper-cut cutaway orbital rocket from reference (same cream-and-terracotta cardstock hull, amber cutaway fuel core, slate-navy engine bells), now struggling under 10% stronger gravity (State 2 — strained 1.1g): bloated with two chunky extra stacked-cardstock side booster tanks packed with warm-amber fuel strapped to the sides, the teal cargo compartment inside the nosecone visibly shrunk in half to a tiny cramped sliver, and a dramatic layered orange-and-gold cardstock ignition exhaust plume bursting downward beneath the engines. Straight-on miniature elevation matching reference perspective, visible cut-paper edges and tactile paper grain, NO black ink outlines, NO text, NO numbers, NO letters, NO floor shadow, centered full rocket with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png", "art/prop_rocket_1g.png"]
+  },
+  {
+    "file": "art/prop_microwave_sat.png",
+    "prompt": "Sample B theatrical miniature diorama paper-cut hero prop: a charming tiny retro cream-and-teal kitchen microwave crafted from stacked matte cardstock paper layers, hilariously modified into a miniature space satellite with two crisp deep-blue-and-gold-foil gridded paper solar-panel wings extending symmetrically from its left and right sides, a dark blank slate glass window door, tiny tactile paper dial buttons, and a mini paper dish antenna on top. Straight-on slight three-quarter miniature elevation matching the character style, visible layered cardstock edges and matte paper fiber texture, NO black ink outlines, NO text, NO numbers, NO letters, NO floor shadow, centered with generous margin on a completely flat uniform #808080 mid-grey background.",
+    "ref": ["assets/cast/style_ref.png"]
+  }
+]

@@ -516,6 +516,37 @@ def _say_steady(text, path, co, speak_text, ref_f0, tol=0.15, attempts=4, min_vo
     return best[1], best[2]
 
 
+# --- Gentle expressiveness on a steady voice (user 2026-12-01: "too stable, monotone") ------------------------
+# Small per-line pitch nudges from the delivery note (+/-1-2 semitones keeps the narrator's timbre) and a rising
+# tail on questions. Applied after the take passes the steady-voice check, so the voice never switches.
+_UP = ('curious', 'surpris', 'playful', 'teasing', 'excit', 'warm', 'question', 'wonder', 'awe', 'bright')
+_DOWN = ('deadpan', 'dry', 'serious', 'suspense', 'lower', 'grim', 'calm', 'leaned')
+
+
+def _note_semitones(note):
+    n = (note or '').lower()
+    up = sum(k in n for k in _UP)
+    down = sum(k in n for k in _DOWN)
+    return max(-1.0, min(1.5, 0.75 * up - 0.75 * down))
+
+
+def _expressive(x, note, is_question):
+    try:
+        import librosa
+    except ImportError:
+        return x
+    x = np.asarray(x, dtype=np.float32)
+    st = _note_semitones(note)
+    if abs(st) >= 0.25:
+        x = librosa.effects.pitch_shift(x, sr=SR, n_steps=st).astype(np.float32)
+    if is_question and len(x) > int(0.8 * SR):
+        tail = int(0.55 * SR)
+        rise = librosa.effects.pitch_shift(x[-tail:], sr=SR, n_steps=1.8).astype(np.float32)
+        ramp = np.linspace(0.0, 1.0, tail, dtype=np.float32)
+        x = np.concatenate([x[:-tail], x[-tail:] * (1 - ramp) + rise * ramp])
+    return x
+
+
 def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAULT_RATE,
                pitch=DEFAULT_PITCH, gap=0.14, lead=0.15, tail=0.15, gaps=None, opts=None,
                chunk_pause=0.22, instruct='', speed=None, seed=None, engine_id=None,
@@ -586,6 +617,8 @@ def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAUL
                 speak_part = _delivery_tags(speak_part, co.get('instruct'), k == 0, k == len(parts) - 1)
             if co['provider'] == 'voicestudio':
                 x, ws = _say_steady(part, p, co, speak_part, ref_f0)
+                if co.get('expressive', True) and str(co.get('engine_id') or '').lower() not in INSTRUCT_ENGINES:
+                    x = _expressive(x, co.get('instruct', ''), part.rstrip().endswith('?'))
                 if ref_f0 is None:
                     ref_f0 = _median_f0(x)
             else:

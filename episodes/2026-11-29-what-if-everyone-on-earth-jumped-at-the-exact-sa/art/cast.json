@@ -1,0 +1,96 @@
+[
+  {
+    "file": "art/host_curious.png",
+    "prompt": "Theatrical miniature paper-cut diorama character made of stacked matte cardstock layers, zero black outlines, crisp physical paper edges with soft tactile depth, organic human proportions (about 6.5 heads tall, not geometric blocks). Full-body head-to-toe standing figure in straight-on eye-level front elevation view, warm sunlit terracotta cardigan over cream shirt, teal-slate trousers, cream sneakers, short dark brown layered cardstock hair. Standing calmly in a thoughtful curious pose, head tilted slightly, one hand near chin, eyebrows raised with mild intrigue. Sunlit warm daylight palette (terracotta, cream, teal-slate, soft ochre). Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no ground plane, no text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/host_jumping_2x2.png",
+    "grid": "2x2",
+    "prompt": "A clean 2x2 animation sprite sheet (4 equal quadrants, exact same full-body head-to-toe character and scale in all 4 cells) of the exact same miniature stacked matte cardstock human character (warm terracotta cardigan, cream shirt, teal-slate trousers, cream sneakers, organic ~6.5-head proportions, no black outlines) performing a full vertical jump cycle in straight-on elevation view: top-left crouching deep with knees bent and arms swung back ready to spring; top-right launching upward with legs pushing off and arms thrust high; bottom-left peak mid-air suspended jump with knees tucked and cardigan hem lifted; bottom-right landing impact crouch with knees bent absorbing shock. Consistent warm sunlit daylight lighting across all 4 frames. Isolated on a completely flat solid #808080 neutral grey background, no grid lines, no borders, no floor shadow, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/host_curious.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/host_magnifying.png",
+    "prompt": "The exact same miniature stacked matte cardstock human character (warm terracotta cardigan, cream shirt, teal-slate trousers, cream sneakers, organic ~6.5-head proportions, zero black outlines), full-body head-to-toe standing figure in straight-on eye-level elevation view, leaning slightly forward to the right while holding a layered cream-and-brass paper-cut magnifying glass up to one eye, squinting curiously to inspect something microscopically tiny. Warm sunlit daylight palette matching reference. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no ground plane, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/host_curious.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/host_deadpan_phone.png",
+    "prompt": "The exact same miniature stacked matte cardstock human character (warm terracotta cardigan, cream shirt, teal-slate trousers, cream sneakers, organic ~6.5-head proportions, zero black outlines), full-body head-to-toe standing figure in straight-on eye-level elevation view, standing with slumped tired shoulders and a dry deadpan unimpressed expression, holding a small dark-slate paper-cut smartphone high up in one outstretched hand searching for cell signal, with a tiny blank red-tinted status dot on the phone screen (no text). Warm sunlit daylight palette matching reference. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no ground plane, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/host_curious.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/earth_scattered.png",
+    "prompt": "Theatrical miniature paper-cut diorama planet Earth crafted from stacked matte cardstock layers with subtle 3D paper relief, zero black outlines, straight-on orthographic front elevation view. Teal-blue layered paper oceans, warm sage-green and sunlit ochre continents, soft puffy cream paper clouds, and tiny colorful miniature paper-cut human figures scattered evenly all around the outer circular rim pointing radially outward in opposite directions. Sunlit warm terracotta-teal-cream palette. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no drop shadow, no text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/earth_crowded.png",
+    "prompt": "The exact same miniature stacked matte cardstock planet Earth (identical size, straight-on view, teal-blue oceans, sage-ochre continents, cream paper clouds, zero black outlines) EXCEPT now the entire rest of the globe's rim is completely empty and ALL tiny colorful paper-cut human figures are packed densely shoulder-to-shoulder onto one single bright warm terracotta-coral highlight patch on the northeast coast of North America (representing Rhode Island), crouched and poised to jump together. Consistent sunlit cardstock lighting. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/earth_scattered.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/earth_recoil.png",
+    "prompt": "The exact same miniature stacked matte cardstock planet Earth (identical size, straight-on view, teal-blue oceans, sage-ochre continents, cream paper clouds, zero black outlines), capturing the collective mid-air launch above Rhode Island: the dense cluster of tiny paper-cut humans hovers cleanly in a crisp curved arc just above the glowing terracotta Rhode Island patch, while thin concentric cream-and-gold layered cardstock recoil ripples radiate tightly around that tiny patch on the surface and the rest of the planet sits completely solid and unmoved. Consistent sunlit cardstock lighting. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/earth_scattered.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/cell_tower_normal.png",
+    "prompt": "Theatrical miniature paper-cut diorama telecom cell tower made of stacked matte cardstock layers, zero black outlines, straight-on eye-level elevation view. Tall tapered lattice tower crafted from alternating warm terracotta-red and cream cardstock struts, three neat circular cream microwave dishes and sleek teal-slate vertical antennas mounted cleanly near the top, standing completely straight and intact with crisp layered paper depth. Sunlit warm daylight palette. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no ground plane, no text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/cell_tower_overload_2x2.png",
+    "grid": "2x2",
+    "prompt": "A clean 2x2 animation sprite sheet (4 equal quadrants, exact same cell tower position and scale in all 4 cells) of the exact same miniature stacked matte cardstock terracotta-and-cream lattice cell tower (zero black outlines, straight-on elevation view) violently overloading and short-circuiting across 4 sequential motion frames: bright golden-amber zig-zag paper-cut electric sparks flashing in different positions around the top antennas while small curled cream-and-slate cardstock smoke puffs expand and drift upward from the dishes. Consistent warm sunlit daylight palette across all 4 frames. Isolated on a completely flat solid #808080 neutral grey background, no grid lines, no borders, no floor shadow, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/cell_tower_normal.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/cell_tower_fried.png",
+    "prompt": "The exact same miniature stacked matte cardstock terracotta-and-cream lattice cell tower (zero black outlines, straight-on elevation view), now completely fried and broken in the quiet aftermath: the upper mast is bent sharply sideways at a comical 35-degree droop, one cream dish hangs loosely by a paper tab, dark charcoal-slate scorch cardstock patches mark the top section, and a single thin curled ribbon of pale grey paper smoke drifts lazily upward. Consistent sunlit daylight palette. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no ground plane, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/cell_tower_normal.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/rhode_island_crowd.png",
+    "prompt": "Theatrical miniature paper-cut diorama horizontal crowd strip made of stacked matte cardstock layers, zero black outlines, straight-on eye-level elevation view. About eighteen diverse full-body head-to-toe miniature human figures with organic ~6.5-head proportions standing tightly shoulder-to-shoulder in two overlapping depth rows, wearing a cohesive sunlit palette of warm terracotta, cream, teal, sage green, and mustard ochre jackets and sweaters; knees slightly bent and faces expectant and energized, poised to jump together in unison (no smartphones). Crisp layered cardstock cutouts, sunlit daylight lighting. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no ground plane, no text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/rhode_island_crowd_stranded.png",
+    "prompt": "The exact same miniature stacked matte cardstock horizontal crowd strip (identical width, scale, full-body head-to-toe figures with organic ~6.5-head proportions, cohesive sunlit terracotta, cream, teal, sage green, and mustard ochre outfits, zero black outlines, straight-on eye-level elevation view), now stranded in quiet chaotic aftermath: slumped weary postures, puzzled and annoyed expressions, several figures holding tiny dark-slate paper-cut smartphones high overhead searching in vain for cell signal while others shrug and glance around crowded together. Sunlit daylight lighting matching reference. Isolated on a completely flat solid #808080 neutral grey background, no floor shadow, no ground plane, no text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/art/rhode_island_crowd.png",
+      "assets/cast/style_ref.png"
+    ]
+  }
+]

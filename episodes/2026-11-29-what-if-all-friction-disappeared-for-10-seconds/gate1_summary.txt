@@ -1,0 +1,34 @@
+GATE 1: What If All Friction Disappeared for 10s? (Short ~60s)
+Tags: counter_intuitive_myth_bust | countdown_escalation | sunlit_coral_slate | street
+
+HOOKS (pick A/B/C):
+A (Rec): Ice myth-bust (in script)
+B: One bolt holds this tower—10s without friction unscrews the city.
+C: 10s zero friction—now. Sec 1: drop. Sec 2: shirt unravels.
+
+SCRIPT (181w, loop):
+1. Think losing friction for ten seconds just means slipping like you're on ice?
+2. Wait—no! Ice still has grip. Zero friction is way weirder.
+3. Second one: you step forward—your feet shoot out, and your coffee slides straight through your fingers.
+4. Second two—your shoelaces untie themselves, and your woven shirt starts unraveling into loose thread!
+5. Fabric isn't glued—it's twisted fibers locked by friction. Bro really thought a belt would save him.
+6. Second four: a car at sixty slams the brakes—zero grip. In ten seconds, it glides nearly three football fields like a curling stone!
+7. Wait—look up at the steel bolts holding bridges and towers together!
+8. Tight bolts act like coiled springs—only thread friction stops them from spinning right back out.
+9. Second seven: bolts spin loose... and miles underground, Earth's locked tectonic faults finally let go.
+10. Grinding rock holding back centuries of earthquake strain suddenly slips—all at once!
+11. Then—second ten. Friction snaps back on.
+12. Every gliding car and skidding person slams into instant traction in a screech of smoke and sparks!
+13. Quick—where are you right now: bed, stairs, or driving? Because if you still...
+
+THUMBS: "ZERO FRICTION" | "CITIES UNSCREW!"
+
+ART (13 Sample B):
+• Leo (4): curious->slipping->unraveling->pointing_up
+• Kerb Egg (1): banana_peel
+• Weave (2): locked->unravel
+• Sedan (2): normal->skid_sparks[2x2]
+• Bolt (2): locked->unscrewed
+• Fault (2): locked->slipped
+
+Reply: approve, Hook A/B/C, or tweaks!

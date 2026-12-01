@@ -1,0 +1,41 @@
+{
+  "slug": "2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa",
+  "format": "short",
+  "thumbnails": {
+    "orientation": "vertical_9x16",
+    "variant_A": "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/publish/thumb_A_9x16.jpg",
+    "variant_B": "episodes/2026-11-29-what-if-everyone-on-earth-jumped-at-the-exact-sa/publish/thumb_B_9x16.jpg",
+    "text_A": "EARTH BARELY MOVED",
+    "text_B": "8 BILLION JUMP!"
+  },
+  "youtube": {
+    "title_A": "What If All 8 Billion People Jumped at the Exact Same Time?",
+    "title_B": "Everyone Jumps at Once — The REAL Disaster Isn't Physics",
+    "description": "Wait — if all eight billion of us jumped at the exact same second... would Earth move?\n\nA miniature paper-cut breakdown exploring the real science and history behind What If Everyone on Earth Jumped at the Exact Same Time?.\n\nSources & References:\n- UN *World Population Prospects* medium-variant projection estimates ~8.2–8.3 billion people in 2026.\n- Standing shoulder-to-shoulder (~3.1 people/m² across Rhode Island's ~2,678 km² / 1,034 sq mi of land area; ~3,144 km² including inland water), all ~8.3 billion humans comfortably fit inside the U.S. state of Rhode Island (dense standing crowds hold 4–5 people/m²).\n- Source: U.S. Census Bureau; Randall Munroe, *What If?: Serious Scientific Answers to Absurd Hypothetical Questions* — \"Everybody Jump\" (`what-if.xkcd.com/8/`).\n- Earth mass: $5.972 \\times 10^{24}\\text{ kg}$.\n- Combined human mass (~8.3 billion × ~62 kg average): $\\approx 5.15 \\times 10^{11}\\text{ kg}$.\n- Ratio: Earth is **~11.6 trillion times** (>10 trillion×) heavier than all humans combined.\n- For a 0.5 m jump, conservation of momentum shifts Earth by $\\Delta x = 0.5\\text{ m} / 1.16 \\times 10^{13} \\approx 4.3 \\times 10^{-14}\\text{ m}$ — less than 1/2,000th the diameter of a hydrogen atom ($\\sim 1.06 \\times 10^{-10}\\text{ m}$), famously summarized by Munroe as \"less than a hundredth of the width of a single atom.\" When everyone lands, Earth snaps right back; orbit and rotation are unaffected.\n- $E = mgh \\approx (5.15 \\times 10^{11}\\text{ kg})(9.81\\text{ m/s}^2)(0.5\\text{ m}) \\approx 2.52 \\times 10^{12}\\text{ J} \\approx 603\\text{ tons of TNT}$ (at $4.184 \\times 10^9\\text{ J/ton}$).\n\n#Shorts #Science #WhatIf",
+    "hashtags": [
+      "#Shorts",
+      "#Science",
+      "#WhatIf"
+    ],
+    "tags": [
+      "what if",
+      "science explained",
+      "history facts",
+      "paper cut animation",
+      "mini documentary",
+      "thought experiment"
+    ],
+    "pinned_comment": "Be honest: if all 8.3 billion of us were stranded in Rhode Island with zero cell signal, what's the very first thing you're doing?"
+  },
+  "tiktok": {
+    "short_title": "8 billion people jump at once—and Earth doesn't even blink 😳",
+    "caption": "8 billion people jump at once—and Earth doesn't even blink 😳 #whatif #scienceexplained #papercut #historyfacts #mindblown"
+  },
+  "facebook": {
+    "short_title": "If everyone on Earth jumped in Rhode Island, here's what ACT",
+    "caption": "If everyone on Earth jumped in Rhode Island, here's what ACT\nBe honest: if all 8.3 billion of us were stranded in Rhode Island with zero cell signal, what's the very first thing you're doing?\n#WhatIf #Science #History #Explained"
+  },
+  "instagram": {
+    "caption": "8 billion people jump at once—and Earth doesn't even blink 😳\n\nBe honest: if all 8.3 billion of us were stranded in Rhode Island with zero cell signal, what's the very first thing you're doing?\n#whatif #scienceexplained #papercut #historyfacts #mindblown"
+  }
+}

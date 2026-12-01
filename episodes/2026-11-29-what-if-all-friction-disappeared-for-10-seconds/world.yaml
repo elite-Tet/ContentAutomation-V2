@@ -1,0 +1,508 @@
+# Channel 2 — Declarative Blender 3D Paper World (voice time-ref synced)
+# Unified sunlit 3D miniature street + 22m steel-framed tower + sealed subsurface tectonic cutaway
+# Coordinate reference from engine/sets.py (`street` set):
+#   FLOOR_Z = -2.6  (road surface z=-2.59; raised near & far sidewalk box tops at z=-2.56)
+#   Near sidewalk:  y = -12.0 .. +2.45  (humans at y = 0.60, z = -2.54; kerb lip at y = 2.45)
+#   Road lane:      y =  +2.5 .. +9.5   (curbside car at y = 2.75 .. 3.10, z = -2.58)
+#   Far sidewalk:   y =  +9.5 .. +18.0  (hero coral shop & 22m steel tower in open slot x = -2.2..+6.0)
+#   Subsurface:     z = -11.4 .. -2.78  (wide 44m sealed 3D geological strata chamber below road deck)
+
+fps: 15
+engine: EEVEE
+samples: 16
+paper_rim: 3
+dust: true
+
+stations:
+  - id: sunlit_street
+    set: street
+    x: 0.0
+    palette: parchment_sage
+    time_of_day: day
+    light_scale: 1.10
+
+# Dedicated local daylight key for the 22m steel tower bolt cutaway & warm subterranean lights for the sealed fault chamber
+lights:
+  - {type: AREA, at: [3.9, 5.8, 12.6], aim: [3.9, 11.4, 9.4], energy: 1100, color: "#FFF7E2", size: 7.0}
+  - {type: AREA, at: [-1.8, -1.8, -4.4], aim: [0.0, 2.9, -6.0], energy: 860, color: "#FFD59A", size: 5.5}
+  - {type: AREA, at: [2.8, -0.4, -4.8], aim: [0.0, 2.9, -6.1], energy: 580, color: "#F27B58", size: 4.5}
+
+# Real 3D Blender architecture extending the street set (non-overlapping inside hero slot x=-2.2..+6.0, flush on z=-2.56)
+meshes:
+  # Hero warm sunlit coral-and-cream 3D shopfront across the street (x = -2.20..+1.50, clear of built-in x=-4.6 building)
+  - {kind: building, id: coral_shop, x: -0.35, y: 14.0, z: -2.56, w: 3.7, d: 3.8, h: 7.0, color: "#E88D6D", roof_color: "#6B4E45", window_color: "#FFF2C9", window_emit: 0.25}
+  - {kind: box, id: shop_awning, x: -0.35, y: 11.72, z: -0.15, w: 3.5, d: 0.70, h: 0.22, color: "#C85A3F", tilt: 16, bevel: 0.02}
+
+  # Hero 22m tall 3D steel-framed miniature tower across the street (x = +1.95..+5.85, clear of built-in x=+8.6 building)
+  - {kind: building, id: steel_tower_core, x: 3.90, y: 14.2, z: -2.56, w: 3.9, d: 3.8, h: 21.5, color: "#5C6D7E", roof_color: "#3A4652", window_color: "#B9DCEF", window_emit: 0.28}
+  # Real 3D structural steel columns & I-beam cross-girders cleanly layered in front of tower core (zero Z-fighting)
+  - {kind: box, id: tower_col_l, x: 2.00, y: 12.10, z: -2.56, w: 0.30, d: 0.34, h: 21.5, color: "#394654", roughness: 0.55, metallic: 0.35, bevel: 0.02}
+  - {kind: box, id: tower_col_r, x: 5.80, y: 12.10, z: -2.56, w: 0.30, d: 0.34, h: 21.5, color: "#394654", roughness: 0.55, metallic: 0.35, bevel: 0.02}
+  - {kind: box, id: tower_beam_1, x: 3.90, y: 11.72, z: 4.6,  w: 4.2, d: 0.36, h: 0.36, color: "#435364", roughness: 0.50, metallic: 0.35, bevel: 0.02}
+  - {kind: box, id: tower_beam_2, x: 3.90, y: 11.72, z: 7.9,  w: 4.2, d: 0.38, h: 0.40, color: "#435364", roughness: 0.48, metallic: 0.40, bevel: 0.02}
+  - {kind: box, id: tower_beam_3, x: 3.90, y: 11.72, z: 10.6, w: 4.2, d: 0.38, h: 0.40, color: "#435364", roughness: 0.48, metallic: 0.40, bevel: 0.02}
+  - {kind: box, id: tower_beam_4, x: 3.90, y: 11.72, z: 14.0, w: 4.2, d: 0.36, h: 0.36, color: "#435364", roughness: 0.50, metallic: 0.35, bevel: 0.02}
+
+  # Sleek curved-glass accent tower deeper in the skyline (y = 18.7..22.1, cleanly behind flanking buildings)
+  - {kind: curved_tower, id: skyline_curved, x: 0.60, y: 20.4, z: -2.56, w_bot: 4.0, w_top: 5.2, d: 3.4, h: 20.0, curve_depth: 0.85, glass_color: "#A8D4E6", color: "#EFE6D2", fins: true, fin_count: 14}
+
+  # Extra far-kerb 3D street tree & drifting cloud for environmental life
+  - {kind: tree, id: far_tree_mid, x: 1.72, y: 10.6, z: -2.56, h: 4.3, color: "#61925C"}
+  - {kind: cloud, id: cloud_mid, x: -2.0, y: 27.0, z: 13.5, scale: 1.5, drift_x: 0.32}
+
+  # Real 3D Subsurface Geological Cutaway chamber (wide 44m sealed enclosure directly beneath the road deck — zero sky leaks or road protrusion!)
+  - {kind: box, id: earth_backdrop, x: 0.0,   y: 7.4,  z: -12.4, w: 44.0, d: 0.8,  h: 9.62, color: "#2A201E", roughness: 0.94, shadow: false}
+  - {kind: box, id: earth_ceiling,  x: 0.0,   y: 0.5,  z: -3.12, w: 44.0, d: 13.0, h: 0.34, color: "#322521", roughness: 0.94}
+  - {kind: box, id: earth_floor,    x: 0.0,   y: 0.5,  z: -11.4, w: 44.0, d: 13.0, h: 1.2,  color: "#362824", roughness: 0.92}
+  - {kind: box, id: earth_wall_l,   x: -16.5, y: 0.5,  z: -10.2, w: 1.0,  d: 13.0, h: 7.08, color: "#2D221F", roughness: 0.94, shadow: false}
+  - {kind: box, id: earth_wall_r,   x:  16.5, y: 0.5,  z: -10.2, w: 1.0,  d: 13.0, h: 7.08, color: "#2D221F", roughness: 0.94, shadow: false}
+  # Layered 3D sedimentary rock strata cleanly behind the hero tectonic cutaway (y = 4.6..6.6, zero card Z-clipping!)
+  - {kind: box, id: strata_top_l,   x: -6.0, y: 5.5, z: -5.4,  w: 8.6, d: 2.0, h: 2.25, color: "#6D4C3D", bevel: 0.05}
+  - {kind: box, id: strata_top_r,   x:  6.0, y: 5.5, z: -5.4,  w: 8.6, d: 2.0, h: 2.25, color: "#7A5542", bevel: 0.05}
+  - {kind: box, id: strata_mid_l,   x: -6.4, y: 5.2, z: -7.8,  w: 9.0, d: 2.2, h: 2.38, color: "#4E3831", bevel: 0.05}
+  - {kind: box, id: strata_mid_r,   x:  6.4, y: 5.2, z: -7.8,  w: 9.0, d: 2.2, h: 2.38, color: "#583E35", bevel: 0.05}
+  - {kind: box, id: strata_bot_l,   x: -5.6, y: 5.8, z: -10.15, w: 8.4, d: 1.8, h: 2.32, color: "#3C2B27", bevel: 0.04}
+  - {kind: box, id: strata_bot_r,   x:  5.6, y: 5.8, z: -10.15, w: 8.4, d: 1.8, h: 2.32, color: "#44302B", bevel: 0.04}
+
+# 2D paper-cut rmbg characters & multi-state props integrated at TRUE 1:1 scale (raised near sidewalk z = -2.54)
+cards:
+  # --- SHOT 1 (Lines 1–2): Calm sunlit commuter Leo on near sidewalk (Frame 0 match — no enter pop!) ---
+  - id: leo_curious
+    png: art/commuter_curious_nobg.png
+    x: -0.50
+    y: 0.60
+    z: -2.54
+    h: 1.85
+    face: 0.35
+    sway: 1.0
+    show: ["start", "3-0.19"]
+
+  # --- Curbside parked sedan in Shots 1–3 (cleaned 1620x645 car-only prop, tucked neatly along kerb at y = 2.75) ---
+  - id: sedan_parked
+    png: art/sedan_normal_nobg.png
+    x: 1.50
+    y: 2.75
+    z: -2.58
+    h: 1.55
+    face: 0.15
+    sway: 0.2
+    show: ["start", "6-0.19"]
+
+  # --- SHOT 2 (Line 3): Second 1 — Leo's feet shoot out & coffee hovers ---
+  - id: leo_slipping
+    png: art/commuter_slipping_nobg.png
+    x: -0.35
+    y: 0.60
+    z: -2.54
+    h: 1.85
+    face: 0.35
+    sway: 1.4
+    enter: pop
+    enter_frames: 6
+    show: ["3-0.12", "4-0.19"]
+    move:
+      - ["3-0.12",   [-0.50, 0.60, -2.54]]
+      - ["3:feet",   [-0.30, 0.60, -2.54]]
+      - ["3:coffee", [ 0.25, 0.60, -2.54]]
+      - ["4-0.19",   [ 0.50, 0.60, -2.54]]
+
+  # 3-frame visual easter egg: tiny banana peel gliding effortlessly past the kerb!
+  - id: banana_peel_egg
+    png: art/banana_peel_nobg.png
+    x: -1.80
+    y: 2.05
+    z: -2.54
+    h: 0.36
+    face: 0.40
+    sway: 0.8
+    linear: true
+    show: ["3:feet", "4-0.19"]
+    move:
+      - ["3:feet",    [-2.0, 2.05, -2.54]]
+      - ["3:fingers", [ 2.1, 2.05, -2.54]]
+
+  # --- SHOT 3–4 (Lines 4–6): Second 2 — Shirt & shoelaces unravel (stays on sidewalk during Shot 4 curling reveal!) ---
+  - id: leo_unraveling
+    png: art/commuter_unraveling_nobg.png
+    x: -0.55
+    y: 0.60
+    z: -2.54
+    h: 1.85
+    face: 0.35
+    sway: 1.1
+    enter: pop
+    enter_frames: 7
+    show: ["4-0.12", "7-0.19"]
+
+  - id: fabric_locked
+    png: art/fabric_weave_locked_nobg.png
+    x: 0.72
+    y: 0.58
+    z: -2.08
+    h: 1.18
+    face: 0.45
+    sway: 0.5
+    emit: 0.12
+    enter: unfold
+    enter_frames: 8
+    show: ["5:fabric", "5:friction-0.07"]
+
+  - id: fabric_unravel
+    png: art/fabric_weave_unravel_nobg.png
+    x: 0.72
+    y: 0.58
+    z: -2.08
+    h: 1.18
+    face: 0.45
+    sway: 0.9
+    emit: 0.14
+    enter: pop
+    enter_frames: 6
+    show: ["5:friction", "6-0.19"]
+
+  # --- SHOT 4 (Line 6): Second 4 — Sedan glides effortlessly like a curling stone across the street ---
+  - id: sedan_curling_glide
+    png: art/sedan_normal_nobg.png
+    x: 0.0
+    y: 3.10
+    z: -2.58
+    h: 1.55
+    face: 0.12
+    sway: 0.15
+    linear: true
+    show: ["6-0.12", "7-0.19"]
+    move:
+      - ["6-0.12",     [-5.8, 3.10, -2.58]]
+      - ["6:grip",     [-2.0, 3.10, -2.58]]
+      - ["6:glides",   [ 1.8, 3.10, -2.58]]
+      - ["6:curling",  [ 5.6, 3.10, -2.58]]
+      - ["7-0.19",     [ 7.4, 3.10, -2.58]]
+
+  # --- SHOT 5 (Lines 7–8): Upward Reveal — Leo points up to the 22m steel tower bolt cutaway ---
+  - id: leo_pointing
+    png: art/commuter_pointing_up_nobg.png
+    x: -0.50
+    y: 0.60
+    z: -2.54
+    h: 1.85
+    face: 0.35
+    sway: 0.9
+    show: ["7-0.12", "9-0.19"]
+
+  - id: bolt_locked
+    png: art/bolt_locked_nobg.png
+    x: 3.90
+    y: 11.40
+    z: 8.38
+    h: 2.05
+    face: 0.25
+    sway: 0.3
+    emit: 0.15
+    enter: unfold
+    enter_frames: 8
+    show: ["7:steel", "8:spinning-0.07"]
+
+  - id: bolt_unscrewed
+    png: art/bolt_unscrewed_nobg.png
+    x: 3.90
+    y: 11.40
+    z: 8.50
+    h: 1.80
+    face: 0.25
+    sway: 0.6
+    emit: 0.18
+    enter: pop
+    enter_frames: 6
+    show: ["8:spinning", "9-0.19"]
+
+  # --- SHOT 6 (Lines 9–10): Second 7 — Subsurface tectonic fault unlocks & violently shears ---
+  - id: tectonic_locked
+    png: art/tectonic_locked_nobg.png
+    x: 0.0
+    y: 2.90
+    z: -7.25
+    h: 2.55
+    face: 0.22
+    sway: 0.4
+    emit: 0.24
+    enter: unfold
+    enter_frames: 8
+    show: ["9-0.12", "10:slips-0.07"]
+
+  - id: tectonic_slipped
+    png: art/tectonic_slipped_nobg.png
+    x: 0.0
+    y: 2.90
+    z: -7.45
+    h: 2.85
+    face: 0.22
+    sway: 1.2
+    emit: 0.38
+    enter: pop
+    enter_frames: 5
+    show: ["10:slips", "11-0.19"]
+
+  # --- SHOT 7 (Lines 11–12): Second 10 — Snap-Back (skidding commuter + 2x2 sparking sedan!) ---
+  - id: leo_skid_halt
+    png: art/commuter_slipping_nobg.png
+    x: -0.45
+    y: 0.60
+    z: -2.54
+    h: 1.85
+    face: 0.35
+    sway: 1.0
+    enter: pop
+    enter_frames: 5
+    show: ["11-0.12", "13-0.19"]
+    move:
+      - ["11-0.12",   [-1.05, 0.60, -2.54]]
+      - ["11:snaps",  [-0.35, 0.60, -2.54]]
+      - ["12:slams",  [-0.25, 0.60, -2.54]]
+      - ["13-0.19",   [-0.30, 0.60, -2.54]]
+
+  - id: sedan_pre_snap
+    png: art/sedan_normal_nobg.png
+    x: 0.0
+    y: 2.75
+    z: -2.58
+    h: 1.55
+    face: 0.15
+    sway: 0.2
+    linear: true
+    show: ["11-0.12", "11:snaps-0.07"]
+    move:
+      - ["11-0.12",        [-1.4, 2.75, -2.58]]
+      - ["11:snaps-0.07",  [ 1.0, 2.75, -2.58]]
+
+  - id: sedan_skid_sparks
+    frames:
+      - art/sedan_skid_sparks_f1_nobg.png
+      - art/sedan_skid_sparks_f2_nobg.png
+      - art/sedan_skid_sparks_f3_nobg.png
+      - art/sedan_skid_sparks_f4_nobg.png
+    cycle_fps: 8.0
+    x: 1.25
+    y: 2.75
+    z: -2.58
+    h: 1.62
+    face: 0.15
+    sway: 0.4
+    emit: 0.22
+    enter: pop
+    enter_frames: 4
+    show: ["11:snaps", "13-0.19"]
+    move:
+      - ["11:snaps",  [1.00, 2.75, -2.58]]
+      - ["12:sparks", [1.50, 2.75, -2.58]]
+      - ["13-0.19",   [1.50, 2.75, -2.58]]
+
+  # --- SHOT 8 (Line 13): Seamless Loop Return (exact Frame 0 pose & positions!) ---
+  - id: sedan_parked_loop
+    png: art/sedan_normal_nobg.png
+    x: 1.50
+    y: 2.75
+    z: -2.58
+    h: 1.55
+    face: 0.15
+    sway: 0.2
+    show: ["13-0.12", "end"]
+
+  - id: leo_curious_loop
+    png: art/commuter_curious_nobg.png
+    x: -0.50
+    y: 0.60
+    z: -2.54
+    h: 1.85
+    face: 0.35
+    sway: 1.0
+    show: ["13-0.12", "end"]
+
+# Floating 3D in-world paper tags (auto-pop with physical overshoot, verified inside universal 9:16 safe zone)
+tags:
+  - {id: mu_zero,       text: "• μ = 0.00",              x:  0.15, y: 0.50,  z: -0.35, h: 0.30, enter: unfold, show: ["1:friction", "3-0.19"]}
+  - {id: sec_01,        text: "• 01s",                   x: -0.65, y: 0.50,  z: -0.45, h: 0.32, enter: pop,    show: ["3-0.12", "4-0.19"]}
+  - {id: banana_job,    text: "• OUT OF A JOB",          x:  0.00, y: 1.95,  z: -1.92, h: 0.24, enter: pop,    show: ["3:feet", "4-0.19"], move: [["3:feet", [-1.6, 1.95, -1.92]], ["3:fingers", [1.6, 1.95, -1.92]]]}
+  - {id: sec_02,        text: "• 02s",                   x: -0.70, y: 0.50,  z: -0.42, h: 0.30, enter: pop,    show: ["4-0.12", "6-0.19"]}
+  - {id: fiber_lock,    text: "• INTER-FIBER FRICTION",  x:  0.55, y: 0.50,  z: -0.68, h: 0.24, enter: unfold, show: ["5:fabric", "6-0.19"]}
+  - {id: sec_04,        text: "• 04s",                   x: -2.00, y: 2.80,  z: -0.35, h: 0.40, enter: pop,    show: ["6-0.12", "7-0.19"]}
+  - {id: glide_dist,    text: "• 60 MPH · ~260m GLIDE",  x:  0.00, y: 2.90,  z: -0.65, h: 0.38, enter: unfold, show: ["6:grip", "7-0.19"], move: [["6:grip", [-1.6, 2.90, -0.65]], ["6:curling", [5.2, 2.90, -0.65]]]}
+  - {id: axial_preload, text: "• AXIAL PRELOAD",         x:  3.75, y: 11.20, z: 10.65, h: 0.34, enter: unfold, show: ["7:steel", "8:spinning-0.07"]}
+  - {id: thread_zero,   text: "• THREAD FRICTION = 0",   x:  3.75, y: 11.20, z: 10.65, h: 0.32, enter: pop,    show: ["8:spinning", "9-0.19"]}
+  - {id: sec_07_fault,  text: "• 07s · LOCKED FAULT",    x: -0.20, y: 2.75,  z: -4.45, h: 0.34, enter: unfold, show: ["9:locked", "10:slips-0.07"]}
+  - {id: seismic_slip,  text: "• SEISMIC RELEASE",       x: -0.20, y: 2.75,  z: -4.45, h: 0.36, enter: pop,    show: ["10:slips", "11-0.19"]}
+  - {id: snap_back,     text: "• 10.0s SNAP-BACK",       x:  0.75, y: 2.55,  z: -0.55, h: 0.36, enter: pop,    show: ["11:snaps", "13-0.19"]}
+
+# Glowing 3D Blender tubes (structural steel X-braces, curling glide ribbons, bolt tension axis, seismic shockwaves & sparks!)
+tubes:
+  # Real 3D diagonal steel cross-braces on the 22m tower front elevation
+  - {a: [2.05, 11.72, 4.7],  b: [5.75, 11.72, 7.8],  r: 0.08, color: "#4D5E70"}
+  - {a: [5.75, 11.72, 4.7],  b: [2.05, 11.72, 7.8],  r: 0.08, color: "#4D5E70"}
+  - {a: [2.05, 11.72, 10.7], b: [5.75, 11.72, 13.9], r: 0.08, color: "#4D5E70"}
+  - {a: [5.75, 11.72, 10.7], b: [2.05, 11.72, 13.9], r: 0.08, color: "#4D5E70"}
+
+  # Shot 4: Glowing 3D curling-stone glide trajectory ribbons across the asphalt road
+  - {a: [-6.4, 3.0, -2.42], b: [7.2, 3.0, -2.42], r: 0.07, r2: 0.03, color: "#F7C948", emit: 2.2, show: ["6:grip", "7-0.19"]}
+  - {a: [-6.4, 3.4, -2.42], b: [7.2, 3.4, -2.42], r: 0.05, r2: 0.02, color: "#6ED0E6", emit: 1.8, show: ["6:grip", "7-0.19"]}
+
+  # Shot 5: Glowing amber axial tension vector on the bolted steel girder
+  - {a: [2.4, 11.30, 9.42], b: [5.4, 11.30, 9.42], r: 0.04, r2: 0.04, color: "#F7C948", emit: 2.6, show: ["8:tight", "9-0.19"]}
+
+  # Shot 6: Tectonic strain seam (locked) -> radiating crimson-gold seismic shockwaves (slip!)
+  - {a: [-1.8, 2.80, -6.9], b: [1.8, 2.80, -4.9], r: 0.06, color: "#E9A825", emit: 2.4, show: ["9:locked", "10:slips-0.07"]}
+  - {a: [ 0.0, 2.75, -6.0], b: [-2.8, 2.70, -4.6], r: 0.08, r2: 0.02, color: "#F25C43", emit: 3.6, show: ["10:slips", "11-0.19"]}
+  - {a: [ 0.0, 2.75, -6.0], b: [ 2.8, 2.70, -4.7], r: 0.08, r2: 0.02, color: "#F7C948", emit: 3.4, show: ["10:slips", "11-0.19"]}
+  - {a: [ 0.0, 2.75, -6.0], b: [-2.6, 2.70, -7.5], r: 0.07, r2: 0.02, color: "#F7C948", emit: 3.2, show: ["10:slips", "11-0.19"]}
+  - {a: [ 0.0, 2.75, -6.0], b: [ 2.6, 2.70, -7.4], r: 0.07, r2: 0.02, color: "#F25C43", emit: 3.6, show: ["10:slips", "11-0.19"]}
+
+  # Shot 7: Instant traction snap-back spark trails erupting backward from the skidding front/rear tires
+  - {a: [2.25, 2.65, -2.44], b: [ 0.25, 2.65, -2.06], r: 0.05,  r2: 0.015, color: "#FFCF56", emit: 4.0, show: ["11:snaps", "13-0.19"]}
+  - {a: [2.10, 2.75, -2.44], b: [-0.05, 2.85, -2.28], r: 0.04,  r2: 0.012, color: "#F26B4E", emit: 3.8, show: ["11:snaps", "13-0.19"]}
+  - {a: [1.95, 2.60, -2.46], b: [ 0.40, 2.55, -1.82], r: 0.035, r2: 0.01,  color: "#FFF2B2", emit: 4.2, show: ["11:snaps", "13-0.19"]}
+
+# 8 Varied, Motivated 3D Camera Angles (eye-level street push-in, low lateral track, macro 2-shot slide,
+# wide 1:1 curling pan, 22m tower crane-up, sealed subsurface seismic elevation, low-angle spark hero, exact Frame 0 loop!)
+shots:
+  - id: s01_hook
+    during: ["start", "3-0.12"]
+    note: "Opening eye-level sunlit street push-in on commuter Leo & curbside sedan (Frame 0 matches loop)"
+    cam:
+      from: [-0.40, -4.55, -1.25]
+      to:   [-0.45, -3.15, -1.32]
+      look: [-0.15,  0.60, -1.42]
+      lens: [35, 42]
+      ease: smooth
+      arc_deg: 0.0
+      handheld: 0.02
+      dof: {focus: [-0.40, 0.60, -1.50], fstop: 4.0}
+      path:
+        - ["start",    [-0.40, -4.55, -1.25], [-0.15, 0.60, -1.42], 35]
+        - ["1:ice",    [ 0.05, -3.95, -1.28], [-0.25, 0.60, -1.46], 38]
+        - ["2:zero",   [-0.35, -3.35, -1.30], [-0.40, 0.60, -1.48], 40]
+        - ["3-0.12",   [-0.45, -3.15, -1.32], [-0.42, 0.60, -1.50], 42]
+
+  - id: s02_drop
+    during: ["3-0.12", "4-0.12"]
+    note: "Low-angle lateral tracking shot following Leo's wipeout & kerb banana peel easter egg"
+    cam:
+      from: [-1.05, -3.75, -1.68]
+      to:   [ 0.75, -3.65, -1.60]
+      look: [-0.25,  0.70, -1.68]
+      lens: [33, 35]
+      ease: snap
+      arc_deg: 14.0
+      handheld: 0.05
+      dof: {focus: [0.0, 0.70, -1.68], fstop: 3.6}
+      path:
+        - ["3-0.12",    [-1.05, -3.75, -1.68], [-0.25, 0.70, -1.68], 33]
+        - ["3:feet",    [-0.25, -3.55, -1.74], [ 0.05, 0.75, -1.72], 35]
+        - ["3:coffee",  [ 0.40, -3.60, -1.62], [ 0.28, 0.85, -1.66], 34]
+        - ["4-0.12",    [ 0.75, -3.65, -1.60], [ 0.40, 0.90, -1.66], 35]
+
+  - id: s03_unravel
+    during: ["4-0.12", "6-0.12"]
+    note: "Eye-level medium-close on Leo unraveling, sliding right to frame the macro fabric weave cutaway cleanly"
+    cam:
+      from: [-0.65, -3.45, -1.38]
+      to:   [ 0.30, -3.55, -1.40]
+      look: [-0.45,  0.60, -1.48]
+      lens: [36, 38]
+      ease: smooth
+      arc_deg: -12.0
+      handheld: 0.03
+      dof: {focus: [0.25, 0.58, -1.48], fstop: 3.6}
+      path:
+        - ["4-0.12",       [-0.65, -3.45, -1.38], [-0.45, 0.60, -1.48], 36]
+        - ["4:unraveling", [-0.50, -3.20, -1.42], [-0.40, 0.60, -1.48], 38]
+        - ["5:fabric",     [ 0.45, -3.25, -1.40], [ 0.55, 0.58, -1.46], 38]
+        - ["5:bro",        [ 0.15, -3.65, -1.38], [ 0.20, 0.58, -1.48], 34]
+
+  - id: s04_curling
+    during: ["6-0.12", "7-0.12"]
+    note: "Wide 1:1 street-scale panoramic tracking shot panning left-to-right past Leo as sedan glides like a curling stone"
+    cam:
+      from: [-3.40, -6.20, -1.05]
+      to:   [ 4.20, -5.80, -1.10]
+      look: [-2.60,  3.10, -1.55]
+      lens: [26, 30]
+      ease: snap
+      arc_deg: 15.0
+      handheld: 0.035
+      dof: {focus: [0.50, 3.10, -1.65], fstop: 4.5}
+      path:
+        - ["6-0.12",     [-3.40, -6.20, -1.05], [-2.60, 3.10, -1.55], 26]
+        - ["6:grip",     [-1.50, -6.40, -1.05], [-0.80, 3.10, -1.55], 27]
+        - ["6:glides",   [ 1.60, -6.20, -1.08], [ 2.20, 3.10, -1.55], 28]
+        - ["6:curling",  [ 4.20, -5.80, -1.10], [ 5.00, 3.10, -1.55], 30]
+
+  - id: s05_bolts
+    during: ["7-0.12", "9-0.12"]
+    note: "Starts eye-level on Leo pointing up, then cranes straight up the 22m 3D steel tower to straight-on bolt cutaway"
+    cam:
+      from: [-0.65, -3.70, -1.35]
+      to:   [ 4.25,  4.40,  9.45]
+      look: [-0.35,  0.60, -1.35]
+      lens: [34, 38]
+      ease: smooth
+      arc_deg: -10.0
+      handheld: 0.03
+      dof: {focus: [3.90, 11.40, 9.45], fstop: 5.0}
+      path:
+        - ["7-0.12",     [-0.65, -3.70, -1.35], [-0.35,  0.60, -1.35], 34]
+        - ["7:up",       [ 0.40, -2.40,  1.20], [ 2.20,  8.00,  4.40], 32]
+        - ["7:bolts",    [ 3.45,  4.00,  9.40], [ 3.90, 11.40,  9.45], 36]
+        - ["8:spinning", [ 4.25,  4.40,  9.45], [ 3.90, 11.40,  9.45], 38]
+
+  - id: s06_fault
+    during: ["9-0.12", "11-0.12"]
+    note: "Straight-on subterranean elevation inside sealed 3D rock strata chamber with Dutch seismic roll on fault slip"
+    cam:
+      from: [ 0.00, -4.30, -5.05]
+      to:   [ 0.00, -4.10, -6.00]
+      look: [ 0.00,  2.90, -5.90]
+      lens: [31, 33]
+      ease: snap
+      arc_deg: -12.0
+      roll: [-1.5, 1.8]
+      handheld: 0.07
+      dof: {focus: [0.0, 2.90, -5.95], fstop: 4.0}
+      path:
+        - ["9-0.12",        [ 0.00, -4.30, -5.05], [0.00, 2.90, -5.90], 31]
+        - ["9:locked",      [-0.45, -3.70, -5.85], [0.00, 2.90, -5.95], 33]
+        - ["10:grinding",   [ 0.40, -3.35, -5.95], [0.00, 2.90, -5.95], 35]
+        - ["10:slips",      [ 0.00, -4.10, -6.00], [0.00, 2.90, -5.95], 32]
+
+  - id: s07_snapback
+    during: ["11-0.12", "13-0.12"]
+    note: "Dynamic low-angle street hero shot capturing skidding Leo & 4-frame sparking sedan slamming into instant traction"
+    cam:
+      from: [ 0.35, -5.10, -1.50]
+      to:   [ 0.85, -4.55, -1.45]
+      look: [ 0.55,  2.40, -1.65]
+      lens: [30, 33]
+      ease: snap
+      arc_deg: 10.0
+      roll: [1.5, 0.0]
+      handheld: 0.045
+      dof: {focus: [0.80, 2.40, -1.65], fstop: 4.2}
+      path:
+        - ["11-0.12",   [ 0.35, -5.10, -1.50], [0.55, 2.40, -1.65], 30]
+        - ["11:snaps",  [ 0.95, -4.45, -1.55], [0.90, 2.50, -1.68], 33]
+        - ["12:sparks", [ 0.85, -4.55, -1.45], [0.75, 2.20, -1.62], 32]
+        - ["13-0.12",   [ 0.40, -4.60, -1.38], [0.35, 1.40, -1.52], 34]
+
+  - id: s08_loop
+    during: ["13-0.12", "end"]
+    note: "Calm eye-level glide returning seamlessly to exact Frame 0 camera pose, Leo curious & parked sedan"
+    cam:
+      from: [ 0.05, -4.50, -1.30]
+      to:   [-0.40, -4.55, -1.25]
+      look: [-0.15,  0.60, -1.42]
+      lens: [35, 35]
+      ease: smooth
+      arc_deg: 0.0
+      roll: 0.0
+      handheld: 0.02
+      dof: {focus: [-0.40, 0.60, -1.50], fstop: 4.0}
+      path:
+        - ["13-0.12", [ 0.05, -4.50, -1.30], [ 0.05, 0.90, -1.45], 35]
+        - ["end",     [-0.40, -4.55, -1.25], [-0.15, 0.60, -1.42], 35]

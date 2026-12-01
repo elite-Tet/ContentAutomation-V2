@@ -1,0 +1,63 @@
+attempt 0: shot s01_hook f11 character cover 0.00% / height 0%
+attempt 0: shot s02_weight f115 character cover 0.00% / height 0%
+attempt 0: shot s03_ear_pop f347 character cover 0.00% / height 0%
+attempt 0: shot s04_heavy_sky f420 character cover 0.00% / height 0%
+attempt 0: shot s05_redwoods f603 character cover 0.00% / height 0%
+attempt 0: shot s06_redwood_shrink f798 character cover 0.00% / height 0%
+attempt 0: shot s07_rockets f995 character cover 0.00% / height 0%
+attempt 0: shot s08_microwave f1304 character cover 0.00% / height 0%
+attempt 0: shot s09_loop f1471 character cover 0.00% / height 0%
+  -> auto-reframed s01_hook (angle variant 1)
+  -> auto-reframed s02_weight (angle variant 2)
+  -> auto-reframed s03_ear_pop (angle variant 3)
+  -> auto-reframed s04_heavy_sky (angle variant 0)
+  -> auto-reframed s05_redwoods (angle variant 1)
+  -> auto-reframed s06_redwood_shrink (angle variant 2)
+  -> auto-reframed s07_rockets (angle variant 3)
+  -> auto-reframed s08_microwave (angle variant 0)
+  -> auto-reframed s09_loop (angle variant 1)
+attempt 1: shot s01_hook f11 character cover 0.00% / height 0%
+attempt 1: shot s02_weight f115 character cover 0.00% / height 0%
+attempt 1: shot s03_ear_pop f347 character cover 0.00% / height 0%
+attempt 1: shot s04_heavy_sky f420 character cover 0.00% / height 0%
+attempt 1: shot s05_redwoods f603 character cover 0.00% / height 0%
+attempt 1: shot s06_redwood_shrink f798 character cover 0.00% / height 0%
+attempt 1: shot s07_rockets f995 character cover 0.00% / height 0%
+attempt 1: shot s08_microwave f1304 character cover 0.00% / height 0%
+attempt 1: shot s09_loop f1471 character cover 0.00% / height 0%
+  -> auto-reframed s01_hook (angle variant 2)
+  -> auto-reframed s02_weight (angle variant 3)
+  -> auto-reframed s03_ear_pop (angle variant 0)
+  -> auto-reframed s04_heavy_sky (angle variant 1)
+  -> auto-reframed s05_redwoods (angle variant 2)
+  -> auto-reframed s06_redwood_shrink (angle variant 3)
+  -> auto-reframed s07_rockets (angle variant 0)
+  -> auto-reframed s08_microwave (angle variant 1)
+  -> auto-reframed s09_loop (angle variant 2)
+attempt 2: shot s01_hook f11 character cover 0.00% / height 0%
+attempt 2: shot s02_weight f115 character cover 0.00% / height 0%
+attempt 2: shot s03_ear_pop f347 character cover 0.00% / height 0%
+attempt 2: shot s04_heavy_sky f420 character cover 0.00% / height 0%
+attempt 2: shot s05_redwoods f603 character cover 0.00% / height 0%
+attempt 2: shot s06_redwood_shrink f798 character cover 0.00% / height 0%
+attempt 2: shot s07_rockets f995 character cover 0.00% / height 0%
+attempt 2: shot s08_microwave f1304 character cover 0.00% / height 0%
+attempt 2: shot s09_loop f1471 character cover 0.00% / height 0%
+  -> auto-reframed s01_hook (angle variant 3)
+  -> auto-reframed s02_weight (angle variant 0)
+  -> auto-reframed s03_ear_pop (angle variant 1)
+  -> auto-reframed s04_heavy_sky (angle variant 2)
+  -> auto-reframed s05_redwoods (angle variant 3)
+  -> auto-reframed s06_redwood_shrink (angle variant 0)
+  -> auto-reframed s07_rockets (angle variant 1)
+  -> auto-reframed s08_microwave (angle variant 2)
+  -> auto-reframed s09_loop (angle variant 3)
+attempt 3: shot s01_hook f11 character cover 0.00% / height 0%
+attempt 3: shot s02_weight f115 character cover 0.00% / height 0%
+attempt 3: shot s03_ear_pop f347 character cover 0.00% / height 0%
+attempt 3: shot s04_heavy_sky f420 character cover 0.00% / height 0%
+attempt 3: shot s05_redwoods f603 character cover 0.00% / height 0%
+attempt 3: shot s06_redwood_shrink f798 character cover 0.00% / height 0%
+attempt 3: shot s07_rockets f995 character cover 0.00% / height 0%
+attempt 3: shot s08_microwave f1304 character cover 0.00% / height 0%
+attempt 3: shot s09_loop f1471 character cover 0.00% / height 0%

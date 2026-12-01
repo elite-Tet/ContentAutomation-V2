@@ -1,0 +1,979 @@
+# Channel 2 — Declarative 3D Paper World (voice time-ref synced, Three.js + Blender compatible)
+# Episode: What If You Cloned Yourself — Would They Have Your Fingerprints?
+fps: 15
+engine: EEVEE
+samples: 16
+paper_rim: 3
+dust: true
+world_color: "#DCEAF2"
+world_strength: 1.05
+
+stations:
+  - id: biometric_lab
+    set: lab
+    x: 0.0
+    palette: parchment_sage
+    time_of_day: day
+    light_scale: 1.4
+
+lights:
+  # Bright daytime studio skylight key + soft cool fill + crisp rim (daylight biometric lab)
+  - {type: AREA, at: [2.5, -5.0, 6.5], aim: [0.0, 0.8, -1.2], energy: 1450, color: "#FFF8EA", size: 8.0}
+  - {type: AREA, at: [-4.5, -4.0, 4.2], aim: [0.0, 1.2, -1.0], energy: 680, color: "#E6F4FF", size: 7.0}
+  - {type: AREA, at: [0.0, 3.5, 4.8], aim: [0.0, 0.6, -1.0], energy: 360, color: "#FFF3D8", size: 5.5}
+
+meshes:
+  # --- Center 3D Biometric Plinth (strictly behind foreground characters at z_three = -0.95) ---
+  - id: scanner_pedestal
+    kind: box
+    x: 0.0
+    y: 0.95
+    z: -2.60
+    y_three: 0.0
+    z_three: -0.95
+    w: 0.90
+    d: 0.65
+    h: 0.95
+    color: "#3D7A6E"
+    bevel: 0.03
+
+  - id: scanner_trim
+    kind: box
+    x: 0.0
+    y: 0.95
+    z: -1.65
+    y_three: 0.95
+    z_three: -0.95
+    w: 0.98
+    d: 0.72
+    h: 0.08
+    color: "#EDE2C8"
+    bevel: 0.02
+
+  # --- Wide Enclosing 3D Lab Walls (prevents backdrop side-edge exposure on wide orbits) ---
+  - id: lab_back_wall
+    kind: box
+    x: 0.0
+    y: 4.95
+    z: -2.60
+    y_three: 0.0
+    z_three: -11.60
+    w: 30.0
+    d: 0.30
+    h: 12.0
+    color: "#E4ECE8"
+    bevel: 0.0
+
+  - id: lab_side_wall_l
+    kind: box
+    x: -13.50
+    y: -1.00
+    z: -2.60
+    y_three: 0.0
+    z_three: -1.00
+    w: 0.40
+    d: 22.0
+    h: 12.0
+    color: "#DCE7E2"
+    bevel: 0.0
+
+  - id: lab_side_wall_r
+    kind: box
+    x: 13.50
+    y: -1.00
+    z: -2.60
+    y_three: 0.0
+    z_three: -1.00
+    w: 0.40
+    d: 22.0
+    h: 12.0
+    color: "#DCE7E2"
+    bevel: 0.0
+
+  # --- Background 3D Biometric Lab Architecture (framing flanks & back wall, zero camera occlusion) ---
+  - id: lab_pillar_l
+    kind: box
+    x: -3.80
+    y: 3.70
+    z: -2.60
+    y_three: 0.0
+    z_three: -4.50
+    w: 0.70
+    d: 0.70
+    h: 5.50
+    color: "#D6E5DF"
+    bevel: 0.03
+
+  - id: lab_pillar_r
+    kind: box
+    x: 3.80
+    y: 3.70
+    z: -2.60
+    y_three: 0.0
+    z_three: -4.50
+    w: 0.70
+    d: 0.70
+    h: 5.50
+    color: "#D6E5DF"
+    bevel: 0.03
+
+  - id: lab_cabinet_l
+    kind: box
+    x: -2.60
+    y: 4.30
+    z: -2.60
+    y_three: 0.0
+    z_three: -6.80
+    w: 1.80
+    d: 0.90
+    h: 3.20
+    color: "#E8DEC8"
+    bevel: 0.03
+
+  - id: lab_cabinet_r
+    kind: box
+    x: 2.60
+    y: 4.30
+    z: -2.60
+    y_three: 0.0
+    z_three: -6.80
+    w: 1.80
+    d: 0.90
+    h: 3.20
+    color: "#E8DEC8"
+    bevel: 0.03
+
+  # --- Sculptural 3D Genetics & Embryology Props Resting on the Built-in Lab Bench (z_three = -2.8) ---
+  - id: dna_orb_teal
+    kind: sphere
+    x: -1.85
+    y: 2.80
+    z: -1.40
+    y_three: 1.18
+    z_three: -2.80
+    w: 0.62
+    d: 0.62
+    h: 0.62
+    color: "#3D7A6E"
+
+  - id: dna_orb_gold
+    kind: sphere
+    x: -1.45
+    y: 2.80
+    z: -0.85
+    y_three: 1.72
+    z_three: -2.80
+    w: 0.46
+    d: 0.46
+    h: 0.46
+    color: "#E9A825"
+
+  - id: volar_dome
+    kind: sphere
+    x: 1.75
+    y: 2.80
+    z: -1.40
+    y_three: 1.18
+    z_three: -2.80
+    w: 0.72
+    d: 0.72
+    h: 0.72
+    color: "#E8B8A2"
+
+  - id: lab_plant_l
+    kind: tree
+    x: -4.30
+    y: 3.20
+    z: -2.60
+    y_three: 0.0
+    z_three: -3.20
+    w: 1.30
+    d: 1.30
+    h: 2.50
+    color: "#4F8A7B"
+
+  - id: lab_plant_r
+    kind: tree
+    x: 4.30
+    y: 3.20
+    z: -2.60
+    y_three: 0.0
+    z_three: -3.20
+    w: 1.30
+    d: 1.30
+    h: 2.50
+    color: "#4F8A7B"
+
+  # --- Glowing 3D Light Beams Timed to Story Beats ---
+  - id: faceid_scan_beam
+    kind: sunbeam
+    x: 0.0
+    y: 0.95
+    y_three: 1.65
+    z_three: -0.85
+    to: [0.68, 1.85, 0.45]
+    color: "#43D9A8"
+    show: ["3:Face", "4:thumb"]
+
+  - id: turing_wave_beam
+    kind: sunbeam
+    x: 0.0
+    y: 2.50
+    y_three: 3.80
+    z_three: -0.85
+    to: [0.38, 1.55, -0.75]
+    color: "#F2B63D"
+    show: ["9", "10$"]
+
+tubes:
+  # Shot 2: Glowing Face ID scan-beam cone sweeping from Scanner Pedestal toward Clone #2
+  - id: faceid_cone_upper
+    a: [0.05, 0.90, -0.78]
+    b: [0.68, 0.62, -0.82]
+    r: 0.020
+    r2: 0.052
+    color: "#43D9A8"
+    emit: 3.2
+    show: ["3:Face", "4:thumb"]
+
+  - id: faceid_cone_lower
+    a: [0.05, 0.90, -0.96]
+    b: [0.68, 0.62, -1.24]
+    r: 0.020
+    r2: 0.052
+    color: "#43D9A8"
+    emit: 3.2
+    show: ["3:Face", "4:thumb"]
+
+  # Shot 2: ACCESS DENIED coral-red alert beams framing the scanner pedestal
+  - id: denied_beam_l
+    a: [-0.45, 0.86, -0.45]
+    b: [ 0.00, 0.82, -0.25]
+    r: 0.036
+    color: "#E84A43"
+    emit: 4.5
+    show: ["4:glass+0.22", "5"]
+
+  - id: denied_beam_r
+    a: [ 0.00, 0.82, -0.25]
+    b: [ 0.45, 0.86, -0.45]
+    r: 0.036
+    color: "#E84A43"
+    emit: 4.5
+    show: ["4:glass+0.22", "5"]
+
+  # Shot 3: 3D Double-Helix DNA sculpture (twisting teal & gold ribbons + cream rungs)
+  - id: dna_a1
+    a: [-0.10, 1.25, -1.70]
+    b: [ 0.22, 1.08, -1.15]
+    r: 0.042
+    color: "#3D7A6E"
+    emit: 2.2
+    show: ["5", "8"]
+
+  - id: dna_a2
+    a: [ 0.22, 1.08, -1.15]
+    b: [-0.10, 0.92, -0.60]
+    r: 0.042
+    color: "#3D7A6E"
+    emit: 2.2
+    show: ["5", "8"]
+
+  - id: dna_b1
+    a: [-0.10, 0.92, -1.70]
+    b: [-0.42, 1.08, -1.15]
+    r: 0.042
+    color: "#E9A825"
+    emit: 2.2
+    show: ["5", "8"]
+
+  - id: dna_b2
+    a: [-0.42, 1.08, -1.15]
+    b: [-0.10, 1.25, -0.60]
+    r: 0.042
+    color: "#E9A825"
+    emit: 2.2
+    show: ["5", "8"]
+
+  - id: dna_rung_1
+    a: [-0.40, 1.08, -1.15]
+    b: [ 0.20, 1.08, -1.15]
+    r: 0.022
+    color: "#FAF5E8"
+    emit: 1.2
+    show: ["5", "8"]
+
+  # Shot 4: Three Glowing Turing Wave Signal Ribbons (WNT mint, BMP coral, EDAR gold)
+  - id: wnt_wave
+    a: [-0.10, 0.94, -0.35]
+    b: [ 0.85, 0.92, -0.20]
+    r: 0.030
+    color: "#3DD6A5"
+    emit: 3.4
+    show: ["9", "11"]
+
+  - id: bmp_wave
+    a: [-0.10, 0.94, -0.82]
+    b: [ 0.85, 0.92, -0.96]
+    r: 0.030
+    color: "#E85D56"
+    emit: 3.4
+    show: ["9:chemical", "11"]
+
+  - id: edar_wave
+    a: [-0.10, 0.94, -1.32]
+    b: [ 0.85, 0.92, -1.16]
+    r: 0.030
+    color: "#F2B63D"
+    emit: 3.4
+    show: ["9:Turing", "11"]
+
+  # Shot 5: Amniotic Fluid Current & Blood-Pressure Flow Ribbons
+  - id: fluid_flow_1
+    a: [-0.15, 0.96, -1.25]
+    b: [ 0.85, 0.88, -0.82]
+    r: 0.028
+    color: "#52C7B8"
+    emit: 2.8
+    show: ["11", "13"]
+
+  - id: pressure_flow_1
+    a: [ 0.95, 0.92, -1.48]
+    b: [ 0.15, 0.86, -1.30]
+    r: 0.028
+    r2: 0.045
+    color: "#E85D56"
+    emit: 3.2
+    show: ["11:pressure", "13"]
+
+  # Shot 6: Twin Glowing 3D Iris Rings (Teal Host vs Amber Clone) on Iris Twist
+  - id: iris_host_ring
+    a: [-0.62, 0.82, -0.25]
+    b: [-0.18, 0.82, -0.25]
+    r: 0.034
+    color: "#3D7A6E"
+    emit: 3.6
+    show: ["13:irises", "14:first"]
+
+  - id: iris_clone_ring
+    a: [0.18, 0.82, -0.25]
+    b: [0.62, 0.82, -0.25]
+    r: 0.034
+    color: "#E9A825"
+    emit: 3.6
+    show: ["13:irises", "14:first"]
+
+cards:
+  # =====================================================================
+  # SHOT 1 (Lines 1–2): Hook — Host Curious -> Shocked + Idle Scanner
+  # Prominent foreground staging (x = -0.58, z_three = 0.65, h = 2.35m)
+  # =====================================================================
+  - id: host_curious_open
+    png: art/host_curious_nobg.png
+    x: -0.58
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.65
+    h: 2.35
+    face: 0.35
+    sway: 1.2
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["start", "2"]
+
+  - id: host_shocked_hook
+    png: art/host_shocked_nobg.png
+    x: -0.58
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.65
+    h: 2.35
+    face: 0.35
+    sway: 1.8
+    thickness: 0.015
+    enter: pop
+    enter_frames: 5
+    show: ["2", "3"]
+
+  - id: scanner_idle_open
+    png: art/scanner_states_2x2_f1_nobg.png
+    x: 0.42
+    y: 0.90
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.65
+    h: 1.50
+    face: 0.25
+    sway: 0.3
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["start", "3"]
+
+  # =====================================================================
+  # SHOT 2 (Lines 3–4): Host + Mirrored Clone #2 + 4-State Biometric Scanner
+  # Both actors symmetrically framed around central scanner plinth!
+  # =====================================================================
+  - id: host_s2_watch
+    png: art/host_curious_nobg.png
+    x: -0.68
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.45
+    h: 2.30
+    face: 0.35
+    sway: 1.0
+    thickness: 0.015
+    enter: none
+    show: ["3", "4:glass+0.22"]
+
+  - id: host_s2_denied
+    png: art/host_shocked_nobg.png
+    x: -0.68
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.45
+    h: 2.30
+    face: 0.35
+    sway: 2.0
+    thickness: 0.015
+    enter: pop
+    enter_frames: 5
+    show: ["4:glass+0.22", "5"]
+
+  - id: clone_2_unfold
+    png: art/host_curious_nobg.png
+    x: 0.68
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.45
+    h: 2.30
+    flip_x: true
+    face: 0.35
+    sway: 1.0
+    thickness: 0.015
+    enter: unfold
+    enter_frames: 9
+    show: ["3", "5"]
+
+  - id: scanner_faceid_ok
+    png: art/scanner_states_2x2_f2_nobg.png
+    x: 0.0
+    y: 0.95
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.85
+    h: 1.45
+    face: 0.25
+    sway: 0.4
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["3", "4:thumb"]
+
+  - id: scanner_pulse
+    png: art/scanner_states_2x2_f3_nobg.png
+    x: 0.0
+    y: 0.95
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.85
+    h: 1.45
+    face: 0.25
+    sway: 0.5
+    thickness: 0.015
+    enter: pop
+    enter_frames: 5
+    show: ["4:thumb", "4:glass+0.22"]
+
+  - id: scanner_denied
+    png: art/scanner_states_2x2_f4_nobg.png
+    x: 0.0
+    y: 0.95
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.85
+    h: 1.45
+    face: 0.25
+    sway: 1.6
+    thickness: 0.015
+    enter: pop
+    enter_frames: 5
+    show: ["4:glass+0.22", "5"]
+
+  # =====================================================================
+  # SHOT 3 (Lines 5–7): Twin Proof (Host + Twin) -> Week 10 Volar Pad
+  # =====================================================================
+  - id: host_explaining_s3
+    png: art/host_explaining_nobg.png
+    x: -0.62
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.45
+    h: 2.35
+    face: 0.35
+    sway: 1.2
+    thickness: 0.015
+    enter: unfold
+    enter_frames: 8
+    show: ["5", "8"]
+
+  - id: twin_clone_s3
+    png: art/host_curious_nobg.png
+    x: 0.65
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.35
+    h: 2.25
+    flip_x: true
+    face: 0.35
+    sway: 1.0
+    thickness: 0.015
+    enter: pop
+    enter_frames: 7
+    show: ["5", "7"]
+
+  - id: volar_pad_preview
+    png: art/fingerprint_compare_2x2_f1_nobg.png
+    x: 0.45
+    y: 0.95
+    z: -1.35
+    y_three: 1.05
+    z_three: -0.75
+    h: 1.55
+    face: 0.25
+    sway: 0.5
+    thickness: 0.015
+    enter: slide_up
+    enter_frames: 8
+    show: ["7", "8"]
+
+  # =====================================================================
+  # SHOT 4 (Lines 8–10): 2023 Turing Wave Microscope (4-Stage Progression)
+  # =====================================================================
+  - id: host_pointing_s4
+    png: art/host_pointing_up_nobg.png
+    x: -0.68
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.50
+    h: 2.30
+    face: 0.35
+    sway: 1.2
+    thickness: 0.015
+    enter: slide_up
+    enter_frames: 8
+    show: ["8", "11"]
+
+  - id: fp_state_1_pad
+    png: art/fingerprint_compare_2x2_f1_nobg.png
+    x: 0.38
+    y: 0.95
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.75
+    h: 1.70
+    face: 0.20
+    sway: 0.3
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["8", "9"]
+
+  - id: fp_state_2_ripples
+    png: art/fingerprint_compare_2x2_f2_nobg.png
+    x: 0.38
+    y: 0.95
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.75
+    h: 1.70
+    face: 0.20
+    sway: 0.5
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["9", "9:colliding"]
+
+  - id: fp_state_3_collide
+    png: art/fingerprint_compare_2x2_f3_nobg.png
+    x: 0.38
+    y: 0.95
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.75
+    h: 1.70
+    face: 0.20
+    sway: 0.7
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["9:colliding", "10"]
+
+  - id: fp_state_4_ridges
+    png: art/fingerprint_compare_2x2_f4_nobg.png
+    x: 0.38
+    y: 0.95
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.75
+    h: 1.70
+    face: 0.20
+    sway: 0.4
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["10", "11"]
+
+  # =====================================================================
+  # SHOT 5 (Lines 11–12): Womb Chaos & Bumping-Left Punchline
+  # =====================================================================
+  - id: host_s5_chaos
+    png: art/host_explaining_nobg.png
+    x: -0.62
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.55
+    h: 2.35
+    face: 0.35
+    sway: 1.4
+    thickness: 0.015
+    enter: unfold
+    enter_frames: 8
+    show: ["11", "12"]
+
+  - id: host_s5_joke
+    png: art/host_shocked_nobg.png
+    x: -0.62
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.55
+    h: 2.35
+    face: 0.35
+    sway: 2.0
+    thickness: 0.015
+    enter: pop
+    enter_frames: 5
+    show: ["12", "13"]
+
+  - id: fp_womb_left
+    png: art/fingerprint_compare_2x2_f3_nobg.png
+    x: 0.35
+    y: 0.95
+    z: -1.45
+    y_three: 1.08
+    z_three: -0.55
+    h: 1.40
+    face: 0.25
+    sway: 1.5
+    bob: 0.05
+    thickness: 0.015
+    enter: pop
+    enter_frames: 7
+    show: ["11", "13"]
+
+  - id: fp_womb_right
+    png: art/fingerprint_compare_2x2_f4_nobg.png
+    x: 0.78
+    y: 1.05
+    z: -1.45
+    y_three: 1.15
+    z_three: -1.05
+    h: 1.40
+    face: 0.25
+    sway: 1.5
+    bob: 0.05
+    phase: 1.5
+    thickness: 0.015
+    enter: slide_up
+    enter_frames: 7
+    show: ["12", "13"]
+
+  # =====================================================================
+  # SHOT 6 (Lines 13–15): Week 24 Lock, Iris Twist & Seamless Loop Return
+  # Returns cleanly to exact Shot 1 Host + Scanner framing!
+  # =====================================================================
+  - id: host_s6_twist
+    png: art/host_pointing_up_nobg.png
+    x: -0.58
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.65
+    h: 2.35
+    face: 0.35
+    sway: 1.2
+    thickness: 0.015
+    enter: unfold
+    enter_frames: 8
+    show: ["13", "14:first"]
+
+  - id: host_curious_loop_close
+    png: art/host_curious_nobg.png
+    x: -0.58
+    y: 0.60
+    z: -2.60
+    y_three: 0.0
+    z_three: 0.65
+    h: 2.35
+    face: 0.35
+    sway: 1.2
+    thickness: 0.015
+    enter: none
+    show: ["14:first", "end"]
+
+  - id: scanner_locked_s6
+    png: art/scanner_states_2x2_f4_nobg.png
+    x: 0.42
+    y: 0.90
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.65
+    h: 1.50
+    face: 0.25
+    sway: 0.4
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["13", "14"]
+
+  - id: scanner_idle_loop_close
+    png: art/scanner_states_2x2_f1_nobg.png
+    x: 0.42
+    y: 0.90
+    z: -1.55
+    y_three: 1.05
+    z_three: -0.65
+    h: 1.50
+    face: 0.25
+    sway: 0.3
+    thickness: 0.015
+    enter: pop
+    enter_frames: 6
+    show: ["14", "end"]
+
+tags:
+  - id: tag_dna_match
+    text: "• 100% DNA MATCH"
+    x: 0.0
+    y: 0.82
+    z: 0.10
+    h: 0.36
+    enter: pop
+    show: ["start", "3"]
+
+  - id: tag_clone_2
+    text: "• CLONE #2"
+    x: 0.68
+    y: 0.55
+    z: -0.05
+    h: 0.34
+    enter: pop
+    show: ["3", "5"]
+
+  - id: tag_access_denied
+    text: "• ACCESS DENIED"
+    x: 0.0
+    y: 0.78
+    z: 0.15
+    h: 0.40
+    enter: pop
+    show: ["4:glass+0.22", "5"]
+
+  - id: tag_easter_passcode
+    text: "TRY PASSCODE: 1234?"
+    x: 0.0
+    y: 0.75
+    z: -0.25
+    h: 0.26
+    enter: pop
+    enter_frames: 2
+    show: ["4:DENIED+0.05", "4:DENIED+0.30"]
+
+  - id: tag_twins_zero
+    text: "• TWINS = 0 MATCHES"
+    x: 0.05
+    y: 0.85
+    z: 0.15
+    h: 0.36
+    enter: slide_up
+    show: ["5", "7"]
+
+  - id: tag_volar_pad
+    text: "• WEEK 10: VOLAR PAD"
+    x: 0.45
+    y: 0.85
+    z: 0.15
+    h: 0.36
+    enter: slide_up
+    show: ["7", "8"]
+
+  - id: tag_wnt
+    text: "• WNT (ACTIVATE)"
+    x: -0.25
+    y: 0.85
+    z: 0.28
+    h: 0.34
+    enter: pop
+    show: ["9", "11"]
+
+  - id: tag_bmp
+    text: "• BMP (INHIBIT)"
+    x: 0.55
+    y: 0.85
+    z: 0.22
+    h: 0.34
+    enter: pop
+    show: ["9:chemical", "11"]
+
+  - id: tag_edar
+    text: "• EDAR (SPACING)"
+    x: 0.15
+    y: 0.85
+    z: 0.58
+    h: 0.34
+    enter: pop
+    show: ["9:Turing", "11"]
+
+  - id: tag_blood_pressure
+    text: "• BLOOD PRESSURE"
+    x: 0.25
+    y: 0.85
+    z: 0.18
+    h: 0.34
+    enter: pop
+    show: ["11:pressure", "12"]
+
+  - id: tag_fluid_currents
+    text: "• FLUID CURRENTS"
+    x: 0.55
+    y: 0.85
+    z: -0.10
+    h: 0.34
+    enter: pop
+    show: ["11:currents", "12"]
+
+  - id: tag_bumped_left
+    text: "• BUMPED LEFT!"
+    x: 0.35
+    y: 0.80
+    z: 0.18
+    h: 0.38
+    enter: pop
+    show: ["12", "13"]
+
+  - id: tag_week_24
+    text: "• WEEK 24: LOCKED"
+    x: 0.0
+    y: 0.82
+    z: 0.15
+    h: 0.36
+    enter: unfold
+    show: ["13", "13:irises"]
+
+  - id: tag_irises_unique
+    text: "• IRISES: ALSO UNIQUE!"
+    x: 0.0
+    y: 0.80
+    z: 0.15
+    h: 0.38
+    enter: pop
+    show: ["13:irises", "14:first"]
+
+shots:
+  - id: s01_hook
+    during: ["1", "2$"]
+    light: day
+    note: "Eye-level push-in on Host & Biometric Scanner Pedestal (Frame 0 loop anchor)"
+    cam:
+      from: [-0.15, -4.60, -1.15]
+      to:   [-0.08, -3.40, -1.10]
+      look: [-0.08,  0.65, -1.25]
+      lens: [36, 44]
+      arc_deg: 6
+      ease: smooth
+      handheld: 0.03
+      dof: {focus: [-0.10, 0.65, -1.25], fstop: 2.8}
+
+  - id: s02_clone_denied
+    during: ["3", "4$"]
+    light: day
+    note: "Wide symmetrical dolly pull-back & three-quarter reveal of Host + Clone #2 + ACCESS DENIED punch"
+    cam:
+      from: [ 0.35, -3.50, -1.10]
+      to:   [ 0.00, -5.80, -0.95]
+      look: [ 0.00,  0.60, -1.20]
+      lens: [42, 28]
+      arc_deg: 16
+      roll: [0.0, 2.2]
+      ease: snap
+      handheld: 0.035
+      dof: {focus: [0.00, 0.60, -1.20], fstop: 3.2}
+
+  - id: s03_twin_dna
+    during: ["5", "7$"]
+    light: day
+    note: "Low-hero left-to-right lateral track looking slightly up across Host, Twin, 3D DNA & Volar Pad"
+    cam:
+      from: [-1.45, -5.20, -1.65]
+      to:   [ 1.10, -4.40, -1.45]
+      look: [ 0.00,  0.70, -1.05]
+      lens: [32, 38]
+      arc_deg: -18
+      ease: smooth
+      handheld: 0.03
+      dof: {focus: [0.00, 0.70, -1.05], fstop: 2.8}
+
+  - id: s04_turing_waves
+    during: ["8", "10$"]
+    light: day
+    note: "Tight eye-level macro push-in on Host pointing up & 4-stage Turing Wave Fingerprint Microscope"
+    cam:
+      from: [ 0.10, -4.20, -1.05]
+      to:   [ 0.18, -2.90, -0.95]
+      look: [ 0.05,  0.85, -1.05]
+      lens: [38, 52]
+      arc_deg: 5
+      ease: smooth
+      handheld: 0.025
+      dof: {focus: [0.15, 0.85, -1.05], fstop: 2.6}
+
+  - id: s05_womb_chaos
+    during: ["11", "12$"]
+    light: day
+    note: "Gentle high three-quarter counter-orbit & comedic Dutch-roll snap-zoom on Host + womb medallions"
+    cam:
+      from: [ 1.35, -5.00, -0.55]
+      to:   [-0.45, -3.40, -0.85]
+      look: [ 0.05,  0.70, -1.20]
+      lens: [30, 44]
+      arc_deg: 18
+      roll: [-2.5, 2.8]
+      ease: snap
+      handheld: 0.035
+      dof: {focus: [0.05, 0.70, -1.20], fstop: 2.8}
+
+  - id: s06_loop_return
+    during: ["13", "15$"]
+    light: day
+    note: "Week 24 lock, iris twist & smooth arc return to exact Frame 0 Host + Scanner framing"
+    cam:
+      from: [-1.05, -5.40, -0.90]
+      to:   [-0.15, -4.60, -1.15]
+      look: [-0.08,  0.65, -1.25]
+      lens: [30, 36]
+      arc_deg: -6
+      ease: smooth
+      handheld: 0.03
+      dof: {focus: [-0.10, 0.65, -1.25], fstop: 2.8}

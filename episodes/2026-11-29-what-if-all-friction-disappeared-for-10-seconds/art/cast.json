@@ -1,0 +1,101 @@
+[
+  {
+    "file": "art/commuter_curious.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut character in Sample B stacked matte cardstock style matching the reference, organic natural human proportions (6.5 heads tall, not chibi, no geometric blocks), no black outlines, crisp layered paper-cut edges with subtle cardstock fiber texture. Full-body straight-on eye-level view of a young adult male commuter wearing a sunlit terracotta-coral button overshirt over a warm cream t-shirt, tailored slate-blue trousers, and cream laced sneakers, short dark brown layered paper hair, holding a small cream paper coffee cup in his right hand. Calm curious pose standing straight with eyebrows slightly raised and head turned three-quarters toward viewer. Soft warm daylight shading between stacked paper layers, centered cleanly with full margin on a flat solid #808080 neutral grey background, zero floor shadow, zero props on ground.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/commuter_slipping.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut character in Sample B stacked matte cardstock style matching the exact same young adult male commuter from the first reference (terracotta-coral overshirt, warm cream t-shirt, slate-blue trousers, cream sneakers, short dark brown hair, organic 6.5-head proportions, no black outlines). Straight-on eye-level dynamic action pose caught mid-slip on zero friction: both feet shooting sharply forward off the ground, torso leaning backward in surprise, arms flung wide open for balance, his shoelaces flicking completely untied, and his cream paper coffee cup hovering loose a few inches out of his open right fingers with a tiny paper splash droplet. Wide-eyed surprised expression. Soft warm daylight cardstock shading, isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow.",
+    "ref": [
+      "episodes/2026-11-29-what-if-all-friction-disappeared-for-10-seconds/art/commuter_curious.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/commuter_unraveling.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut character in Sample B stacked matte cardstock style matching the exact same young adult male commuter from the first reference (terracotta-coral overshirt, warm cream t-shirt, slate-blue trousers, cream sneakers, short dark brown hair, organic 6.5-head proportions, no black outlines). Straight-on eye-level seated pose sitting awkwardly on the ground with legs splayed forward, staring down in bewildered deadpan shock as the cuffs and lower hem of his terracotta-coral overshirt and his cream shoelaces visibly unravel into delicate curly layered paper threads and loose yarn strands drifting outward (clothing stays neatly worn over torso, tasteful comedic unraveling). Soft warm daylight cardstock shading, isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow.",
+    "ref": [
+      "episodes/2026-11-29-what-if-all-friction-disappeared-for-10-seconds/art/commuter_curious.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/commuter_pointing_up.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut character in Sample B stacked matte cardstock style matching the exact same young adult male commuter from the first reference (terracotta-coral overshirt, warm cream t-shirt, slate-blue trousers, cream sneakers, short dark brown hair, organic 6.5-head proportions, no black outlines). Straight-on eye-level full-body standing pose braced in a wide balanced stance, head tilted slightly up with a wide-eyed urgent shocked expression, right arm raised pointing high upward toward the upper right sky while left hand steadies at his side. Soft warm daylight cardstock shading, isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow.",
+    "ref": [
+      "episodes/2026-11-29-what-if-all-friction-disappeared-for-10-seconds/art/commuter_curious.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/banana_peel.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut street prop in Sample B stacked matte cardstock style matching the reference, no black outlines, crisp layered paper-cut edges with subtle matte fiber texture. Clean straight-on side profile eye-level view of a small comical yellow-ochre and warm cream peeled banana skin lying flat with three curled matte cardstock petals and tiny brown paper tip, sunlit coral-slate daylight palette, centered cleanly with full margin on a flat solid #808080 neutral grey background, zero floor shadow, zero text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/fabric_weave_locked.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut scientific macro diagram in Sample B stacked matte cardstock style matching the reference, no black outlines, crisp layered paper edges and subtle cardstock texture. Straight-on flat front view of a circular miniature paper cutaway magnifying tightly woven cotton fabric: thick twisted terracotta-coral vertical warp threads and warm cream horizontal weft threads firmly interlaced in a snug, orderly locked grid held tight by fiber twist. Warm sunlit coral-slate palette, isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow, zero text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/fabric_weave_unravel.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut scientific macro diagram in Sample B stacked matte cardstock style matching the exact same circular woven cotton cutaway from the first reference (terracotta-coral vertical warp threads and warm cream horizontal weft threads, no black outlines, crisp layered paper edges). Straight-on flat front view: now the interlaced warp and weft threads are visibly slipping apart and unraveling into loose floating curly individual paper fibers drifting outward on the right side with tiny subtle cream directional paper arrows showing zero-friction slippage. Warm sunlit coral-slate palette, isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow, zero text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-all-friction-disappeared-for-10-seconds/art/fabric_weave_locked.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/sedan_normal.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut prop in Sample B stacked matte cardstock style matching the reference, no black outlines, crisp layered paper-cut edges with subtle matte fiber texture. Clean straight-on side profile elevation facing right of a compact modern-classic commuter sedan crafted from stacked slate-blue and warm cream roof cardstock, subtle warm cream headlight glow, slate-grey layered paper wheels with cream hubcaps planted level and steady, light blue-cream translucent paper windows. Sunlit coral-slate daylight palette, isolated cleanly with full margin on a flat solid #808080 neutral grey background, zero floor shadow.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/sedan_skid_sparks.png",
+    "grid": "2x2",
+    "prompt": "Clean 2x2 motion sprite sheet of 4 evenly spaced, equal-sized animation frames with zero grid lines, zero borders, zero text, on a flat solid #808080 neutral grey background. Handmade theatrical miniature diorama paper-cut prop in Sample B stacked matte cardstock style matching the exact same slate-blue and warm cream commuter sedan from the first reference (straight-on side profile facing right, no black outlines). Across the 4 frames, the sedan pitches sharply nose-down under sudden violent friction snap-back braking, rear bumper lifted slightly, while layered golden-amber and coral paper-cut sparks burst outward from beneath both tires and small curly cream paper tire-smoke puffs cycle and billow behind the wheels in smooth 4-frame loop motion. Zero floor shadow.",
+    "ref": [
+      "episodes/2026-11-29-what-if-all-friction-disappeared-for-10-seconds/art/sedan_normal.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/bolt_locked.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut mechanical cutaway prop in Sample B stacked matte cardstock style matching the reference, no black outlines, crisp layered paper edges and subtle cardstock grain. Straight-on front cross-section elevation of two overlapping heavy slate-grey structural steel girder plates clamped tightly flush together by a single large warm antique-brass hex bolt passing vertically through the center with its brass nut seated snugly underneath, crisp diagonal layered paper screw threads visible inside the cutaway. Sunlit coral-slate daylight palette, isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow, zero text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/bolt_unscrewed.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut mechanical cutaway prop in Sample B stacked matte cardstock style matching the exact same slate-grey steel girder plates and warm antique-brass hex bolt cutaway from the first reference (straight-on front cross-section elevation, no black outlines). Now the two steel plates have visibly separated apart with a clear open gap between them, the warm brass bolt head is popping upward, and the brass nut is spinning rapidly downward off the bottom helical threads surrounded by two crisp curved cream paper motion-arc strips showing fast back-rotation. Sunlit coral-slate daylight palette, isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow, zero text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-all-friction-disappeared-for-10-seconds/art/bolt_locked.png",
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/tectonic_locked.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut geological cross-section prop in Sample B stacked matte cardstock style matching the reference, no black outlines, crisp stacked cardstock layers with tactile paper texture. Straight-on front elevation cutaway of two massive underground tectonic rock plates made of rich terracotta, warm ochre, and deep slate-charcoal sedimentary paper strata pressed tightly against each other along a steep jagged diagonal fault line in the center, with subtle glowing warm coral-gold pressure wedges squeezed tightly between the interlocking jagged rock teeth showing stored earthquake strain. Isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow, zero text.",
+    "ref": [
+      "assets/cast/style_ref.png"
+    ]
+  },
+  {
+    "file": "art/tectonic_slipped.png",
+    "prompt": "Handmade theatrical miniature diorama paper-cut geological cross-section prop in Sample B stacked matte cardstock style matching the exact same terracotta, warm ochre, and deep slate-charcoal underground tectonic rock plates from the first reference (straight-on front elevation cutaway, no black outlines). Now the locked fault has violently slipped: the right rock plate has sheared sharply upward along the diagonal fault plane leaving dramatic jagged stepped strata offsets and flying tiny paper rock chips, while concentric layered warm cream and bright coral paper-cut seismic shockwave arcs burst outward from the glowing fault slip zone. Isolated cleanly on a flat solid #808080 neutral grey background, zero floor shadow, zero text.",
+    "ref": [
+      "episodes/2026-11-29-what-if-all-friction-disappeared-for-10-seconds/art/tectonic_locked.png",
+      "assets/cast/style_ref.png"
+    ]
+  }
+]

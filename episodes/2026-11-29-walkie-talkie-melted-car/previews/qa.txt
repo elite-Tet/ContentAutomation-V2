@@ -1,1 +1,0 @@
-QA: ALL CLEAN (0 safe-zone or overlap issues)

@@ -1,0 +1,1098 @@
+{
+ "provider": "voicestudio",
+ "voice": "Storyteller US",
+ "rate": "+5%",
+ "total": 52.263,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Wait — if all eight billion of us jumped at the exact same second... would Earth move?",
+   "file": "line01.wav",
+   "start": 0.12,
+   "end": 3.81,
+   "dur": 3.69,
+   "words": [
+    {
+     "w": "Wait",
+     "start": 0.12,
+     "end": 0.32
+    },
+    {
+     "w": "—",
+     "start": 0.32,
+     "end": 0.5
+    },
+    {
+     "w": "if",
+     "start": 0.5,
+     "end": 0.6
+    },
+    {
+     "w": "all",
+     "start": 0.6,
+     "end": 0.72
+    },
+    {
+     "w": "eight",
+     "start": 0.72,
+     "end": 0.88
+    },
+    {
+     "w": "billion",
+     "start": 0.88,
+     "end": 1.08
+    },
+    {
+     "w": "of",
+     "start": 1.08,
+     "end": 1.32
+    },
+    {
+     "w": "us",
+     "start": 1.32,
+     "end": 1.42
+    },
+    {
+     "w": "jumped",
+     "start": 1.42,
+     "end": 1.6
+    },
+    {
+     "w": "at",
+     "start": 1.6,
+     "end": 1.78
+    },
+    {
+     "w": "the",
+     "start": 1.78,
+     "end": 1.92
+    },
+    {
+     "w": "exact",
+     "start": 1.92,
+     "end": 2.1
+    },
+    {
+     "w": "same",
+     "start": 2.1,
+     "end": 2.44
+    },
+    {
+     "w": "second...",
+     "start": 2.44,
+     "end": 2.8
+    },
+    {
+     "w": "would",
+     "start": 3.08,
+     "end": 3.18
+    },
+    {
+     "w": "Earth",
+     "start": 3.18,
+     "end": 3.38
+    },
+    {
+     "w": "move?",
+     "start": 3.38,
+     "end": 3.62
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Where you're standing right now? Nope.",
+   "file": "line02.wav",
+   "start": 4.09,
+   "end": 5.53,
+   "dur": 1.44,
+   "words": [
+    {
+     "w": "Where",
+     "start": 4.09,
+     "end": 4.25
+    },
+    {
+     "w": "you're",
+     "start": 4.25,
+     "end": 4.39
+    },
+    {
+     "w": "standing",
+     "start": 4.39,
+     "end": 4.59
+    },
+    {
+     "w": "right",
+     "start": 4.59,
+     "end": 4.87
+    },
+    {
+     "w": "now?",
+     "start": 4.87,
+     "end": 5.09
+    },
+    {
+     "w": "Nope.",
+     "start": 5.35,
+     "end": 5.41
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "People on opposite sides of the globe push opposite ways — the forces cancel right out.",
+   "file": "line03.wav",
+   "start": 5.77,
+   "end": 9.612,
+   "dur": 3.842,
+   "words": [
+    {
+     "w": "People",
+     "start": 5.77,
+     "end": 6.03
+    },
+    {
+     "w": "on",
+     "start": 6.03,
+     "end": 6.17
+    },
+    {
+     "w": "opposite",
+     "start": 6.17,
+     "end": 6.41
+    },
+    {
+     "w": "sides",
+     "start": 6.41,
+     "end": 6.73
+    },
+    {
+     "w": "of",
+     "start": 6.73,
+     "end": 6.91
+    },
+    {
+     "w": "the",
+     "start": 6.91,
+     "end": 6.97
+    },
+    {
+     "w": "globe",
+     "start": 6.97,
+     "end": 7.13
+    },
+    {
+     "w": "push",
+     "start": 7.13,
+     "end": 7.39
+    },
+    {
+     "w": "opposite",
+     "start": 7.39,
+     "end": 7.69
+    },
+    {
+     "w": "ways",
+     "start": 7.69,
+     "end": 8.01
+    },
+    {
+     "w": "—",
+     "start": 8.01,
+     "end": 8.39
+    },
+    {
+     "w": "the",
+     "start": 8.39,
+     "end": 8.43
+    },
+    {
+     "w": "forces",
+     "start": 8.43,
+     "end": 8.63
+    },
+    {
+     "w": "cancel",
+     "start": 8.63,
+     "end": 9.01
+    },
+    {
+     "w": "right",
+     "start": 9.01,
+     "end": 9.29
+    },
+    {
+     "w": "out.",
+     "start": 9.29,
+     "end": 9.47
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Okay, fine — let's rig it.",
+   "file": "line04.wav",
+   "start": 9.872,
+   "end": 11.437,
+   "dur": 1.565,
+   "words": [
+    {
+     "w": "Okay,",
+     "start": 9.872,
+     "end": 10.252
+    },
+    {
+     "w": "fine",
+     "start": 10.332,
+     "end": 10.532
+    },
+    {
+     "w": "—",
+     "start": 10.532,
+     "end": 10.912
+    },
+    {
+     "w": "let's",
+     "start": 10.912,
+     "end": 11.092
+    },
+    {
+     "w": "rig",
+     "start": 11.092,
+     "end": 11.212
+    },
+    {
+     "w": "it.",
+     "start": 11.212,
+     "end": 11.352
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Pack all eight point three billion humans shoulder-to-shoulder inside one tiny state... Rhode Island.",
+   "file": "line05.wav",
+   "start": 11.717,
+   "end": 16.39,
+   "dur": 4.673,
+   "words": [
+    {
+     "w": "Pack",
+     "start": 11.717,
+     "end": 11.917
+    },
+    {
+     "w": "all",
+     "start": 11.917,
+     "end": 12.157
+    },
+    {
+     "w": "eight",
+     "start": 12.157,
+     "end": 12.37
+    },
+    {
+     "w": "point",
+     "start": 12.37,
+     "end": 12.584
+    },
+    {
+     "w": "three",
+     "start": 12.584,
+     "end": 12.797
+    },
+    {
+     "w": "billion",
+     "start": 12.797,
+     "end": 13.057
+    },
+    {
+     "w": "humans",
+     "start": 13.057,
+     "end": 13.437
+    },
+    {
+     "w": "shoulder-to-shoulder",
+     "start": 13.437,
+     "end": 14.157
+    },
+    {
+     "w": "inside",
+     "start": 14.157,
+     "end": 14.477
+    },
+    {
+     "w": "one",
+     "start": 14.477,
+     "end": 14.837
+    },
+    {
+     "w": "tiny",
+     "start": 14.837,
+     "end": 15.097
+    },
+    {
+     "w": "state...",
+     "start": 15.097,
+     "end": 15.497
+    },
+    {
+     "w": "Rhode",
+     "start": 15.737,
+     "end": 15.817
+    },
+    {
+     "w": "Island.",
+     "start": 15.817,
+     "end": 16.077
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Three... two... one — JUMP!",
+   "file": "line06.wav",
+   "start": 16.75,
+   "end": 18.166,
+   "dur": 1.415,
+   "words": [
+    {
+     "w": "Three...",
+     "start": 16.75,
+     "end": 17.104
+    },
+    {
+     "w": "two...",
+     "start": 17.104,
+     "end": 17.357
+    },
+    {
+     "w": "one",
+     "start": 17.357,
+     "end": 17.509
+    },
+    {
+     "w": "—",
+     "start": 17.509,
+     "end": 17.61
+    },
+    {
+     "w": "JUMP!",
+     "start": 17.61,
+     "end": 17.89
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "That has to shake the planet, right?",
+   "file": "line07.wav",
+   "start": 18.566,
+   "end": 19.966,
+   "dur": 1.4,
+   "words": [
+    {
+     "w": "That",
+     "start": 18.566,
+     "end": 18.746
+    },
+    {
+     "w": "has",
+     "start": 18.746,
+     "end": 18.866
+    },
+    {
+     "w": "to",
+     "start": 18.866,
+     "end": 19.006
+    },
+    {
+     "w": "shake",
+     "start": 19.006,
+     "end": 19.166
+    },
+    {
+     "w": "the",
+     "start": 19.166,
+     "end": 19.346
+    },
+    {
+     "w": "planet,",
+     "start": 19.346,
+     "end": 19.566
+    },
+    {
+     "w": "right?",
+     "start": 19.746,
+     "end": 19.826
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Not even close — Earth outweighs all of humanity by over TEN TRILLION times.",
+   "file": "line08.wav",
+   "start": 20.306,
+   "end": 23.882,
+   "dur": 3.576,
+   "words": [
+    {
+     "w": "Not",
+     "start": 20.306,
+     "end": 20.506
+    },
+    {
+     "w": "even",
+     "start": 20.506,
+     "end": 20.666
+    },
+    {
+     "w": "close",
+     "start": 20.666,
+     "end": 20.966
+    },
+    {
+     "w": "—",
+     "start": 20.966,
+     "end": 21.226
+    },
+    {
+     "w": "Earth",
+     "start": 21.226,
+     "end": 21.286
+    },
+    {
+     "w": "outweighs",
+     "start": 21.286,
+     "end": 21.666
+    },
+    {
+     "w": "all",
+     "start": 21.666,
+     "end": 21.806
+    },
+    {
+     "w": "of",
+     "start": 21.806,
+     "end": 21.906
+    },
+    {
+     "w": "humanity",
+     "start": 21.906,
+     "end": 22.166
+    },
+    {
+     "w": "by",
+     "start": 22.166,
+     "end": 22.486
+    },
+    {
+     "w": "over",
+     "start": 22.486,
+     "end": 22.666
+    },
+    {
+     "w": "TEN",
+     "start": 22.666,
+     "end": 22.886
+    },
+    {
+     "w": "TRILLION",
+     "start": 22.886,
+     "end": 23.166
+    },
+    {
+     "w": "times.",
+     "start": 23.166,
+     "end": 23.546
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Mid-air, Earth nudges backward less than a hundredth the width of a single atom!",
+   "file": "line09.wav",
+   "start": 24.122,
+   "end": 27.827,
+   "dur": 3.705,
+   "words": [
+    {
+     "w": "Mid-air,",
+     "start": 24.122,
+     "end": 24.502
+    },
+    {
+     "w": "Earth",
+     "start": 24.722,
+     "end": 24.822
+    },
+    {
+     "w": "nudges",
+     "start": 24.822,
+     "end": 25.162
+    },
+    {
+     "w": "backward",
+     "start": 25.162,
+     "end": 25.422
+    },
+    {
+     "w": "less",
+     "start": 25.422,
+     "end": 25.762
+    },
+    {
+     "w": "than",
+     "start": 25.762,
+     "end": 25.962
+    },
+    {
+     "w": "a",
+     "start": 25.962,
+     "end": 26.042
+    },
+    {
+     "w": "hundredth",
+     "start": 26.042,
+     "end": 26.462
+    },
+    {
+     "w": "the",
+     "start": 26.462,
+     "end": 26.522
+    },
+    {
+     "w": "width",
+     "start": 26.522,
+     "end": 26.682
+    },
+    {
+     "w": "of",
+     "start": 26.682,
+     "end": 26.942
+    },
+    {
+     "w": "a",
+     "start": 26.942,
+     "end": 27.022
+    },
+    {
+     "w": "single",
+     "start": 27.022,
+     "end": 27.262
+    },
+    {
+     "w": "atom!",
+     "start": 27.262,
+     "end": 27.522
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "We slam down like six hundred tons of TNT — and Earth snaps back without a scratch.",
+   "file": "line10.wav",
+   "start": 28.087,
+   "end": 31.798,
+   "dur": 3.711,
+   "words": [
+    {
+     "w": "We",
+     "start": 28.087,
+     "end": 28.147
+    },
+    {
+     "w": "slam",
+     "start": 28.147,
+     "end": 28.307
+    },
+    {
+     "w": "down",
+     "start": 28.307,
+     "end": 28.567
+    },
+    {
+     "w": "like",
+     "start": 28.567,
+     "end": 28.747
+    },
+    {
+     "w": "six",
+     "start": 28.747,
+     "end": 28.831
+    },
+    {
+     "w": "hundred",
+     "start": 28.831,
+     "end": 29.027
+    },
+    {
+     "w": "tons",
+     "start": 29.027,
+     "end": 29.367
+    },
+    {
+     "w": "of",
+     "start": 29.367,
+     "end": 29.547
+    },
+    {
+     "w": "TNT",
+     "start": 29.547,
+     "end": 29.767
+    },
+    {
+     "w": "—",
+     "start": 29.767,
+     "end": 29.847
+    },
+    {
+     "w": "and",
+     "start": 29.767,
+     "end": 30.287
+    },
+    {
+     "w": "Earth",
+     "start": 30.287,
+     "end": 30.447
+    },
+    {
+     "w": "snaps",
+     "start": 30.447,
+     "end": 30.667
+    },
+    {
+     "w": "back",
+     "start": 30.667,
+     "end": 30.987
+    },
+    {
+     "w": "without",
+     "start": 30.987,
+     "end": 31.207
+    },
+    {
+     "w": "a",
+     "start": 31.207,
+     "end": 31.367
+    },
+    {
+     "w": "scratch.",
+     "start": 31.367,
+     "end": 31.547
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Wait — so everyone's totally fine?",
+   "file": "line11.wav",
+   "start": 32.218,
+   "end": 33.692,
+   "dur": 1.475,
+   "words": [
+    {
+     "w": "Wait",
+     "start": 32.218,
+     "end": 32.418
+    },
+    {
+     "w": "—",
+     "start": 32.418,
+     "end": 32.558
+    },
+    {
+     "w": "so",
+     "start": 32.558,
+     "end": 32.638
+    },
+    {
+     "w": "everyone's",
+     "start": 32.638,
+     "end": 33.038
+    },
+    {
+     "w": "totally",
+     "start": 33.038,
+     "end": 33.278
+    },
+    {
+     "w": "fine?",
+     "start": 33.278,
+     "end": 33.518
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "Oh, definitely not.",
+   "file": "line12.wav",
+   "start": 34.032,
+   "end": 35.104,
+   "dur": 1.072,
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 34.032,
+     "end": 34.172
+    },
+    {
+     "w": "definitely",
+     "start": 34.292,
+     "end": 34.452
+    },
+    {
+     "w": "not.",
+     "start": 34.452,
+     "end": 34.912
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "Minutes later, every cell tower fries — zero signal, zero exits, and eight billion strangers stranded in Rhode Island with no snacks.",
+   "file": "line13.wav",
+   "start": 35.424,
+   "end": 41.631,
+   "dur": 6.207,
+   "words": [
+    {
+     "w": "Minutes",
+     "start": 35.424,
+     "end": 35.664
+    },
+    {
+     "w": "later,",
+     "start": 35.664,
+     "end": 35.944
+    },
+    {
+     "w": "every",
+     "start": 36.144,
+     "end": 36.264
+    },
+    {
+     "w": "cell",
+     "start": 36.264,
+     "end": 36.484
+    },
+    {
+     "w": "tower",
+     "start": 36.484,
+     "end": 36.744
+    },
+    {
+     "w": "fries",
+     "start": 36.744,
+     "end": 37.064
+    },
+    {
+     "w": "—",
+     "start": 37.064,
+     "end": 37.484
+    },
+    {
+     "w": "zero",
+     "start": 37.484,
+     "end": 37.644
+    },
+    {
+     "w": "signal,",
+     "start": 37.644,
+     "end": 37.944
+    },
+    {
+     "w": "zero",
+     "start": 38.204,
+     "end": 38.344
+    },
+    {
+     "w": "exits,",
+     "start": 38.344,
+     "end": 38.624
+    },
+    {
+     "w": "and",
+     "start": 38.784,
+     "end": 38.864
+    },
+    {
+     "w": "eight",
+     "start": 38.864,
+     "end": 39.024
+    },
+    {
+     "w": "billion",
+     "start": 39.024,
+     "end": 39.244
+    },
+    {
+     "w": "strangers",
+     "start": 39.244,
+     "end": 39.584
+    },
+    {
+     "w": "stranded",
+     "start": 39.584,
+     "end": 40.024
+    },
+    {
+     "w": "in",
+     "start": 40.024,
+     "end": 40.244
+    },
+    {
+     "w": "Rhode",
+     "start": 40.244,
+     "end": 40.384
+    },
+    {
+     "w": "Island",
+     "start": 40.384,
+     "end": 40.604
+    },
+    {
+     "w": "with",
+     "start": 40.604,
+     "end": 40.824
+    },
+    {
+     "w": "no",
+     "start": 40.824,
+     "end": 40.984
+    },
+    {
+     "w": "snacks.",
+     "start": 40.984,
+     "end": 41.284
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "Earth doesn't even blink... we just speed-ran the end of civilization.",
+   "file": "line14.wav",
+   "start": 41.911,
+   "end": 45.077,
+   "dur": 3.165,
+   "words": [
+    {
+     "w": "Earth",
+     "start": 41.911,
+     "end": 42.111
+    },
+    {
+     "w": "doesn't",
+     "start": 42.111,
+     "end": 42.391
+    },
+    {
+     "w": "even",
+     "start": 42.391,
+     "end": 42.451
+    },
+    {
+     "w": "blink...",
+     "start": 42.451,
+     "end": 42.771
+    },
+    {
+     "w": "we",
+     "start": 43.031,
+     "end": 43.091
+    },
+    {
+     "w": "just",
+     "start": 43.091,
+     "end": 43.211
+    },
+    {
+     "w": "speed-ran",
+     "start": 43.211,
+     "end": 43.771
+    },
+    {
+     "w": "the",
+     "start": 43.771,
+     "end": 43.951
+    },
+    {
+     "w": "end",
+     "start": 43.951,
+     "end": 44.072
+    },
+    {
+     "w": "of",
+     "start": 44.072,
+     "end": 44.211
+    },
+    {
+     "w": "civilization.",
+     "start": 44.211,
+     "end": 44.471
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "Be honest — trapped in that crowd with zero bars, what's your first move?",
+   "file": "line15.wav",
+   "start": 45.397,
+   "end": 48.585,
+   "dur": 3.189,
+   "words": [
+    {
+     "w": "Be",
+     "start": 45.397,
+     "end": 45.537
+    },
+    {
+     "w": "honest",
+     "start": 45.537,
+     "end": 45.777
+    },
+    {
+     "w": "—",
+     "start": 45.777,
+     "end": 46.017
+    },
+    {
+     "w": "trapped",
+     "start": 46.017,
+     "end": 46.137
+    },
+    {
+     "w": "in",
+     "start": 46.137,
+     "end": 46.337
+    },
+    {
+     "w": "that",
+     "start": 46.337,
+     "end": 46.457
+    },
+    {
+     "w": "crowd",
+     "start": 46.457,
+     "end": 46.657
+    },
+    {
+     "w": "with",
+     "start": 46.657,
+     "end": 46.917
+    },
+    {
+     "w": "zero",
+     "start": 46.917,
+     "end": 47.097
+    },
+    {
+     "w": "bars,",
+     "start": 47.097,
+     "end": 47.457
+    },
+    {
+     "w": "what's",
+     "start": 47.657,
+     "end": 47.797
+    },
+    {
+     "w": "your",
+     "start": 47.797,
+     "end": 47.837
+    },
+    {
+     "w": "first",
+     "start": 47.837,
+     "end": 47.997
+    },
+    {
+     "w": "move?",
+     "start": 47.997,
+     "end": 48.237
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "text": "Remember — the real chaos isn't the jump, it starts the second you ask...",
+   "file": "line16.wav",
+   "start": 48.885,
+   "end": 52.023,
+   "dur": 3.138,
+   "words": [
+    {
+     "w": "Remember",
+     "start": 48.885,
+     "end": 49.165
+    },
+    {
+     "w": "—",
+     "start": 49.165,
+     "end": 49.445
+    },
+    {
+     "w": "the",
+     "start": 49.445,
+     "end": 49.485
+    },
+    {
+     "w": "real",
+     "start": 49.485,
+     "end": 49.645
+    },
+    {
+     "w": "chaos",
+     "start": 49.645,
+     "end": 49.925
+    },
+    {
+     "w": "isn't",
+     "start": 49.925,
+     "end": 50.325
+    },
+    {
+     "w": "the",
+     "start": 50.325,
+     "end": 50.405
+    },
+    {
+     "w": "jump,",
+     "start": 50.405,
+     "end": 50.565
+    },
+    {
+     "w": "it",
+     "start": 50.705,
+     "end": 50.725
+    },
+    {
+     "w": "starts",
+     "start": 50.725,
+     "end": 50.925
+    },
+    {
+     "w": "the",
+     "start": 50.925,
+     "end": 51.145
+    },
+    {
+     "w": "second",
+     "start": 51.145,
+     "end": 51.405
+    },
+    {
+     "w": "you",
+     "start": 51.405,
+     "end": 51.565
+    },
+    {
+     "w": "ask...",
+     "start": 51.565,
+     "end": 51.785
+    }
+   ]
+  }
+ ]
+}

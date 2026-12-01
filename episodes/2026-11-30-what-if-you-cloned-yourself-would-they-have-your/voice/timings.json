@@ -1,0 +1,993 @@
+{
+ "provider": "voicestudio",
+ "voice": "Storyteller US",
+ "rate": "+5%",
+ "total": 52.888,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Your own clone couldn't unlock your phone!",
+   "file": "line01.wav",
+   "start": 0.15,
+   "end": 2.024,
+   "dur": 1.874,
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.15,
+     "end": 0.33
+    },
+    {
+     "w": "own",
+     "start": 0.33,
+     "end": 0.49
+    },
+    {
+     "w": "clone",
+     "start": 0.49,
+     "end": 0.67
+    },
+    {
+     "w": "couldn't",
+     "start": 0.67,
+     "end": 1.07
+    },
+    {
+     "w": "unlock",
+     "start": 1.07,
+     "end": 1.27
+    },
+    {
+     "w": "your",
+     "start": 1.27,
+     "end": 1.53
+    },
+    {
+     "w": "phone!",
+     "start": 1.53,
+     "end": 1.77
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Wait—what?! Even with identical DNA?!",
+   "file": "line02.wav",
+   "start": 2.304,
+   "end": 3.921,
+   "dur": 1.617,
+   "words": [
+    {
+     "w": "Wait—what?!",
+     "start": 2.304,
+     "end": 2.664
+    },
+    {
+     "w": "Even",
+     "start": 2.904,
+     "end": 3.004
+    },
+    {
+     "w": "with",
+     "start": 3.004,
+     "end": 3.124
+    },
+    {
+     "w": "identical",
+     "start": 3.124,
+     "end": 3.424
+    },
+    {
+     "w": "DNA?!",
+     "start": 3.424,
+     "end": 3.704
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Yep! They'd match your hair, your laugh, maybe even fool Face ID...",
+   "file": "line03.wav",
+   "start": 4.321,
+   "end": 7.163,
+   "dur": 2.842,
+   "words": [
+    {
+     "w": "Yep!",
+     "start": 4.321,
+     "end": 4.461
+    },
+    {
+     "w": "They'd",
+     "start": 4.661,
+     "end": 4.801
+    },
+    {
+     "w": "match",
+     "start": 4.801,
+     "end": 4.941
+    },
+    {
+     "w": "your",
+     "start": 4.941,
+     "end": 5.121
+    },
+    {
+     "w": "hair,",
+     "start": 5.121,
+     "end": 5.281
+    },
+    {
+     "w": "your",
+     "start": 5.421,
+     "end": 5.481
+    },
+    {
+     "w": "laugh,",
+     "start": 5.481,
+     "end": 5.721
+    },
+    {
+     "w": "maybe",
+     "start": 6.061,
+     "end": 6.141
+    },
+    {
+     "w": "even",
+     "start": 6.141,
+     "end": 6.441
+    },
+    {
+     "w": "fool",
+     "start": 6.441,
+     "end": 6.681
+    },
+    {
+     "w": "Face",
+     "start": 6.681,
+     "end": 6.881
+    },
+    {
+     "w": "ID...",
+     "start": 6.881,
+     "end": 7.061
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "...yet press one thumb to the glass—ACCESS DENIED!",
+   "file": "line04.wav",
+   "start": 7.343,
+   "end": 9.35,
+   "dur": 2.007,
+   "words": [
+    {
+     "w": "...yet",
+     "start": 7.343,
+     "end": 7.443
+    },
+    {
+     "w": "press",
+     "start": 7.443,
+     "end": 7.583
+    },
+    {
+     "w": "one",
+     "start": 7.583,
+     "end": 7.803
+    },
+    {
+     "w": "thumb",
+     "start": 7.803,
+     "end": 8.003
+    },
+    {
+     "w": "to",
+     "start": 8.003,
+     "end": 8.143
+    },
+    {
+     "w": "the",
+     "start": 8.143,
+     "end": 8.223
+    },
+    {
+     "w": "glass—ACCESS",
+     "start": 8.223,
+     "end": 8.756
+    },
+    {
+     "w": "DENIED!",
+     "start": 8.756,
+     "end": 9.143
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Nature already proved it: identical twins share the same DNA, yet zero pairs share fingerprints.",
+   "file": "line05.wav",
+   "start": 9.77,
+   "end": 14.577,
+   "dur": 4.807,
+   "words": [
+    {
+     "w": "Nature",
+     "start": 9.77,
+     "end": 10.13
+    },
+    {
+     "w": "already",
+     "start": 10.13,
+     "end": 10.45
+    },
+    {
+     "w": "proved",
+     "start": 10.45,
+     "end": 10.77
+    },
+    {
+     "w": "it:",
+     "start": 10.77,
+     "end": 10.95
+    },
+    {
+     "w": "identical",
+     "start": 11.31,
+     "end": 11.53
+    },
+    {
+     "w": "twins",
+     "start": 11.53,
+     "end": 11.69
+    },
+    {
+     "w": "share",
+     "start": 11.69,
+     "end": 12.03
+    },
+    {
+     "w": "the",
+     "start": 12.03,
+     "end": 12.15
+    },
+    {
+     "w": "same",
+     "start": 12.15,
+     "end": 12.35
+    },
+    {
+     "w": "DNA,",
+     "start": 12.35,
+     "end": 12.55
+    },
+    {
+     "w": "yet",
+     "start": 12.55,
+     "end": 12.95
+    },
+    {
+     "w": "zero",
+     "start": 12.95,
+     "end": 13.15
+    },
+    {
+     "w": "pairs",
+     "start": 13.15,
+     "end": 13.41
+    },
+    {
+     "w": "share",
+     "start": 13.41,
+     "end": 13.71
+    },
+    {
+     "w": "fingerprints.",
+     "start": 13.71,
+     "end": 14.03
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Because DNA doesn't draw your prints—it only sets the starting canvas.",
+   "file": "line06.wav",
+   "start": 14.817,
+   "end": 18.4,
+   "dur": 3.583,
+   "words": [
+    {
+     "w": "Because",
+     "start": 14.817,
+     "end": 15.157
+    },
+    {
+     "w": "DNA",
+     "start": 15.157,
+     "end": 15.377
+    },
+    {
+     "w": "doesn't",
+     "start": 15.377,
+     "end": 15.797
+    },
+    {
+     "w": "draw",
+     "start": 15.797,
+     "end": 15.957
+    },
+    {
+     "w": "your",
+     "start": 15.957,
+     "end": 16.097
+    },
+    {
+     "w": "prints—it",
+     "start": 16.097,
+     "end": 16.857
+    },
+    {
+     "w": "only",
+     "start": 16.857,
+     "end": 16.957
+    },
+    {
+     "w": "sets",
+     "start": 16.957,
+     "end": 17.217
+    },
+    {
+     "w": "the",
+     "start": 17.217,
+     "end": 17.397
+    },
+    {
+     "w": "starting",
+     "start": 17.397,
+     "end": 17.637
+    },
+    {
+     "w": "canvas.",
+     "start": 17.637,
+     "end": 17.917
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "Around week ten in the womb, tiny cushions called volar pads swell on each fingertip.",
+   "file": "line07.wav",
+   "start": 18.72,
+   "end": 22.772,
+   "dur": 4.053,
+   "words": [
+    {
+     "w": "Around",
+     "start": 18.72,
+     "end": 19.0
+    },
+    {
+     "w": "week",
+     "start": 19.0,
+     "end": 19.22
+    },
+    {
+     "w": "ten",
+     "start": 19.22,
+     "end": 19.48
+    },
+    {
+     "w": "in",
+     "start": 19.48,
+     "end": 19.58
+    },
+    {
+     "w": "the",
+     "start": 19.58,
+     "end": 19.66
+    },
+    {
+     "w": "womb,",
+     "start": 19.66,
+     "end": 19.84
+    },
+    {
+     "w": "tiny",
+     "start": 20.04,
+     "end": 20.18
+    },
+    {
+     "w": "cushions",
+     "start": 20.18,
+     "end": 20.64
+    },
+    {
+     "w": "called",
+     "start": 20.64,
+     "end": 20.88
+    },
+    {
+     "w": "volar",
+     "start": 20.88,
+     "end": 21.2
+    },
+    {
+     "w": "pads",
+     "start": 21.2,
+     "end": 21.44
+    },
+    {
+     "w": "swell",
+     "start": 21.44,
+     "end": 21.84
+    },
+    {
+     "w": "on",
+     "start": 21.84,
+     "end": 22.12
+    },
+    {
+     "w": "each",
+     "start": 22.12,
+     "end": 22.22
+    },
+    {
+     "w": "fingertip.",
+     "start": 22.22,
+     "end": 22.74
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Then, a 2023 study cracked the secret...",
+   "file": "line08.wav",
+   "start": 22.992,
+   "end": 25.41,
+   "dur": 2.417,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 22.992,
+     "end": 23.252
+    },
+    {
+     "w": "a",
+     "start": 23.472,
+     "end": 23.492
+    },
+    {
+     "w": "2023",
+     "start": 23.492,
+     "end": 24.172
+    },
+    {
+     "w": "study",
+     "start": 24.172,
+     "end": 24.552
+    },
+    {
+     "w": "cracked",
+     "start": 24.552,
+     "end": 24.852
+    },
+    {
+     "w": "the",
+     "start": 24.852,
+     "end": 25.072
+    },
+    {
+     "w": "secret...",
+     "start": 25.072,
+     "end": 25.212
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Three chemical signals race across the skin in mathematical Turing waves—like ripples colliding in a pond!",
+   "file": "line09.wav",
+   "start": 25.85,
+   "end": 30.938,
+   "dur": 5.089,
+   "words": [
+    {
+     "w": "Three",
+     "start": 25.85,
+     "end": 26.05
+    },
+    {
+     "w": "chemical",
+     "start": 26.05,
+     "end": 26.27
+    },
+    {
+     "w": "signals",
+     "start": 26.27,
+     "end": 26.67
+    },
+    {
+     "w": "race",
+     "start": 26.67,
+     "end": 26.95
+    },
+    {
+     "w": "across",
+     "start": 26.95,
+     "end": 27.27
+    },
+    {
+     "w": "the",
+     "start": 27.27,
+     "end": 27.45
+    },
+    {
+     "w": "skin",
+     "start": 27.45,
+     "end": 27.65
+    },
+    {
+     "w": "in",
+     "start": 27.65,
+     "end": 27.77
+    },
+    {
+     "w": "mathematical",
+     "start": 27.77,
+     "end": 28.09
+    },
+    {
+     "w": "Turing",
+     "start": 28.09,
+     "end": 28.51
+    },
+    {
+     "w": "waves—like",
+     "start": 28.51,
+     "end": 29.41
+    },
+    {
+     "w": "ripples",
+     "start": 29.41,
+     "end": 29.71
+    },
+    {
+     "w": "colliding",
+     "start": 29.71,
+     "end": 30.11
+    },
+    {
+     "w": "in",
+     "start": 30.11,
+     "end": 30.29
+    },
+    {
+     "w": "a",
+     "start": 30.29,
+     "end": 30.35
+    },
+    {
+     "w": "pond!",
+     "start": 30.35,
+     "end": 30.55
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "Where those waves collide, your unique ridges take shape.",
+   "file": "line10.wav",
+   "start": 31.158,
+   "end": 33.588,
+   "dur": 2.43,
+   "words": [
+    {
+     "w": "Where",
+     "start": 31.158,
+     "end": 31.238
+    },
+    {
+     "w": "those",
+     "start": 31.238,
+     "end": 31.378
+    },
+    {
+     "w": "waves",
+     "start": 31.378,
+     "end": 31.618
+    },
+    {
+     "w": "collide,",
+     "start": 31.618,
+     "end": 31.978
+    },
+    {
+     "w": "your",
+     "start": 32.258,
+     "end": 32.298
+    },
+    {
+     "w": "unique",
+     "start": 32.298,
+     "end": 32.558
+    },
+    {
+     "w": "ridges",
+     "start": 32.558,
+     "end": 32.958
+    },
+    {
+     "w": "take",
+     "start": 32.958,
+     "end": 33.158
+    },
+    {
+     "w": "shape.",
+     "start": 33.158,
+     "end": 33.378
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Now add chaos: your clone feels different blood pressure, amniotic currents, and tiny kicks against the womb wall.",
+   "file": "line11.wav",
+   "start": 33.928,
+   "end": 39.266,
+   "dur": 5.338,
+   "words": [
+    {
+     "w": "Now",
+     "start": 33.928,
+     "end": 34.228
+    },
+    {
+     "w": "add",
+     "start": 34.228,
+     "end": 34.408
+    },
+    {
+     "w": "chaos:",
+     "start": 34.408,
+     "end": 34.748
+    },
+    {
+     "w": "your",
+     "start": 35.048,
+     "end": 35.088
+    },
+    {
+     "w": "clone",
+     "start": 35.088,
+     "end": 35.308
+    },
+    {
+     "w": "feels",
+     "start": 35.308,
+     "end": 35.588
+    },
+    {
+     "w": "different",
+     "start": 35.588,
+     "end": 35.828
+    },
+    {
+     "w": "blood",
+     "start": 35.828,
+     "end": 36.128
+    },
+    {
+     "w": "pressure,",
+     "start": 36.128,
+     "end": 36.428
+    },
+    {
+     "w": "amniotic",
+     "start": 36.728,
+     "end": 37.048
+    },
+    {
+     "w": "currents,",
+     "start": 37.048,
+     "end": 37.348
+    },
+    {
+     "w": "and",
+     "start": 37.688,
+     "end": 37.728
+    },
+    {
+     "w": "tiny",
+     "start": 37.728,
+     "end": 37.928
+    },
+    {
+     "w": "kicks",
+     "start": 37.928,
+     "end": 38.228
+    },
+    {
+     "w": "against",
+     "start": 38.228,
+     "end": 38.508
+    },
+    {
+     "w": "the",
+     "start": 38.508,
+     "end": 38.688
+    },
+    {
+     "w": "womb",
+     "start": 38.688,
+     "end": 38.828
+    },
+    {
+     "w": "wall.",
+     "start": 38.828,
+     "end": 39.088
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "Bro really got new fingerprints just for bumping left instead of right!",
+   "file": "line12.wav",
+   "start": 39.486,
+   "end": 42.442,
+   "dur": 2.955,
+   "words": [
+    {
+     "w": "Bro",
+     "start": 39.486,
+     "end": 39.646
+    },
+    {
+     "w": "really",
+     "start": 39.646,
+     "end": 39.846
+    },
+    {
+     "w": "got",
+     "start": 39.846,
+     "end": 40.086
+    },
+    {
+     "w": "new",
+     "start": 40.086,
+     "end": 40.226
+    },
+    {
+     "w": "fingerprints",
+     "start": 40.226,
+     "end": 40.666
+    },
+    {
+     "w": "just",
+     "start": 40.666,
+     "end": 40.986
+    },
+    {
+     "w": "for",
+     "start": 40.986,
+     "end": 41.166
+    },
+    {
+     "w": "bumping",
+     "start": 41.166,
+     "end": 41.486
+    },
+    {
+     "w": "left",
+     "start": 41.486,
+     "end": 41.666
+    },
+    {
+     "w": "instead",
+     "start": 41.666,
+     "end": 41.966
+    },
+    {
+     "w": "of",
+     "start": 41.966,
+     "end": 42.106
+    },
+    {
+     "w": "right!",
+     "start": 42.106,
+     "end": 42.306
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "By week twenty-four, the pattern locks for life—and bonus twist, even their irises wouldn't match yours!",
+   "file": "line13.wav",
+   "start": 42.822,
+   "end": 47.732,
+   "dur": 4.911,
+   "words": [
+    {
+     "w": "By",
+     "start": 42.822,
+     "end": 43.102
+    },
+    {
+     "w": "week",
+     "start": 43.102,
+     "end": 43.262
+    },
+    {
+     "w": "twenty-four,",
+     "start": 43.262,
+     "end": 43.702
+    },
+    {
+     "w": "the",
+     "start": 43.962,
+     "end": 44.002
+    },
+    {
+     "w": "pattern",
+     "start": 44.002,
+     "end": 44.222
+    },
+    {
+     "w": "locks",
+     "start": 44.222,
+     "end": 44.442
+    },
+    {
+     "w": "for",
+     "start": 44.442,
+     "end": 44.682
+    },
+    {
+     "w": "life—and",
+     "start": 44.682,
+     "end": 45.222
+    },
+    {
+     "w": "bonus",
+     "start": 45.222,
+     "end": 45.462
+    },
+    {
+     "w": "twist,",
+     "start": 45.462,
+     "end": 45.742
+    },
+    {
+     "w": "even",
+     "start": 45.742,
+     "end": 46.122
+    },
+    {
+     "w": "their",
+     "start": 46.122,
+     "end": 46.282
+    },
+    {
+     "w": "irises",
+     "start": 46.282,
+     "end": 46.622
+    },
+    {
+     "w": "wouldn't",
+     "start": 46.622,
+     "end": 46.982
+    },
+    {
+     "w": "match",
+     "start": 46.982,
+     "end": 47.122
+    },
+    {
+     "w": "yours!",
+     "start": 47.122,
+     "end": 47.402
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "So tell me—what's the first chore you'd hand off to your clone?",
+   "file": "line14.wav",
+   "start": 48.092,
+   "end": 50.815,
+   "dur": 2.722,
+   "words": [
+    {
+     "w": "So",
+     "start": 48.092,
+     "end": 48.272
+    },
+    {
+     "w": "tell",
+     "start": 48.272,
+     "end": 48.452
+    },
+    {
+     "w": "me—what's",
+     "start": 48.452,
+     "end": 48.872
+    },
+    {
+     "w": "the",
+     "start": 48.872,
+     "end": 48.952
+    },
+    {
+     "w": "first",
+     "start": 48.952,
+     "end": 49.152
+    },
+    {
+     "w": "chore",
+     "start": 49.152,
+     "end": 49.432
+    },
+    {
+     "w": "you'd",
+     "start": 49.432,
+     "end": 49.692
+    },
+    {
+     "w": "hand",
+     "start": 49.692,
+     "end": 49.832
+    },
+    {
+     "w": "off",
+     "start": 49.832,
+     "end": 50.012
+    },
+    {
+     "w": "to",
+     "start": 50.012,
+     "end": 50.172
+    },
+    {
+     "w": "your",
+     "start": 50.172,
+     "end": 50.272
+    },
+    {
+     "w": "clone?",
+     "start": 50.272,
+     "end": 50.472
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "Drop it below—just remember...",
+   "file": "line15.wav",
+   "start": 51.055,
+   "end": 52.578,
+   "dur": 1.523,
+   "words": [
+    {
+     "w": "Drop",
+     "start": 51.055,
+     "end": 51.255
+    },
+    {
+     "w": "it",
+     "start": 51.255,
+     "end": 51.415
+    },
+    {
+     "w": "below—just",
+     "start": 51.415,
+     "end": 52.095
+    },
+    {
+     "w": "remember...",
+     "start": 52.095,
+     "end": 52.355
+    }
+   ]
+  }
+ ]
+}

@@ -1,2 +1,0 @@
-QA: 1 issues found:
-- Scene 8 (s08_trucks_wait) @59.5s: caption 'SUPERMARKET' breaches safe zone (58.12510362033157, 1288.297330833849, 588.1251036203316, 1356.297330833849)

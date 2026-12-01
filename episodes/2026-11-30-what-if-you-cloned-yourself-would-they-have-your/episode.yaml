@@ -1,0 +1,117 @@
+# Channel 2 — Short-Form Episode Spec (9:16 1080x1920, 30 fps, Seamless Loop)
+title: "What If You Cloned Yourself — Would They Have Your Fingerprints?"
+format: short
+loop: true
+push: 0.0
+
+voice:
+  provider: voicestudio
+  name: "Storyteller US"
+  instruct: ""
+  speed: 1.05
+  lead: 0.15
+  tail: 0.15
+  gap: 0.10
+
+music:
+  mood: playful
+  db: -9.0
+  duck_db: -6.5
+  sfx_db: 4.0
+
+captions:
+  max_words: 2
+  size: 62
+  color: paper
+  hi: amber
+  stroke: ink
+  stroke_w: 7
+  y_vertical: 0.69
+  upper: true
+  linger: 0.14
+  anim: true
+
+lines:
+  - {text: "Your own [clone] couldn't unlock your [phone]!", speed: 1.08, gap: 0.18}
+  - {text: "Wait—[what?!] Even with identical [DNA?!]", speed: 1.10, gap: 0.30}
+  - {text: "Yep! They'd match your hair, your laugh, maybe even fool [Face ID]...", speed: 1.05, gap: 0.08}
+  - {text: "...yet press one thumb to the glass—[*ACCESS DENIED!]", speed: 1.02, gap: 0.32}
+  - {text: "Nature already proved it: identical twins share the same DNA, yet [zero] pairs share fingerprints.", speed: 1.05, gap: 0.14}
+  - {text: "Because DNA doesn't draw your prints—it only sets the [starting canvas].", speed: 1.00, gap: 0.22}
+  - {text: "Around week ten in the womb, tiny cushions called [volar pads] swell on each fingertip.", speed: 1.04, gap: 0.12}
+  - {text: "Then, a [2023 study] cracked the secret...", speed: 0.98, gap: 0.34}
+  - {text: "Three chemical signals race across the skin in mathematical [*Turing waves]—like ripples colliding in a pond!", speed: 1.06, gap: 0.12}
+  - {text: "Where those waves collide, your unique [ridges] take shape.", speed: 1.00, gap: 0.24}
+  - {text: "Now add [chaos]: your clone feels different blood pressure, amniotic currents, and tiny kicks against the womb wall.", speed: 1.08, gap: 0.12}
+  - {text: "Bro really got new fingerprints just for [bumping left] instead of right!", speed: 1.06, gap: 0.28}
+  - {text: "By week twenty-four, the pattern locks for life—and bonus twist, even their [*irises] wouldn't match yours!", speed: 1.04, gap: 0.26}
+  - {text: "So tell me—what's the first chore you'd hand off to your [clone]?", speed: 1.03, gap: 0.14}
+  - {text: "Drop it below—just remember...", speed: 1.05, gap: 0.06}
+
+scenes:
+  - name: s01_hook
+    lines: [1, 2]
+    music_mood: playful
+    bg: {kind: blender, shot: s01_hook, clock: shot, fps: 15}
+    sounds:
+      - {at: "1",       name: pop,    gain: -9.5, pan: -0.25}
+      - {at: "1:phone", name: click,  gain: -9.0, pan:  0.10}
+      - {at: "2",       name: comedy, gain: -8.5, pan: -0.30}
+      - {at: "2:DNA",   name: pop,    gain: -10.5, pan: 0.00}
+
+  - name: s02_clone_denied
+    lines: [3, 4]
+    music_mood: tension
+    bg: {kind: blender, shot: s02_clone_denied, clock: shot, fps: 15}
+    sounds:
+      - {at: "3",        name: paper,  gain: -8.5,  pan:  0.45}
+      - {at: "3:Face",   name: click,  gain: -9.5,  pan:  0.20}
+      - {at: "4:thumb",      name: tick,   gain: -10.5, pan:  0.00}
+      - {at: "4:glass+0.22", name: impact, gain: -8.0,  pan:  0.00}
+      - {at: "4:DENIED",     name: click,  gain: -9.0,  pan:  0.00}
+
+  - name: s03_twin_dna
+    lines: [5, 6, 7]
+    music_mood: mystery
+    bg: {kind: blender, shot: s03_twin_dna, clock: shot, fps: 15}
+    sounds:
+      - {at: "5",        name: whoosh, gain: -10.0, pan:  0.30}
+      - {at: "5:zero",   name: pop,    gain: -9.5,  pan: -0.20}
+      - {at: "6",        name: reveal, gain: -9.0,  pan: -0.35}
+      - {at: "6:canvas", name: paper,  gain: -10.0, pan:  0.15}
+      - {at: "7:volar",  name: pop,    gain: -8.5,  pan:  0.25}
+
+  - name: s04_turing_waves
+    lines: [8, 9, 10]
+    music_mood: wonder
+    bg: {kind: blender, shot: s04_turing_waves, clock: shot, fps: 15}
+    sounds:
+      - {at: "8",         name: riser,  gain: -9.5,  pan:  0.00}
+      - {at: "9",         name: reveal, gain: -9.0,  pan:  0.00}
+      - {at: "9:Turing",  name: whoosh, gain: -9.5,  pan:  0.35}
+      - {at: "10:ridges", name: click,  gain: -8.5,  pan:  0.00}
+      - {at: "10:shape",  name: paper,  gain: -10.0, pan: -0.20}
+
+  - name: s05_womb_chaos
+    lines: [11, 12]
+    music_mood: playful
+    bg: {kind: blender, shot: s05_womb_chaos, clock: shot, fps: 15}
+    sounds:
+      - {at: "11",          name: transition, gain: -10.0, pan:  0.40}
+      - {at: "11:pressure", name: tick,       gain: -10.5, pan: -0.30}
+      - {at: "11:kicks",    name: impact,     gain: -9.0,  pan:  0.35}
+      - {at: "12",          name: comedy,     gain: -8.5,  pan: -0.15}
+      - {at: "12:bumping",  name: pop,        gain: -9.5,  pan:  0.25}
+
+  - name: s06_loop_return
+    lines: [13, 14, 15]
+    music_mood: wonder
+    loop: true
+    bg: {kind: blender, shot: s06_loop_return, clock: shot, fps: 15}
+    sounds:
+      - {at: "13",        name: transition, gain: -9.5,  pan: -0.35}
+      - {at: "13:locks",  name: click,      gain: -8.5,  pan:  0.00}
+      - {at: "13:irises", name: reveal,     gain: -8.5,  pan:  0.30}
+      - {at: "13:match",  name: pop,        gain: -9.5,  pan: -0.25}
+      - {at: "14",        name: paper,      gain: -10.0, pan:  0.00}
+      - {at: "15",        name: whoosh,     gain: -10.5, pan:  0.00}

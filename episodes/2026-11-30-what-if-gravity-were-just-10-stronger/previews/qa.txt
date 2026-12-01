@@ -1,0 +1,17 @@
+Three.js Engine OK · 16 stills · Universal Safe Zone verified (x 6-84%, y 13-75%).
+Character Visibility QA:
+  OK shot s01_hook [char_narrator]: OK
+  OK shot s02_weight [char_narrator]: OK
+  OK shot s03_ear_pop [char_narrator]: OK
+  OK shot s04_heavy_sky [char_narrator]: OK
+  OK shot s05_redwoods [char_narrator]: OK
+  AUTO-FRAMED shot s06_redwood_shrink: fixed 'char_narrator out of X frame (ndc_x=-0.83)' -> OK
+  AUTO-FRAMED shot s07_rockets: fixed 'char_narrator out of X frame (ndc_x=-1.11)' -> OK
+  OK shot s08_microwave [char_narrator]: OK
+  OK shot s09_loop [char_narrator]: OK
+  SCALE prop_redwood_tall: prop h 3.20 -> 9.00 m (real-world 'redwood' scale vs 1.7 m human)
+  SCALE prop_redwood_stubby: prop h 2.45 -> 9.00 m (real-world 'redwood' scale vs 1.7 m human)
+  SCALE prop_rocket_1g: prop h 3.10 -> 7.00 m (real-world 'rocket' scale vs 1.7 m human)
+  SCALE prop_rocket_11g: prop h 3.20 -> 7.00 m (real-world 'rocket' scale vs 1.7 m human)
+  SCALE prop_rocket_11g_bg: prop h 3.20 -> 7.00 m (real-world 'rocket' scale vs 1.7 m human)
+  MASK all shots: characters visible

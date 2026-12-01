@@ -1,0 +1,142 @@
+# Channel 2 — Short-Form Episode Spec (9:16 1080x1920, 30 fps, Seamless Loop)
+title: "What If Gravity Were Just 10% Stronger?"
+format: short
+loop: true
+push: 0.0
+
+voice:
+  provider: voicestudio
+  name: "Storyteller US"
+  engine_id: omnivoice     # one steady narrator voice (VoxCPM2 drifted between voices)
+  instruct: ""
+  fallback_provider: edge
+  fallback_name: en-US-BrianNeural
+  secondary_voice: ""
+  speed: 0.96
+  rate: "+0%"
+  pitch: "+0Hz"
+  lead: 0.12
+  tail: 0.08
+  gap: 0.28
+  chunk_pause: 0.24
+
+captions:
+  max_words: 2
+  size: 62
+  color: paper
+  hi: amber
+  stroke: ink
+  stroke_w: 7
+  y_vertical: 0.69
+  upper: true
+  linger: 0.14
+  anim: true
+
+music:
+  mood: playful
+  db: -4.5
+  duck_db: -4.0
+  sfx_db: 9.0
+
+lines:
+  - {text: "[curious, playful, light smile] Ten percent stronger gravity... sounds harmless. Right?", speed: 1.00, gap: 0.28}
+  - {text: "[dry, matter-of-fact] You wouldn't get crushed. | You'd just be wearing a fifteen-pound backpack... that never comes off.", speed: 0.96, gap: 0.27}
+  - {text: "[teasing, warm] Your heart pumps harder, just to feed your brain. | Congrats. Earth just booked you permanent leg day.", speed: 1.03, gap: 0.35}
+  - {text: "[surprised, quicker, higher] Wait... | feel that pop in your ears?", speed: 1.06, gap: 0.29}
+  - {text: "[explaining, steady, clear] Gravity drags the whole sky down. | Sea-level air gets ten percent denser... like standing a meter underwater. | On dry land.", speed: 0.97, gap: 0.39}
+  - {text: "[awe, slower, softer] Now look up the ridge. | Even giant redwoods get humbled.", speed: 0.90, gap: 0.28}
+  - {text: "[calm wonder] They already max out near one hundred thirty meters... fighting gravity just to sip water.", speed: 0.94, gap: 0.32}
+  - {text: "[building, then deadpan] Add ten percent more pull, and the tallest forests shrink by over ten meters. | Shorter. Thicker. | Weirdly stubby.", speed: 0.98, gap: 0.39}
+  - {text: "[casual, then suspenseful, lower] Manageable, right? ... Until you try to leave the planet.", speed: 0.92, gap: 0.35}
+  - {text: "[serious, leaned in] Rockets already live on a knife-edge. | Nearly ninety percent fuel. | Barely three percent cargo.", speed: 0.97, gap: 0.28}
+  - {text: "[faster, exasperated] And rocket math is exponential. | You burn extra fuel... just to lift the extra fuel!", speed: 1.05, gap: 0.32}
+  - {text: "[deadpan, slow punchline] Ten percent more gravity cuts that cargo nearly in half. | You'd burn a skyscraper of fuel... | to launch a glorified microwave.", speed: 0.90, gap: 0.39}
+  - {text: "[warm, inviting question] So which bugs you more? | Permanent leg day... or being grounded on Earth? | Because on paper...", speed: 0.97, gap: 0.07}
+
+scenes:
+  - name: hook
+    lines: [1]
+    music_mood: playful
+    bg: {kind: blender, shot: s01_hook, clock: shot, fps: 15}
+    sounds:
+      - {at: "1", name: pop, gain: -9.5, pan: 0.0}
+      - {at: "1:harmless", name: paper, gain: -10.5, pan: 0.25}
+
+  - name: weight_leg_day
+    lines: [2, 3]
+    music_mood: playful
+    bg: {kind: blender, shot: s02_weight, clock: shot, fps: 15}
+    sounds:
+      - {at: "2:fifteen", name: impact, gain: -8.5, pan: -0.10}
+      - {at: "2:backpack", name: paper, gain: -11.0, pan: 0.30}
+      - {at: "3:heart", name: tick, gain: -10.0, pan: -0.25, repeat: 3, every: 0.32}
+      - {at: "3:leg", name: comedy, gain: -9.5, pan: 0.15}
+
+  - name: ear_pop
+    lines: [4]
+    music_mood: wonder
+    bg: {kind: blender, shot: s03_ear_pop, clock: shot, fps: 15}
+    sounds:
+      - {at: "4:pop", name: pop, gain: -8.0, pan: -0.15}
+      - {at: "4:ears", name: click, gain: -11.0, pan: 0.20}
+
+  - name: heavy_sky
+    lines: [5]
+    music_mood: wonder
+    bg: {kind: blender, shot: s04_heavy_sky, clock: shot, fps: 15}
+    sounds:
+      - {at: "5:drags", name: whoosh, gain: -9.5, pan: 0.0}
+      - {at: "5:denser", name: paper, gain: -10.5, pan: 0.25}
+      - {at: "5:underwater", name: reveal, gain: -10.0, pan: -0.20}
+
+  - name: giant_redwoods
+    lines: [6, 7]
+    music_mood: wonder
+    bg: {kind: blender, shot: s05_redwoods, clock: shot, fps: 15}
+    sounds:
+      - {at: "5$-0.05", name: whoosh, gain: -7.5, pan: 0.35}
+      - {at: "6:redwoods", name: paper, gain: -10.5, pan: 0.20}
+      - {at: "7:thirty", name: click, gain: -10.0, pan: 0.30}
+
+  - name: redwood_shrink
+    lines: [8]
+    music_mood: wonder
+    bg: {kind: blender, shot: s06_redwood_shrink, clock: shot, fps: 15}
+    sounds:
+      - {at: "8:shrink", name: impact, gain: -9.0, pan: 0.20}
+      - {at: "8:stubby", name: pop, gain: -9.5, pan: 0.25}
+      - {at: "8:shorter", name: paper, gain: -11.0, pan: -0.15}
+
+  - name: rocket_math
+    lines: [9, 10, 11]
+    music_mood: tension
+    bg: {kind: blender, shot: s07_rockets, clock: shot, fps: 15}
+    sounds:
+      - {at: "9", name: riser, gain: -9.5, pan: 0.0}
+      - {at: "9:until-0.05", name: whoosh, gain: -7.5, pan: -0.30}
+      - {at: "9:leave", name: whoosh, gain: -9.5, pan: 0.40}
+      - {at: "10:ninety", name: click, gain: -9.5, pan: 0.25}
+      - {at: "10:three", name: click, gain: -10.0, pan: -0.20}
+      - {at: "11:exponential", name: reveal, gain: -8.5, pan: 0.15}
+      - {at: "11:extra", name: tension, gain: -10.0, pan: 0.0}
+
+  - name: microwave_punchline
+    lines: [12]
+    music_mood: tension
+    bg: {kind: blender, shot: s08_microwave, clock: shot, fps: 15}
+    sounds:
+      - {at: "12:half", name: impact, gain: -8.5, pan: 0.20}
+      - {at: "12:skyscraper", name: paper, gain: -10.5, pan: 0.30}
+      - {at: "12:microwave", name: pop, gain: -8.5, pan: 0.35}
+      - {at: "12:microwave+0.22", name: comedy, gain: -9.0, pan: 0.15}
+
+  - name: dilemma_loop
+    lines: [13]
+    loop: true
+    music_mood: playful
+    bg: {kind: blender, shot: s09_loop, clock: shot, fps: 15}
+    sounds:
+      - {at: "12$-0.05", name: whoosh, gain: -8.0, pan: 0.30}
+      - {at: "13", name: transition, gain: -10.0, pan: -0.35}
+      - {at: "13:grounded", name: paper, gain: -11.0, pan: 0.15}
+      - {at: "13:paper", name: click, gain: -11.5, pan: 0.0}

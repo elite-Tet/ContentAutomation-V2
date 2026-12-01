@@ -1,0 +1,144 @@
+# Channel 2 — Short-Form Episode Spec (9:16 1080x1920, 30 fps, Seamless Loop)
+title: "What If All Friction Disappeared for 10 Seconds?"
+format: short
+loop: true
+push: 0.0
+world: world.yaml
+
+# Single locked narrator voice from brand/channel.yaml (fixes unlocked voice-design drift across lines)
+voice:
+  provider: voicestudio
+  name: "Storyteller US"
+  instruct: ""
+  speed: 1.05
+  seed: 42
+  lead: 0.15
+  tail: 0.15
+  gap: 0.10
+
+# Minimal 2-word punchy captions inside Universal Vertical Safe Zone (y: 0.69)
+captions:
+  max_words: 2
+  size: 62
+  color: paper
+  hi: amber
+  stroke: ink
+  stroke_w: 7
+  y_vertical: 0.69
+  upper: true
+  linger: 0.14
+  anim: true
+
+# Audible stereo music bed with dynamic mood shifts & crisp stereo SFX
+music:
+  mood: playful
+  db: -9.0
+  duck_db: -6.5
+  sfx_db: 4.0
+  shuffle: true
+  seed: 29
+
+lines:
+  - {text: "Think losing friction for ten seconds just means slipping like you're on ice?", gap: 0.18}
+  - {text: "Wait—no! Ice still has grip. Zero friction is way weirder.", gap: 0.26}
+  - {text: "Second one: you step forward—your feet shoot out, and your coffee slides straight through your fingers.", gap: 0.16}
+  - {text: "Second two—your shoelaces untie themselves, and your woven shirt starts unraveling into loose thread!", gap: 0.14}
+  - {text: "Fabric isn't glued—it's twisted fibers locked by friction. Bro really thought a belt would save him.", gap: 0.24}
+  - {text: "Second four: a car at sixty slams the brakes—zero grip. In ten seconds, it glides nearly three football fields like a curling stone!", gap: 0.22}
+  - {text: "Wait—look up at the steel bolts holding bridges and towers together!", gap: 0.18}
+  - {text: "Tight bolts act like coiled springs—only thread friction stops them from spinning right back out.", gap: 0.26}
+  - {text: "Second seven: bolts spin loose... and miles underground, Earth's locked tectonic faults finally let go.", gap: 0.20}
+  - {text: "Grinding rock holding back centuries of earthquake strain suddenly slips—all at once!", gap: 0.36}
+  - {text: "Then—second ten. Friction snaps back on.", gap: 0.28}
+  - {text: "Every gliding car and skidding person slams into instant traction in a screech of smoke and sparks!", gap: 0.22}
+  - {text: "Quick—where are you right now: bed, stairs, or driving? Because if you still...", gap: 0.06}
+
+scenes:
+  - name: hook_street
+    lines: [1, 2]
+    music_mood: playful
+    bg: {kind: blender, shot: s01_hook, clock: shot, fps: 15}
+    sounds:
+      - {at: "1:friction", name: paper, gain: -10.5, pan: -0.20}
+      - {at: "1:ice", name: pop, gain: -10.0, pan: 0.15}
+      - {at: "2:wait", name: click, gain: -9.5, pan: -0.10}
+      - {at: "2:zero", name: reveal, gain: -9.5, pan: 0.25}
+
+  - name: second1_drop
+    lines: [3]
+    music_mood: playful
+    bg: {kind: blender, shot: s02_drop, clock: shot, fps: 15}
+    sounds:
+      - {at: "3:second", name: tick, gain: -10.0, pan: -0.35}
+      - {at: "3:feet", name: whoosh, gain: -9.0, pan: -0.45}
+      - {at: "3:feet+0.12", name: comedy, gain: -9.5, pan: 0.0}
+      - {at: "3:coffee", name: whoosh, gain: -10.0, pan: 0.40}
+      - {at: "3:fingers", name: pop, gain: -11.0, pan: 0.50}
+
+  - name: second2_unravel
+    lines: [4, 5]
+    music_mood: mystery
+    bg: {kind: blender, shot: s03_unravel, clock: shot, fps: 15}
+    sounds:
+      - {at: "4:second", name: tick, gain: -10.5, pan: -0.35}
+      - {at: "4:shoelaces", name: paper, gain: -10.0, pan: -0.25}
+      - {at: "4:unraveling", name: click, gain: -9.5, pan: 0.20}
+      - {at: "5:fabric", name: paper, gain: -9.5, pan: 0.35}
+      - {at: "5:locked", name: pop, gain: -10.0, pan: 0.35}
+      - {at: "5:bro", name: comedy, gain: -11.5, pan: -0.15}
+
+  - name: second4_curling
+    lines: [6]
+    music_mood: tension
+    bg: {kind: blender, shot: s04_curling, clock: shot, fps: 15}
+    sounds:
+      - {at: "6:second", name: tick, gain: -10.0, pan: -0.40}
+      - {at: "6:brakes", name: click, gain: -9.0, pan: -0.50}
+      - {at: "6:grip", name: whoosh, gain: -8.5, pan: -0.25}
+      - {at: "6:glides", name: tension, gain: -10.5, pan: 0.10}
+      - {at: "6:curling", name: whoosh, gain: -9.0, pan: 0.55}
+
+  - name: upward_bolts
+    lines: [7, 8]
+    music_mood: tension
+    bg: {kind: blender, shot: s05_bolts, clock: shot, fps: 15}
+    sounds:
+      - {at: "7:up", name: riser, gain: -9.5, pan: 0.0}
+      - {at: "7:steel", name: paper, gain: -10.0, pan: 0.25}
+      - {at: "8:tight", name: click, gain: -9.5, pan: 0.15}
+      - {at: "8:thread", name: pop, gain: -9.5, pan: -0.15}
+      - {at: "8:spinning", name: click, gain: -8.5, pan: 0.30, repeat: 3, every: 0.14}
+      - {at: "8:out", name: reveal, gain: -9.5, pan: 0.0}
+
+  - name: second7_fault
+    lines: [9, 10]
+    music_mood: dramatic
+    bg: {kind: blender, shot: s06_fault, clock: shot, fps: 15}
+    sounds:
+      - {at: "9:second", name: tick, gain: -10.0, pan: -0.35}
+      - {at: "9:underground", name: whoosh, gain: -9.0, pan: 0.0}
+      - {at: "9:locked", name: tension, gain: -9.5, pan: -0.20}
+      - {at: "10:grinding", name: tension, gain: -9.0, pan: 0.20}
+      - {at: "10:slips", name: impact, gain: -8.0, pan: 0.0}
+      - {at: "10:once", name: impact, gain: -8.5, pan: 0.25}
+
+  - name: second10_snapback
+    lines: [11, 12]
+    music_mood: wonder
+    bg: {kind: blender, shot: s07_snapback, clock: shot, fps: 15}
+    sounds:
+      - {at: "11:ten", name: tick, gain: -9.5, pan: 0.0}
+      - {at: "11:snaps", name: impact, gain: -8.0, pan: 0.15}
+      - {at: "12:slams", name: impact, gain: -8.5, pan: 0.30}
+      - {at: "12:screech", name: whoosh, gain: -8.5, pan: 0.45}
+      - {at: "12:sparks", name: pop, gain: -9.0, pan: 0.25, repeat: 3, every: 0.15}
+
+  - name: cta_loop
+    lines: [13]
+    music_mood: playful
+    auto_sfx: false
+    loop: true
+    bg: {kind: blender, shot: s08_loop, clock: shot, fps: 15}
+    sounds:
+      - {at: "13:quick", name: transition, gain: -10.5, pan: -0.20}
+      - {at: "13:driving", name: paper, gain: -11.0, pan: 0.15}
