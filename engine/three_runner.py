@@ -53,10 +53,26 @@ def _resolve_ref(ref, timings: dict, fallback: float) -> float:
 
 def _map_set(world: dict) -> str:
     stations = world.get("stations") or []
-    raw = str((stations[0].get("set") if stations else None) or world.get("set") or "street").lower()
+    return _map_set_kind((stations[0].get("set") if stations else None) or world.get("set") or "street")
+
+
+def _map_stations(world: dict) -> list[dict]:
+    """world.yaml `stations:` -> [{id, set}] so one video can visit several locations (shots pick by `station:`)."""
+    out = []
+    for i, st in enumerate(world.get("stations") or []):
+        out.append({"id": str(st.get("id") or f"station_{i}"), "set": _map_set_kind(st.get("set") or "street")})
+    return out
+
+
+def _map_set_kind(raw) -> str:
+    raw = str(raw or "street").lower()
+    if any(k in raw for k in ("launch", "rocket", "spaceport", "pad")):
+        return "launchpad"
+    if any(k in raw for k in ("forest", "redwood", "woods", "ridge")):
+        return "forest"
     if any(k in raw for k in ("street", "city", "urban", "road", "plaza")):
         return "street"
-    if any(k in raw for k in ("park", "hill", "forest", "field", "outdoor")):
+    if any(k in raw for k in ("park", "hill", "field", "outdoor")):
         return "park"
     if any(k in raw for k in ("cosmos", "space", "orbit", "planet")):
         return "cosmos"
@@ -336,6 +352,23 @@ def _auto_frame_shot(
     shot["camTo"] = [round(cx + math.sin(ang) * d_to * 0.85, 2), round(look_y + dy_cam * 0.85, 2), round(cz + math.cos(ang) * d_to, 2)]
     shot["lookFrom"] = [round(cx, 2), round(look_y, 2), round(cz, 2)]
     shot["lookTo"] = [round(cx, 2), round(look_y, 2), round(cz, 2)]
+
+
+def _lock_loop_seam(manifest: dict) -> None:
+    """Seamless Shorts loop: the last shot must END on exactly the first shot's START camera (pos, aim, lens),
+    otherwise the final push-in makes the last frame visibly jump back to frame 0 (seam MAD >> 3)."""
+    if not manifest.get("loop") or len(manifest.get("shots") or []) < 2:
+        return
+    first, last = manifest["shots"][0], manifest["shots"][-1]
+    if math.dist(last["camFrom"], first["camFrom"]) < 0.05:
+        # would be a dead static hold: start the last shot ~12% further back so it gently pushes in onto the seam
+        cf, lf = first["camFrom"], first["lookFrom"]
+        last["camFrom"] = [round(cf[k] + (cf[k] - lf[k]) * 0.12, 3) for k in range(3)]
+        last["lookFrom"] = list(lf)
+    last["camTo"] = list(first["camFrom"])
+    last["lookTo"] = list(first["lookFrom"])
+    last["fovTo"] = first.get("fovFrom", 40.0)
+    last["roll"] = first.get("roll", 0.0)
 
 
 def verify_scene_visibility(manifest: dict, auto_fix: bool = True) -> list[str]:
@@ -667,6 +700,8 @@ def compile_episode_to_three(ep_dir: Path) -> dict:
             "rotY": float(m.get("rot_y", 0.0)),
             "color": str(m.get("color") or "#b86b52"),
         }
+        if m.get("station"):
+            m_out["station"] = str(m["station"])
         if m.get("to") and isinstance(m["to"], list) and len(m["to"]) >= 3:
             m_out["to"] = [round(float(v), 2) for v in m["to"][:3]]
         m_show = m.get("show")
@@ -726,6 +761,7 @@ def compile_episode_to_three(ep_dir: Path) -> dict:
                 "roll": float(sh.get("roll", p[5])),
                 "kickAt": a if i == 3 else None,
                 "hideCharacters": bool(sh.get("hide_characters", sh.get("hideCharacters", False))),
+                **({"station": str(sh["station"])} if sh.get("station") else {}),
             })
         # Ensure contiguous coverage from 0 to total_frames
         shots_out[0]["a"] = 0
@@ -763,7 +799,9 @@ def compile_episode_to_three(ep_dir: Path) -> dict:
         "fps": fps,
         "durationInFrames": total_frames,
         "captions": ep.get("captions", True) is not False,
+        "loop": bool(ep.get("loop", fmt == "short")),
         "set": set_kind,
+        "stations": _map_stations(world),
         "flashAt": flash_at,
         "meshes": meshes_out,
         "cards": cards_out,
@@ -772,7 +810,9 @@ def compile_episode_to_three(ep_dir: Path) -> dict:
     }
 
     # Pre-render 3D frustum visibility QA + auto-framing so characters NEVER disappear!
+    _lock_loop_seam(manifest)
     vis_report = verify_scene_visibility(manifest, auto_fix=True)
+    _lock_loop_seam(manifest)  # re-apply in case auto-framing touched the last shot
     manifest["visibilityQA"] = vis_report + [f"COVERAGE {x}" for x in coverage_fixes] + [f"SCALE {x}" for x in scale_notes]
     for line in vis_report:
         if line.startswith(("WARN", "AUTO-FRAMED")):
@@ -826,7 +866,7 @@ def ensure_characters_visible(ep_dir: Path, manifest: dict, max_attempts: int = 
     cards = manifest.get("cards") or []
     if not any(_is_character_card(c) for c in cards):
         return manifest
-    key = hashlib.sha1(json.dumps({k: manifest[k] for k in ("cards", "shots", "meshes", "set")}, sort_keys=True)
+    key = hashlib.sha1(json.dumps({k: manifest.get(k) for k in ("cards", "shots", "meshes", "set", "stations")}, sort_keys=True)
                        .encode()).hexdigest()
     cache_p = ep_dir / "previews" / "visibility_cache.json"
     try:
@@ -838,6 +878,7 @@ def ensure_characters_visible(ep_dir: Path, manifest: dict, max_attempts: int = 
             fix = (cache.get("fixes") or {}).get(sh["id"])
             if fix:
                 sh.update(fix)
+        _lock_loop_seam(manifest)
         (pub_dir / "scene.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         return manifest
 
@@ -880,6 +921,7 @@ def ensure_characters_visible(ep_dir: Path, manifest: dict, max_attempts: int = 
         (pub_dir / "scene.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         todo = failing
 
+    _lock_loop_seam(manifest)
     manifest.setdefault("visibilityQA", []).extend(["MASK " + r for r in report] or ["MASK all shots: characters visible"])
     (pub_dir / "scene.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     cache_p.parent.mkdir(parents=True, exist_ok=True)
@@ -950,6 +992,15 @@ def render_storyboard(ep_dir: Path, n_tiles: int = 12) -> tuple[Path, Path]:
     return sb_path, sz_path
 
 
+def _build_three_mix(ep_dir: Path, out_wav: Path) -> Path:
+    """Full stereo mix (voice + ducked music + SFX) via the same code path as the Blender pipeline."""
+    from engine import cli as engine_cli
+
+    ep = spec_mod.build_episode(str(ep_dir / "episode.yaml"))
+    engine_cli.build_mix_wav(ep, str(out_wav))
+    return out_wav
+
+
 def _mux_audio_video(video_mp4: Path, audio_wav: Path, out_mp4: Path, duration: float | None = None):
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video_mp4), "-i", str(audio_wav), "-map", "0:v:0", "-map", "1:a:0"]
     if duration:
@@ -978,14 +1029,9 @@ def render_test5s(ep_dir: Path) -> Path:
     # Mix stereo voice + music/SFX (or fallback to voice.wav)
     audio_src = ep_dir / "voice" / "voice.wav"
     try:
-        ep = yaml.safe_load((ep_dir / "episode.yaml").read_text(encoding="utf-8")) or {}
-        timings = json.loads((ep_dir / "voice" / "timings.json").read_text(encoding="utf-8"))
-        mix_wav = ep_dir / "previews" / "test_5s_mix.wav"
-        audio_mix.build_mix(ep, ep_dir, timings, mix_wav)
-        if mix_wav.exists():
-            audio_src = mix_wav
+        audio_src = _build_three_mix(ep_dir, ep_dir / "previews" / "test_5s_mix.wav")
     except Exception as e:
-        print(f"[three_runner] mix fallback to voice.wav: {e}")
+        print(f"[three_runner] WARN mix failed, test uses voice only: {e}")
 
     _mux_audio_video(raw_mp4, audio_src, out_mp4, duration=5.0)
     raw_mp4.unlink(missing_ok=True)
@@ -1013,18 +1059,10 @@ def render_final(ep_dir: Path) -> tuple[Path, str]:
     subprocess.run(cmd, cwd=str(STUDIO3D), check=True)
 
     # Full stereo EBU R128 -14 LUFS mix
-    ep = yaml.safe_load((ep_dir / "episode.yaml").read_text(encoding="utf-8")) or {}
-    timings = json.loads((ep_dir / "voice" / "timings.json").read_text(encoding="utf-8"))
     mix_wav = pub / "mix_three.wav"
-    audio_src = ep_dir / "voice" / "voice.wav"
-    try:
-        audio_mix.build_mix(ep, ep_dir, timings, mix_wav)
-        if mix_wav.exists():
-            audio_src = mix_wav
-    except Exception as e:
-        print(f"[three_runner] stereo mix warning (using voice.wav): {e}")
-
-    _mux_audio_video(silent_mp4, audio_src, final_mp4)
+    # Music + SFX are part of the deliverable: fail loudly instead of silently shipping a voice-only video.
+    _build_three_mix(ep_dir, mix_wav)
+    audio_mix.mux(str(silent_mp4), str(mix_wav), str(final_mp4))  # two-pass -14 LUFS / -1 dBTP
     # Mobile-friendly yuv420p H.264 copy for instant Telegram/phone playback
     subprocess.run(
         [

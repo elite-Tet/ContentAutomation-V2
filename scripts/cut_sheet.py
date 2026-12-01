@@ -103,16 +103,9 @@ def normalize_cycle_frames(frames, pad=16):
     heights = [im.height for im in cropped if im.height > 10]
     med_h = float(np.median(heights)) if heights else 0.0
 
-    # Smooth out mild AI size drift (±5%..22%) while keeping intentional crouches/jumps (<78% median) intact
-    scaled = []
-    for im in cropped:
-        if med_h > 20 and im.height > 10:
-            ratio = im.height / med_h
-            if 0.78 <= ratio <= 1.22 and abs(ratio - 1.0) > 0.03:
-                new_h = int(round(med_h))
-                new_w = max(1, int(round(im.width * (new_h / im.height))))
-                im = im.resize((new_w, new_h), Image.Resampling.LANCZOS)
-        scaled.append(im)
+    # NO per-frame rescaling: cells of one grid are drawn at one scale, and a frame's height legitimately changes
+    # with the pose (knee bend, crouch, jump). Rescaling to the median height made a lowered pose grow into a giant.
+    scaled = list(cropped)
 
     max_w = max(im.width for im in scaled) + pad * 2
     max_h = max(im.height for im in scaled) + pad * 2
@@ -124,6 +117,24 @@ def normalize_cycle_frames(frames, pad=16):
         canvas.paste(im, (ox, oy), im)
         aligned.append(canvas)
     return aligned
+
+
+def despill(cut, raw_cell, dist_thr=70.0, edge_px=4):
+    """Drop leftover background-coloured fringe pixels (e.g. cyan halo on hands) along the cut edge."""
+    raw = np.asarray(raw_cell.convert('RGB'), dtype=np.float32)
+    k = max(4, min(raw.shape[0], raw.shape[1]) // 40)
+    corners = np.concatenate([raw[:k, :k].reshape(-1, 3), raw[:k, -k:].reshape(-1, 3),
+                              raw[-k:, :k].reshape(-1, 3), raw[-k:, -k:].reshape(-1, 3)])
+    bg = np.median(corners, axis=0)
+    arr = np.array(cut.convert('RGBA'))
+    if arr.shape[:2] != raw.shape[:2]:
+        return cut
+    alpha = arr[:, :, 3] > 0
+    from scipy.ndimage import binary_erosion
+    edge = alpha & ~binary_erosion(alpha, iterations=edge_px)
+    near_bg = np.linalg.norm(arr[:, :, :3].astype(np.float32) - bg, axis=2) < dist_thr
+    arr[edge & near_bg, 3] = 0
+    return Image.fromarray(arr, 'RGBA')
 
 
 def split_grid(img_path, grid_spec, use_flat=False, tol=28.0, margin_pct=0.025):
@@ -155,7 +166,7 @@ def split_grid(img_path, grid_spec, use_flat=False, tol=28.0, margin_pct=0.025):
                 cell = im.crop((x0, y0, x1, y1))
                 cell_p = os.path.join(td, f'cell_{idx}.png')
                 cell.save(cell_p)
-                raw_frames.append(cut_image(cell_p, use_flat=use_flat, tol=tol))
+                raw_frames.append(despill(cut_image(cell_p, use_flat=use_flat, tol=tol), cell))
     return normalize_cycle_frames(raw_frames, pad=16)
 
 

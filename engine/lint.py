@@ -1,6 +1,7 @@
 """Pre-flight YAML linter for episode.yaml & world.yaml (catches errors before spending render time)."""
 import difflib
 import os
+import re
 
 from . import spec
 
@@ -12,6 +13,30 @@ SCENE_KEYS = {
     'name', 'lines', 'bg', 'fallback', 'push', 'busy', 'transition', 'tdur',
     'actors', 'props', 'events', 'sounds', 'marks', 'auto_sfx', 'loop', 'music_mood',
 }
+
+
+def _check_ref(ref, line_texts):
+    """Validate a voice time-ref ("3", "3$", "3:word#2+0.2", "start", "end") WITHOUT needing voice timings.
+    Returns an error string or ''. A bad ref used to fail silently at render time and hide characters."""
+    if isinstance(ref, (int, float)):
+        return ''
+    r = str(ref).strip()
+    m = spec._REF.match(r)
+    if not m:
+        return f'bad time-ref {r!r} (use "3", "3$", "3:word", "start", "end", optional +/-sec)'
+    body = m.group(1)
+    if body in ('start', 'end'):
+        return ''
+    n = int(re.match(r'\d+', body).group(0))
+    if not 1 <= n <= len(line_texts):
+        return f'time-ref {r!r} points at line {n}, but there are {len(line_texts)} lines'
+    if ':' in body:
+        word = body.split(':', 1)[1].split('#')[0].strip().lower()
+        toks = [re.sub(r'[^a-z0-9]', '', t.lower()) for t in re.split(r'[\s\u2014\u2013/-]+', line_texts[n - 1]) if t]
+        key = re.sub(r'[^a-z0-9]', '', word)
+        if key and not any(t.startswith(key) for t in toks):
+            return f'time-ref {r!r}: word {word!r} is not in line {n} ("{line_texts[n - 1][:60]}")'
+    return ''
 
 
 def lint_episode(yaml_path):
@@ -98,7 +123,28 @@ def lint_episode(yaml_path):
                     if card.get('png') and (not p or not os.path.exists(p)):
                         errors.append(f"world.yaml card {cid}: missing PNG {card.get('png')!r}")
 
+            # Three.js engine checks (default renderer): time-refs, narrator movement, camera format
+            line_texts = spec.lines_text(cfg)
+            for c in cards:
+                for k, ref in [('show', r) for r in (c.get('show') or [])] + [('path.at', kf.get('at')) for kf in (c.get('path') or []) if 'at' in kf]:
+                    err = _check_ref(ref, line_texts)
+                    if err:
+                        errors.append(f"world.yaml card {c.get('id')}.{k}: {err}")
+            for sh in shots:
+                for ref in sh.get('during') or []:
+                    err = _check_ref(ref, line_texts)
+                    if err:
+                        errors.append(f"world.yaml shot {sh.get('id')}.during: {err}")
+            if os.environ.get('CH2_ENGINE', 'threejs').strip().lower() != 'blender':
+                chars = [c for c in cards if any(k in str(c.get('id', '')).lower() for k in ('char', 'host', 'narrator'))]
+                if chars and not any(c.get('path') for c in chars):
+                    warnings.append('world.yaml: the narrator never walks — give `char_narrator` a `path:` so he moves to the objects the narration names (brand/sprite_kit.md G).')
+                blender_cams = [sh.get('id', '?') for sh in shots if sh.get('cam') and not (sh.get('cam_from') or sh.get('camFrom'))]
+                if blender_cams:
+                    warnings.append(f"world.yaml shots {', '.join(blender_cams[:4])}{'...' if len(blender_cams) > 4 else ''}: Blender `cam:` blocks are ignored by the Three.js engine — use `cam_from/cam_to/look_from/look_to/fov`.")
+
             # Real-world scale guardrails: human ~1.7m, trees/rockets/buildings must tower over characters!
+            # (the Three.js compiler also enforces these minimums; warnings show what it will change)
             char_heights = [
                 float(c.get('h', 1.7))
                 for c in cards

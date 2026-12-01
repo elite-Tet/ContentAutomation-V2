@@ -116,7 +116,9 @@ function defaultFpsForAction(action: string, fallback = 8): number {
   if (a.includes("run")) return 10;
   if (a.includes("walk")) return 8;
   if (a.includes("turn")) return 8;
-  if (a.includes("idle") || a.includes("talk") || a.includes("react")) return 6;
+  // Idle/talk/reaction sheets are 8 DIFFERENT gestures, not a smooth loop: hold each ~1.7 s (a new pose well
+  // inside the 2 s "never static" rule) instead of flickering through them at 6 fps.
+  if (a.includes("idle") || a.includes("talk") || a.includes("react")) return 0.6;
   return Math.min(14, Math.max(2, fallback));
 }
 
@@ -324,7 +326,11 @@ export class PaperCharacter {
           velXZ,
           distTraveled: dist + segLen * u,
           moving,
-          action: moving ? (b.action ?? a.action ?? "walk") : (u >= 0.999 ? (b.action ?? "idle_talk") : (a.action ?? "idle_talk")),
+          // A moving segment ALWAYS plays a locomotion cycle (flipbook, never a sliding still): the keyframe where
+          // the move starts usually says "walk"/"run"; the arrival keyframe says what he does after he stops.
+          action: moving
+            ? ([a.action, b.action].find((x) => !!x && /^(walk|run|auto)/i.test(x)) ?? "walk")
+            : (u >= 0.999 ? (b.action ?? "idle_talk") : (a.action ?? "idle_talk")),
           flipX: u >= 0.5 ? b.flipX : a.flipX,
           scale: scA + (scB - scA) * u,
           poseIdx: moving ? undefined : (u >= 0.999 ? b.poseIdx : a.poseIdx),
@@ -397,7 +403,7 @@ export class PaperCharacter {
           const idx = Math.floor(cyclePhase) % frames.length;
           activeTex = frames[(idx + frames.length) % frames.length];
         } else {
-          const fps = Math.min(14, resolved.fps);
+          const fps = Math.min(14, Math.max(0.2, resolved.fps));
           const idx = Math.floor(Math.max(0, t) * fps) % frames.length;
           activeTex = frames[idx];
         }

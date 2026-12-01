@@ -26,7 +26,8 @@ Drop any royalty-free `.mp3` / `.wav` tracks (YouTube Audio Library, Pixabay, Up
 
 ## Characters (`assets/cast/`)
 - **Locked Style Reference (Sample B — Theatrical Miniature Diorama Paper-Cut):** `assets/cast/style_ref.png` (`assets/cast/style_ref_nobg.png`)
-*(Add Channel 2 cast libraries here as `<char_name>/<pose>_nobg.png` — zero Channel 1 characters reused.)*
+- **Narrator sprite kit (`assets/cast/host/`, see `brand/sprite_kit.md`) — DO NOT redraw:** 8-frame cutouts `host_<set>_f1..f8_nobg.png` for `turnaround`, `walk_side`, `walk_front`, `walk_back`, `idle_talk`, `turn`, and 7-frame `reactions`. Auto-wired onto every `char_*` card; identity reference `host_ref.png`. Redraw a missing sheet with `.venv/bin/python scripts/pipeline.py host-kit`.
+*(Add other Channel 2 cast libraries here as `<char_name>/<pose>_nobg.png` — zero Channel 1 characters reused.)*
 
 ## Props (`assets/props/`)
 *(Add reusable Channel 2 cutouts here as `<prop_name>_nobg.png`.)*

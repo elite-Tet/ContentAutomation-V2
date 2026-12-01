@@ -60,6 +60,17 @@ def _find_targets(ep_dir, include_bgr=True):
         p = ep / rel
         if p.exists():
             targets.append((rel, p, _size_bytes(p)))
+    # Three.js engine leftovers (post-approval only, i.e. with include_bgr): QA frames, still/mask frames, audio
+    # preview, 5 s tests, and the staged images in studio3d/public/ep/<slug> (all regenerated on the next compile).
+    if include_bgr:
+        for rel in ('previews/qa_frames', 'previews/three_stills', 'previews/mask_stills',
+                    'previews/audio_preview.mp3', 'previews/test_5s_mix.wav'):
+            p = ep / rel
+            if p.exists():
+                targets.append((rel, p, _size_bytes(p)))
+        staged = ROOT / 'studio3d' / 'public' / 'ep' / ep.name
+        if staged.is_dir():
+            targets.append((f'studio3d/public/ep/{ep.name}', staged, _size_bytes(staged)))
     # Also clean heavy individual preview frames (keep storyboard.png, safezones.png, sheet_small.png, qa.txt)
     pdir = ep / 'previews'
     if pdir.is_dir():

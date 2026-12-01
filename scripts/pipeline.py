@@ -86,7 +86,14 @@ def tg_send_file(kind, file_path, caption='', title=''):
         cmd += ['-F', f'caption={caption[:950]}']
     if kind == 'audio' and title:
         cmd += ['-F', f'title={title[:120]}', '-F', 'performer=Channel 2 Studio']
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    # Big videos (85 s Short ~45 MB) need minutes on a slow uplink: scale the timeout with file size, and never let
+    # a slow/failed Telegram upload crash a finished render (re-send with `pipeline.py deliver <slug>`).
+    size_mb = os.path.getsize(file_path) / 1e6 if os.path.exists(file_path) else 1.0
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=max(180, int(size_mb * 20)))
+    except subprocess.TimeoutExpired:
+        print(f'[TG warn] upload timed out for {os.path.basename(file_path)} ({size_mb:.0f} MB) — run `pipeline.py deliver`')
+        return False
     return r.returncode == 0 and '"ok":true' in r.stdout
 
 
@@ -393,16 +400,33 @@ def cmd_make_art(slug, base_dir=None, cast_path=None, include_optional=True):
                 if not saved:
                     raise RuntimeError(f'Gemini API returned no image for {rel}')
             elif HERMES_GEMINI.exists():
-                args = [str(HERMES_GEMINI), '--prompt', it['prompt'], '--out', str(raw_out), '--timeout', '200']
+                gen_wait = 420 if grid else 200  # an 8-cell sprite sheet takes Gemini far longer than one pose
+                args = [str(HERMES_GEMINI), '--prompt', it['prompt'], '--out', str(raw_out), '--timeout', str(gen_wait)]
                 if idx == 1:
                     args.append('--new-chat')
                 for r_rel in it.get('ref') or [str(STYLE_REF)]:
                     rp = Path(r_rel) if Path(r_rel).is_absolute() else (ROOT / r_rel)
                     if rp.exists():
                         args += ['--ref', str(rp)]
-                r = subprocess.run(args, capture_output=True, text=True, timeout=260)
-                if r.returncode != 0 or not raw_out.exists():
-                    raise RuntimeError(f'Gemini browser art failed on {rel}: {(r.stdout + r.stderr)[-250:]}')
+                for attempt in range(3):
+                    r = subprocess.run(args, capture_output=True, text=True, timeout=gen_wait + 80)
+                    out_txt = (r.stdout + r.stderr)
+                    if r.returncode == 0 and raw_out.exists():
+                        break
+                    # Gemini's image queue is sometimes overloaded ("try again in a moment"): wait and retry
+                    if attempt < 2 and any(k in out_txt.lower() for k in ('overload', 'try again', 'not able to generate')):
+                        prog.note(f'Gemini busy on {raw_out.name}, retrying in 90 s (attempt {attempt + 2}/3)...')
+                        time.sleep(90)
+                        continue
+                    raise RuntimeError(f'Gemini browser art failed on {rel}: {out_txt[-250:]}')
+                if it.get('refine'):
+                    # Correction pass in the SAME chat (Master Blueprint fix prompt): Gemini rarely nails an 8-pose
+                    # cycle from scratch (crouches, backward kicks, flipped frames) but reliably fixes its own sheet.
+                    prog.note(f'Refining {raw_out.name} (same-chat fix pass for a clean cycle)...')
+                    r2 = subprocess.run([str(HERMES_GEMINI), '--prompt', it['refine'], '--out', str(raw_out),
+                                         '--timeout', str(gen_wait)], capture_output=True, text=True, timeout=gen_wait + 80)
+                    if r2.returncode != 0:
+                        print(f'[art] refine pass failed for {rel}, keeping first draw: {(r2.stdout + r2.stderr)[-160:]}')
             else:
                 raise RuntimeError('No art backend configured (set GEMINI_API_KEY in .env or enable Hermes Chrome).')
 
@@ -430,11 +454,27 @@ def cmd_make_art(slug, base_dir=None, cast_path=None, include_optional=True):
 
 def cmd_host_kit(include_run=False):
     """Draw the narrator's reusable 8-frame sprite kit ONCE (brand/sprite_kit.md) into assets/cast/host/."""
+    import tempfile
+
     host = ROOT / 'assets' / 'cast' / 'host'
-    rc = cmd_make_art('host-kit', base_dir=host, cast_path=host / 'kit.json', include_optional=include_run)
+    items = [it for it in json.loads((host / 'kit.json').read_text(encoding='utf-8')) if include_run or not it.get('optional')]
+    failed = []
+    for it in items:  # one sheet per call (fresh chat each), so one failed sheet never blocks the rest
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as tf:
+            json.dump([it], tf)
+        try:
+            cmd_make_art('host-kit', base_dir=host, cast_path=tf.name)
+        except Exception as e:
+            failed.append(f"{it['file']}: {str(e)[-160:]}")
+            print(f'[host-kit] FAILED {it["file"]} — continuing with the next sheet')
+        finally:
+            os.unlink(tf.name)
     sets = sorted({p.name.rsplit('_f', 1)[0] for p in host.glob('host_*_f*_nobg.png')})
     print(f'Host sprite kit ready: {", ".join(sets) or "none"} — every episode auto-uses these cycles.')
-    return rc
+    if failed:
+        print('Failed sheets (rerun `pipeline.py host-kit` later; finished sheets are skipped):\n  ' + '\n  '.join(failed))
+        return 1
+    return 0
 
 
 def _run_cli(ep_yaml, *args):
@@ -453,10 +493,11 @@ def _build_yamls_with_claude(slug, feedback=''):
 Read ONLY (save tokens): brand/quick_brief.md, brand/channel.yaml, brand/sprite_kit.md (section G), episodes/{slug}/script.md, templates/short_episode.yaml, templates/world_diorama.yaml, and list episodes/{slug}/art/ and assets/cast/host/.
 {fb}
 1. episodes/{slug}/episode.yaml:
-   - ONE locked voice from brand/channel.yaml (`provider: voicestudio`, `name: "Storyteller US"`). Never a second voice.
+   - ONE locked voice from brand/channel.yaml (`provider: voicestudio`, `name: "Storyteller US"`, `engine_id: omnivoice`). Never a second voice, never strong emotion. Unhurried pace: per-line speed 0.93-1.00, gap 0.27-0.39.
    - Line text = the spoken narration from script.md. Keep the leading `[delivery note]` on lines where the tone changes (the engine strips it from speech/captions and uses it as delivery direction). Keep `...` and `|` pauses. Per-line `speed:` (0.94-1.06) and `gap:` (0.14-0.38) from the script's performance notes. All pronunciation warnings go into top-level `pronunciations:`.
-   - Audible music (`db: -9.0, duck_db: -6.5`), shuffled stereo SFX pools on visual beats (-12..-8 gain), per-scene `music_mood:`, minimal 2-word captions.
+   - Clearly audible music (`db: -4.5, duck_db: -4.0, sfx_db: 9.0`), shuffled stereo SFX pools on visual beats (-12..-8 gain) + a whoosh at every location change, per-scene `music_mood:`, minimal 2-word captions.
 2. episodes/{slug}/world.yaml for the Three.js 3D world + 8 fps stop-motion narrator:
+   - LOCATIONS: 2-4 `stations:` (each `{id, set}`; sets: street, park, forest, launchpad, lab, study, stage, cosmos) so the background changes with the story; every shot gets `station:`; custom meshes that belong to one place get `station:` too. The narrator walks out of one place and into the next.
    - ONE continuous narrator card: `id: char_narrator`, `h: 1.70`, `show: ["start", "end"]`, with a `path:` of keyframes (`at:` voice time-refs like "3", "3$", "5:redwood"; `pos: [x, 0.0, z]` in Three.js meters, Y up, +Z toward camera; `action:` walk | idle_talk | reactions | turn | <extra sheet name>; optional `pose_idx:` to hold one frame of a set on a key word). He walks to each object the narration names, stops ~1-1.5 m from it, reacts. The 8-frame kit in assets/cast/host/ is wired in automatically; extra story poses go in `sprite_sets: {{pointing_up: ["art/char_pointing_up_nobg.png"]}}` and are used as `action: pointing_up`.
    - Never show two narrator cards at once. Props use ids starting with `prop_`.
    - REAL-WORLD SCALE (meters; the engine enforces minimums, so just write real numbers): narrator 1.70; trees 6.5-9.5; redwoods 9+; rockets 7+; buildings 10-16; skyscrapers 28-42 (meshes); cars 1.5. `scale_lock: true` only for a deliberately miniature model.
@@ -606,6 +647,33 @@ def cmd_gate3_prep(slug, feedback=''):
     return cmd_storyboard_prep(slug)
 
 
+def _deliver_final(slug, meta=None, freed_tmp=0.0):
+    """Send the finished video, A/B thumbnails and ready-to-post copy to Telegram (re-runnable, no re-render)."""
+    ep_dir = ROOT / 'episodes' / slug
+    pub = ep_dir / 'publish'
+    if meta is None:
+        meta = json.loads((pub / 'metadata.json').read_text(encoding='utf-8'))
+    sent = False
+    for cand in ('final_short_mobile.mp4', 'final_long_mobile.mp4', 'final_short.mp4', 'final_long.mp4'):
+        p = pub / cand
+        if p.exists():
+            sent = tg_send_file('video', str(p), f'[{slug}] FINAL VIDEO READY (auto-freed {freed_tmp:.1f} MB temp files)')
+            break
+    for key, lbl in (('variant_A', 'Thumbnail A (A/B Test)'), ('variant_B', 'Thumbnail B (A/B Test)')):
+        rel = (meta.get('thumbnails') or {}).get(key)
+        if rel and (ROOT / rel).exists():
+            tg_send_file('photo', str(ROOT / rel), f'[{slug}] {lbl}')
+    yt = meta['youtube']
+    tg_send_text(
+        f"📦 [{slug}] READY-TO-POST COPY\n\n"
+        f"▶️ YOUTUBE A/B TITLES:\nA: {yt['title_A']}\nB: {yt['title_B']}\n\n"
+        f"📝 YOUTUBE DESCRIPTION:\n{yt['description']}\n\n"
+        f"🎵 TIKTOK SHORT TITLE:\n{meta['tiktok']['caption']}\n\n"
+        f"📘 FACEBOOK SHORT TITLE:\n{meta['facebook']['caption']}"
+    )
+    return sent
+
+
 def cmd_render_final(slug):
     """Gate 4: Full 1080p 30fps Three.js (default) or Blender render + stereo -14 LUFS + short_qa.py + A/B Kit."""
     ep_dir = ROOT / 'episodes' / slug
@@ -662,29 +730,9 @@ def cmd_render_final(slug):
 
         cur_step = 4
         prog.start(4, 'Sending final video, A/B thumbnails & copy to Telegram...')
-        pub = ep_dir / 'publish'
-        for cand in ('final_short_mobile.mp4', 'final_long_mobile.mp4', 'final_short.mp4', 'final_long.mp4'):
-            p = pub / cand
-            if p.exists():
-                tg_send_file('video', str(p), f'[{slug}] FINAL VIDEO READY (auto-freed {freed_tmp:.1f} MB temp files)')
-                break
-
-        for key, lbl in (('variant_A', 'Thumbnail A (A/B Test)'), ('variant_B', 'Thumbnail B (A/B Test)')):
-            rel = (meta.get('thumbnails') or {}).get(key)
-            if rel and (ROOT / rel).exists():
-                tg_send_file('photo', str(ROOT / rel), f'[{slug}] {lbl}')
-
-        yt = meta['youtube']
-        copy_msg = (
-            f"📦 [{slug}] READY-TO-POST COPY\n\n"
-            f"▶️ YOUTUBE A/B TITLES:\n"
-            f"A: {yt['title_A']}\n"
-            f"B: {yt['title_B']}\n\n"
-            f"📝 YOUTUBE DESCRIPTION:\n{yt['description']}\n\n"
-            f"🎵 TIKTOK SHORT TITLE:\n{meta['tiktok']['caption']}\n\n"
-            f"📘 FACEBOOK SHORT TITLE:\n{meta['facebook']['caption']}"
-        )
-        tg_send_text(copy_msg)
+        sent = _deliver_final(slug, meta, freed_tmp)
+        if not sent:
+            prog.note('Telegram upload failed/slow — files are saved; re-send with `pipeline.py deliver`')
         prog.finish(f'Final video + A/B kit delivered! (bgr/ = {bgr_mb:.1f} MB — tap Keep & Clean to free it)')
     except Exception as e:
         prog.fail(cur_step, e)
@@ -696,7 +744,7 @@ def cmd_render_final(slug):
 
 def main():
     ap = argparse.ArgumentParser(description='Channel 2 Automated Pipeline')
-    ap.add_argument('cmd', choices=['doctor', 'draft', 'make-art', 'host-kit', 'voice-prep', 'storyboard-prep', 'gate3-prep', 'render-final'])
+    ap.add_argument('cmd', choices=['doctor', 'draft', 'make-art', 'host-kit', 'voice-prep', 'storyboard-prep', 'gate3-prep', 'render-final', 'deliver'])
     ap.add_argument('--with-run', action='store_true', help='host-kit: also draw the optional run cycle')
     ap.add_argument('slug', nargs='?')
     ap.add_argument('--feedback', default='')
@@ -720,6 +768,8 @@ def main():
         return cmd_gate3_prep(args.slug, feedback=args.feedback)
     if args.cmd == 'render-final':
         return cmd_render_final(args.slug)
+    if args.cmd == 'deliver':
+        return 0 if _deliver_final(args.slug) else 1
     return 0
 
 

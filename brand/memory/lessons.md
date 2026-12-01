@@ -32,3 +32,5 @@
 - User feedback (2026-11-30): add an ink-like outline around every character/prop after placing them (baked `_ink.png`, matches the 3D world's ink lines).
 - User feedback (2026-11-30): use the Master Blueprint — natural spoken script with `[delivery notes]` + `...`/`|` pauses, 4x2 8-frame narrator sprite kit (`brand/sprite_kit.md`, reused from `assets/cast/host/`), narrator walks to and reacts to everything the narration names.
 - User feedback (2026-11-30): YouTube description must be short (hook, teaser, question, 1 source, 5 hashtags, ~250 chars).
+- User feedback (2026-12-01): voice too fast/flat/perfect, no pauses; music + SFX inaudible; only one background — fixed: VoxCPM2 engine acts on [delivery notes] (OmniVoice ignores them), slower pace with kept pauses, music -4.5/duck -4/sfx +9, multi-location `stations:` (forest, launchpad sets).
+- User feedback (2026-12-01): "voice keeps switching, emotion too excessive" — VoxCPM2 re-clones per take (drifted to other voices) so it is off; ONE steady OmniVoice voice, notes never sent as --instruct, every take pitch-checked (105 Hz ±15%, no whispers) with automatic retakes; subtle emotion only.

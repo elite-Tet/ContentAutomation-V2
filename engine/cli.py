@@ -47,11 +47,12 @@ def do_voice(yaml_path, force=True):
     print(f"voice: {len(tm['lines'])} lines, {tm['total']:.1f}s ({tm['provider']}:{tm['voice']})")
 
 
-def do_sound(ep):
+def build_mix_wav(ep, wav=None):
+    """Stereo voice + ducked mood music + panned SFX cues -> wav (shared by Blender and Three.js renders)."""
     ch_aud = load_channel().get('audio') or {}
     m = ep.cfg.get('music') or {}
     cues = spec.auto_cues(ep)
-    wav = os.path.join(ep.ep_dir, 'mix.wav')
+    wav = wav or os.path.join(ep.ep_dir, 'mix.wav')
     v_wav = os.path.join(ep.ep_dir, 'voice', 'voice.wav')
     m_file = spec.resolve_asset(m.get('file'), ep.ep_dir) if m.get('file') else None
     switches = []
@@ -75,13 +76,18 @@ def do_sound(ep):
         music_file=m_file,
         music_db=max(-11.0, float(m.get('db', ch_aud.get('music_db', -9.0)))),
         duck_db=max(-7.5, float(m.get('duck_db', ch_aud.get('duck_db', -6.5)))),
-        sfx_db=float(m.get('sfx_db', 4.0)),
+        sfx_db=float(m.get('sfx_db', ch_aud.get('sfx_db', 9.0))),
         music_seed=m.get('seed'),
         music_shuffle=bool(m.get('shuffle', True)),
         music_switches=switches or None,
         fade_in=0.05 if ep.loop else 0.8,
         fade_out=0.05 if ep.loop else 1.8,
     )
+    return wav
+
+
+def do_sound(ep):
+    wav = build_mix_wav(ep)
     pub_dir = os.path.join(ep.ep_dir, 'publish')
     os.makedirs(pub_dir, exist_ok=True)
     master = os.path.join(pub_dir, f'final_{ep.fmt}.mp4')

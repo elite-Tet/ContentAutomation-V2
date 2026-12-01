@@ -126,7 +126,7 @@ def voice_args(cfg):
                 k: ln[k]
                 for k in (
                     'voice', 'rate', 'pitch', 'instruct', 'delivery', 'speak',
-                    'speed', 'seed', 'engine_id', 'chunk_pause', 'chunks', 'provider',
+                    'speed', 'seed', 'engine_id', 'chunk_pause', 'chunks', 'provider', 'emotion_tags',
                 )
                 if k in ln
             }
@@ -143,6 +143,7 @@ def voice_args(cfg):
         speed=v.get('speed'),
         seed=v.get('seed'),
         engine_id=v.get('engine_id'),
+        ref_f0=v.get('ref_f0'),
         gap=float(v.get('gap', 0.14)),
         lead=float(v.get('lead', 0.15)),
         tail=float(v.get('tail', 0.15)),
@@ -178,8 +179,20 @@ def resolve_global_ref(ref, timings, scene_start=0.0, scene_end=None):
             w_s, nth_s = w_s.split('#', 1)
             nth = max(0, int(nth_s) - 1)
         ln = L[int(n_s)]
-        hits = [w for w in ln['words'] if _tok(w['w']).startswith(w_s.lower())]
-        base = hits[min(nth, len(hits) - 1)]['start'] if hits else ln['start']
+        target = w_s.lower().strip()
+        hits = []  # (start_time) of every match; dash-joined tokens like "harmless—right?" count as two words
+        for w in ln['words']:
+            parts = [x for x in re.split(r'[\u2014\u2013/-]+', w['w']) if x]
+            total = max(1, sum(len(x) for x in parts))
+            done = 0
+            for x in parts:
+                if _tok(x).startswith(target):
+                    frac = done / total
+                    hits.append(w['start'] + (w['end'] - w['start']) * frac)
+                done += len(x)
+        if not hits:
+            print(f'[spec] WARN time-ref {ref!r}: word {target!r} not found in line {n_s}; using line start')
+        base = hits[min(nth, len(hits) - 1)] if hits else ln['start']
     else:
         base = L[int(head)]['start']
     return base + off

@@ -120,6 +120,18 @@ def _tts_edge(text, path, voice, rate, pitch, retries=3):
                 raise
 
 
+# Engines that ignore --speed (VoxCPM2 always speaks at its own ~165 wpm): tempo is applied afterwards with
+# pitch-preserving ffmpeg atempo so each line's `speed:` still works.
+SPEED_IGNORING_ENGINES = ('voxcpm2',)
+
+
+def _apply_tempo(wav_path, tempo):
+    tempo = max(0.8, min(1.25, float(tempo)))
+    tmp = wav_path + '.tempo.wav'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', wav_path, '-af', f'atempo={tempo:.3f}', tmp], check=True)
+    os.replace(tmp, wav_path)
+
+
 def _tts_voicestudio(text, path, voice, rate='+15%', instruct='', speed=None, seed=None, engine_id=None, retries=2):
     """Synthesize speech using local VoiceStudio CLI (supports cloned voices + snappy speed)."""
     vs = find_voicestudio()
@@ -145,6 +157,8 @@ def _tts_voicestudio(text, path, voice, rate='+15%', instruct='', speed=None, se
 
         r = subprocess.run(run_cmd, capture_output=True, text=True, timeout=300)
         if r.returncode == 0 and os.path.exists(wav_path) and os.path.getsize(wav_path) > 1000:
+            if str(engine_id or '').lower() in SPEED_IGNORING_ENGINES and abs(spd - 1.0) > 0.01:
+                _apply_tempo(wav_path, spd)
             return wav_path, []
         last_err = (r.stderr or r.stdout or '').strip()
         if 'unsupported instruct' in last_err.lower() and use_instruct:
@@ -323,6 +337,8 @@ def _attach_punct(words, text):
 
 
 def _trim(x, thr=0.006):
+    # threshold relative to the phrase's own peak so breathy near-silent tails (up to ~1 s on VoxCPM2) are cut
+    thr = max(thr, 0.03 * float(np.max(np.abs(x))) if len(x) else thr)
     idx = np.where(np.abs(x) > thr)[0]
     if len(idx) == 0:
         return 0, len(x)
@@ -379,7 +395,9 @@ def _say(text, path, provider, voice, rate, pitch, instruct='', speed=None, seed
 
     # For VoiceStudio / ElevenLabs / OpenAI: trim only unnatural long dead-air (>0.42s), keeping natural human pauses!
     if provider != 'edge' and provider != 'mock':
-        x = _compress_pauses(x, max_silence_s=0.42, keep_s=0.20)
+        # Only trim real dead air: natural human pauses (up to 0.75 s) survive so the read can breathe
+        # (user feedback 2026-12-01: "too fast, no pause"). Was 0.42 s -> 0.20 s, which flattened every beat.
+        x = _compress_pauses(x, max_silence_s=0.55, keep_s=0.38)
         x = _normalize_rms(x)
         clean_wav = os.path.splitext(actual_path)[0] + '_clean.wav'
         save_wav(clean_wav, x)
@@ -409,10 +427,99 @@ def _say(text, path, provider, voice, rate, pitch, instruct='', speed=None, seed
     return x, words
 
 
+# Engines that act on a free-text delivery direction (--instruct). Others (OmniVoice) ignore it, so the delivery
+# note is translated into the inline non-verbal tags they were trained on instead.
+INSTRUCT_ENGINES = ('voxcpm2', 'cosyvoice', 'indextts2')
+
+
+def _delivery_tags(part, note, first_chunk, last_chunk):
+    """OmniVoice tag injection: surprise / question rise / sigh, driven by the plain-language delivery note."""
+    n = (note or '').lower()
+    pre, post = '', ''
+    if first_chunk and any(k in n for k in ('surpris', 'shock', 'wait', 'gasp')):
+        pre = '[surprise-oh] '
+    elif first_chunk and any(k in n for k in ('deadpan', 'dry', 'exasperat', 'sigh', 'weary')):
+        pre = '[sigh] '
+    if part.rstrip().endswith('?'):
+        post = ' [question-en]'
+    return f'{pre}{part}{post}'
+
+
+# --- Steady single voice on zero-shot engines (VoxCPM2) --------------------------------------------------------
+# Every TTS call re-clones the voice, so separate calls with random seeds / strong emotion drift into what sounds
+# like a different person (measured 96 -> 372 Hz median pitch across one video). Fix: one call per line, one fixed
+# seed, a constant calm base direction with only a mild hint, and a pitch check that redoes drifting takes.
+BASE_DIRECTION = ('Calm, warm, natural documentary narrator speaking conversationally, the same steady voice '
+                  'and normal pitch throughout')
+_INTENSE = r'\b(higher|high|quicker|quick|faster|fast|excited|exasperated|shocked|loud|louder|very|super|dramatic)\b'
+
+
+def _mild_instruct(note):
+    hint = re.sub(_INTENSE, '', (note or '').lower())
+    hint = re.sub(r'\s*,\s*(,\s*)*', ', ', hint).strip(' ,')
+    return f'{BASE_DIRECTION}; a subtle hint of: slightly {hint}.' if hint else BASE_DIRECTION + '.'
+
+
+def _pitch_stats(x):
+    """(median F0 Hz or None, voiced share 0..1) over the speech frames of a take.
+
+    YIN pitch + spectral flatness: pyin's voicing decision gave false "no pitch" on OmniVoice output, while
+    flatness reliably separates voiced speech (~0.001-0.01) from a whisper (~0.1+)."""
+    try:
+        import librosa
+    except ImportError:
+        return None, 1.0
+    y = librosa.resample(np.asarray(x, dtype=np.float32), orig_sr=SR, target_sr=16000)
+    rms = librosa.feature.rms(y=y)[0]
+    if not len(rms) or rms.max() <= 0:
+        return None, 0.0
+    act = rms > rms.max() * 0.15
+    flat = librosa.feature.spectral_flatness(y=y)[0][:len(act)][act]
+    yin = librosa.yin(y, fmin=60, fmax=420, sr=16000)[:len(act)][act]
+    voiced = flat < 0.05
+    if voiced.sum() < 5:
+        return None, float(voiced.mean()) if len(voiced) else 0.0
+    return float(np.median(yin[voiced])), float(voiced.mean())
+
+
+def _median_f0(x):
+    return _pitch_stats(x)[0]
+
+
+def _say_steady(text, path, co, speak_text, ref_f0, tol=0.15, attempts=4, min_voiced=0.2):
+    """One narrator voice: fixed seed, mild direction (direction-capable engines only), and retakes for any take
+    that is whispered (voiced share < min_voiced) or drifts > tol from the narrator's pitch."""
+    base_seed = int(co.get('seed') if co.get('seed') is not None else 1234)
+    directs = str(co.get('engine_id') or '').lower() in INSTRUCT_ENGINES
+    best = None
+    for a in range(attempts):
+        if directs:
+            instruct = _mild_instruct(co.get('instruct', '')) if a < attempts - 1 else BASE_DIRECTION + '.'
+        else:
+            instruct = ''  # OmniVoice: never send notes as --instruct
+        x, ws = _say(text, path, co['provider'], co['voice'], co['rate'], co['pitch'], instruct=instruct,
+                     speed=co.get('speed'), seed=base_seed + a * 101, engine_id=co.get('engine_id'),
+                     speak_text=speak_text)
+        f0, voiced = _pitch_stats(x)
+        if voiced < min_voiced or not f0:
+            drift = 9.0  # whispered / breathy take: reject
+        elif not ref_f0:
+            drift = 0.0
+        else:
+            drift = abs(np.log(f0 / ref_f0))
+        if best is None or drift < best[0]:
+            best = (drift, x, ws, f0)
+        if drift <= tol:
+            break
+        if a < attempts - 1:
+            print(f"[voice] {os.path.basename(path)}: pitch {f0 or 0:.0f} Hz vs narrator {ref_f0:.0f} Hz - retake {a + 2}/{attempts}")
+    return best[1], best[2]
+
+
 def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAULT_RATE,
                pitch=DEFAULT_PITCH, gap=0.14, lead=0.15, tail=0.15, gaps=None, opts=None,
                chunk_pause=0.22, instruct='', speed=None, seed=None, engine_id=None,
-               pronunciations=None, ellipsis_pause=0.34):
+               pronunciations=None, ellipsis_pause=0.38, ref_f0=None):
     """Generate per-line clips, joined 48kHz voice.wav, and exact word-level timings.json.
 
     Supports natural conversational pacing:
@@ -423,6 +530,7 @@ def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAUL
     """
     os.makedirs(out_dir, exist_ok=True)
     gaps, opts = gaps or {}, opts or {}
+    ref_f0 = float(ref_f0) if ref_f0 else None
     pronunciations = pronunciations or {}
     out, chunks = [], [np.zeros(int(lead * SR), np.float32)]
     cursor = lead
@@ -442,8 +550,18 @@ def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAUL
         # `|` = crisp beat (chunk_pause); `...` mid-line = longer human beat (>= ellipsis_pause). Both are real
         # silences inserted AFTER dead-air compression, so they survive and the voice gets room to breathe.
         raw = raw.replace('\u2026', '...')
-        parts, part_pause, part_pipe = [], [], []
-        for pi, seg in enumerate(s.strip() for s in raw.split('|')):
+        whole_line = str(base_o.get('engine_id') or '').lower() in INSTRUCT_ENGINES
+        if whole_line:
+            # one take per line keeps the voice identical; `|` becomes a comma so the model pauses by itself
+            segs = [x.strip() for x in raw.split('|') if x.strip()]
+            parts, part_pause, part_pipe = [' '.join(segs) or '...'], [None], [0]
+            speak_override = ', '.join(x.rstrip(',') for x in segs)
+        else:
+            speak_override = None
+        parts = parts if whole_line else []
+        part_pause = part_pause if whole_line else []
+        part_pipe = part_pipe if whole_line else []
+        for pi, seg in enumerate([] if whole_line else (s.strip() for s in raw.split('|'))):
             if not seg:
                 continue
             subs = [x.strip() for x in re.split(r'(?<=\.\.\.)\s+(?=\S)', seg) if x.strip()]
@@ -461,13 +579,24 @@ def make_lines(lines, out_dir, provider='edge', voice=DEFAULT_VOICE, rate=DEFAUL
             co = dict(base_o, **(base_o['chunks'].get(part_pipe[k]) or {}))
             if 'delivery' in co and not co.get('instruct'):
                 co['instruct'] = co['delivery']
-            speak_part = co.get('speak') or _apply_pronunciations(part, pronunciations)
-            x, ws = _say(
-                part, p, co['provider'], co['voice'], co['rate'], co['pitch'],
-                instruct=co.get('instruct', ''), speed=co.get('speed'),
-                seed=co.get('seed'), engine_id=co.get('engine_id'),
-                speak_text=speak_part,
-            )
+            speak_part = co.get('speak') or _apply_pronunciations(speak_override or part, pronunciations)
+            eng = str(co.get('engine_id') or '').lower()
+            if (co['provider'] == 'voicestudio' and eng not in INSTRUCT_ENGINES and co.get('emotion_tags')
+                    and co.get('instruct') and not co.get('speak')):
+                speak_part = _delivery_tags(speak_part, co.get('instruct'), k == 0, k == len(parts) - 1)
+            if co['provider'] == 'voicestudio':
+                x, ws = _say_steady(part, p, co, speak_part, ref_f0)
+                if ref_f0 is None:
+                    ref_f0 = _median_f0(x)
+            else:
+                # Engines without real emotion direction (OmniVoice) must NOT get the delivery note as --instruct:
+                # they treat it as voice design and can drift into a whisper / another voice ("higher", "lower").
+                x, ws = _say(
+                    part, p, co['provider'], co['voice'], co['rate'], co['pitch'],
+                    instruct='' if co['provider'] == 'voicestudio' else co.get('instruct', ''), speed=co.get('speed'),
+                    seed=co.get('seed'), engine_id=co.get('engine_id'),
+                    speak_text=speak_part,
+                )
             if k:
                 dflt = part_pause[k] if part_pause[k] is not None else base_o['chunk_pause']
                 pause_k = float(co.get('pause_before', dflt)) if part_pause[k] is None else float(dflt)
